@@ -1,0 +1,423 @@
+/* Zennova App Styles */
+.zennova-body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+    padding: 40px 20px;
+    line-height: 1.6;
+    color: #1A2332;
+}
+
+.z-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.z-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.z-logo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #00C896;
+    margin-bottom: 16px;
+}
+
+.z-lang-toggle {
+    display: inline-flex;
+    background: white;
+    border-radius: 50px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.z-lang-btn {
+    padding: 12px 32px;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.z-lang-btn.active {
+    background: #00C896;
+    color: white;
+}
+
+.z-comic-title {
+    font-size: 2.5rem;
+    margin: 32px 0 16px;
+    text-align: center;
+    color: #1A2332;
+}
+
+.z-comic-subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+}
+
+.z-hero-scenario {
+    background: white;
+    border-radius: 24px;
+    padding: 48px;
+    margin-bottom: 64px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #00C896;
+}
+
+.z-hero-scenario h2 {
+    color: #00C896;
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.z-hero-scenario p {
+    font-size: 1.15rem;
+    color: #1A2332;
+    margin-bottom: 12px;
+}
+
+.z-character-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: #f0fdf4;
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 48px;
+}
+
+.z-character-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #00C896;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.z-character-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: #1A2332;
+}
+
+.z-character-info p {
+    color: #6B7280;
+    font-size: 1.1rem;
+}
+
+.z-journey-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 1fr;
+    gap: 32px;
+    margin-bottom: 80px;
+    align-items: start;
+}
+
+.z-journey-section {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.z-section-badge {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.z-before-badge {
+    background: #fee;
+    color: #dc2626;
+}
+
+.z-after-badge {
+    background: #00C896;
+    color: white;
+}
+
+.z-journey-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    color: #1A2332;
+    margin-top: 16px;
+}
+
+.z-step-item {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border-left: 4px solid #e5e7eb;
+}
+
+.z-step-item.pain {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+}
+
+.z-step-item.solution {
+    border-left-color: #00C896;
+    background: #f0fdf4;
+}
+
+.z-step-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.z-step-title {
+    font-weight: 700;
+    color: #1A2332;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.z-step-desc {
+    color: #6B7280;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.z-time-badge {
+    display: inline-block;
+    background: #fee;
+    color: #dc2626;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.z-time-badge.success {
+    background: #f0fdf4;
+    color: #00C896;
+}
+
+.z-feature-highlight {
+    background: linear-gradient(135deg, #e0f7ef 0%, #f0fdf4 100%);
+    border: 2px solid #00C896;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.z-feature-highlight h4 {
+    color: #00C896;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.z-feature-list {
+    list-style: none;
+}
+
+.z-feature-list li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+}
+
+.z-feature-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #00C896;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.z-app-screen {
+    background: #1A2332;
+    border-radius: 24px;
+    padding: 12px;
+    margin: 24px 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.z-screen-inner {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 200px;
+}
+
+.z-app-mockup-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0fdf4;
+}
+
+.z-app-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00C896, #00b084);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.z-booking-card {
+    background: #f0fdf4;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid #00C896;
+}
+
+.z-booking-card h5 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #1A2332;
+}
+
+.z-booking-detail {
+    font-size: 0.9rem;
+    color: #6B7280;
+    margin-bottom: 4px;
+}
+
+.z-booked-badge {
+    background: #00C896;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.z-social-feed {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    border: 2px solid #e5e7eb;
+}
+
+.z-feed-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.z-feed-item:last-child {
+    border-bottom: none;
+}
+
+.z-feed-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #00C896;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.z-feed-content {
+    flex: 1;
+}
+
+.z-feed-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.z-feed-text {
+    font-size: 0.85rem;
+    color: #6B7280;
+}
+
+.z-final-cta {
+    background: linear-gradient(135deg, #00C896 0%, #00b084 100%);
+    color: white;
+    border-radius: 32px;
+    padding: 64px 48px;
+    text-align: center;
+    margin-top: 80px;
+}
+
+.z-final-cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+}
+
+.z-final-cta p {
+    font-size: 1.3rem;
+    margin-bottom: 32px;
+    opacity: 0.95;
+}
+
+.z-cta-button {
+    display: inline-block;
+    background: white;
+    color: #00C896;
+    padding: 20px 48px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.z-cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.z-hidden {
+    display: none;
+}
+
+@media (max-width: 968px) {
+    .z-journey-row {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .z-character-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}

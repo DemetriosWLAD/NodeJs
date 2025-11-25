@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zennova.App Journey - Real Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00C896;
+            margin-bottom: 16px;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            background: white;
+            border-radius: 50px;
+            padding: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            padding: 12px 32px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .lang-btn.active {
+            background: #00C896;
+            color: white;
+        }
+
+        .comic-title {
+            font-size: 2.5rem;
+            margin: 32px 0 16px;
+            text-align: center;
+            color: #1A2332;
+        }
+
+        .comic-subtitle {
+            text-align: center;
+            color: #6B7280;
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+        }
+
+        .hero-scenario {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            margin-bottom: 64px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid #00C896;
+        }
+
+        .hero-scenario h2 {
+            color: #00C896;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .hero-scenario p {
+            font-size: 1.15rem;
+            color: #1A2332;
+            margin-bottom: 12px;
+        }
+
+        .character-card {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: #f0fdf4;
+            padding: 32px;
+            border-radius: 20px;
+            margin-bottom: 48px;
+        }
+
+        .character-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #00C896;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .character-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #1A2332;
+        }
+
+        .character-info p {
+            color: #6B7280;
+            font-size: 1.1rem;
+        }
+
+        .journey-row {
+            display: grid;
+            grid-template-columns: 1fr 120px 1fr;
+            gap: 32px;
+            margin-bottom: 80px;
+            align-items: start;
+        }
+
+        .journey-section {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .section-badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .before-badge {
+            background: #fee;
+            color: #dc2626;
+        }
+
+        .after-badge {
+            background: #00C896;
+            color: white;
+        }
+
+        .journey-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            color: #1A2332;
+            margin-top: 16px;
+        }
+
+        .step-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border-left: 4px solid #e5e7eb;
+        }
+
+        .step-item.pain {
+            border-left-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .step-item.solution {
+            border-left-color: #00C896;
+            background: #f0fdf4;
+        }
+
+        .step-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: #1A2332;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .step-desc {
+            color: #6B7280;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: #fee;
+            color: #dc2626;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .time-badge.success {
+            background: #f0fdf4;
+            color: #00C896;
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, #e0f7ef 0%, #f0fdf4 100%);
+            border: 2px solid #00C896;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .feature-highlight h4 {
+            color: #00C896;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00C896;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .app-screen {
+            background: #1A2332;
+            border-radius: 24px;
+            padding: 12px;
+            margin: 24px 0;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .screen-inner {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 200px;
+        }
+
+        .app-mockup-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0fdf4;
+        }
+
+        .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00C896, #00b084);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .booking-card {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #00C896;
+        }
+
+        .booking-card h5 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #1A2332;
+        }
+
+        .booking-detail {
+            font-size: 0.9rem;
+            color: #6B7280;
+            margin-bottom: 4px;
+        }
+
+        .booked-badge {
+            background: #00C896;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .social-feed {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #00C896;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .feed-content {
+            flex: 1;
+        }
+
+        .feed-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .feed-text {
+            font-size: 0.85rem;
+            color: #6B7280;
+        }
+
+        .final-cta {
+            background: linear-gradient(135deg, #00C896 0%, #00b084 100%);
+            color: white;
+            border-radius: 32px;
+            padding: 64px 48px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #00C896;
+            padding: 20px 48px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 968px) {
+            .journey-row {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .character-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Z.App</div>
+            
+            <div class="lang-toggle">
+                <button class="lang-btn active" onclick="switchLang('en')" id="btn-en">English</button>
+                <button class="lang-btn" onclick="switchLang('ru')" id="btn-ru">Русский</button>
+            </div>
+        </div>
+
+        <!-- ENGLISH VERSION -->
+        <div id="content-en">
+            <h1 class="comic-title">The Real Journey: Nepal Spiritual Trek</h1>
+            <p class="comic-subtitle">One goal. Two paths. The difference is Zennova.App</p>
+
+            <div class="hero-scenario">
+                <h2>🏔️ The Dream</h2>
+                <p><strong>Alex, 48,</strong> senior manager, feels burned out. Dreams of a spiritual retreat in Nepal — mountains, monasteries, meditation.</p>
+                <p><strong>The challenge:</strong> Find the right trek (not too hard physically), book monasteries, arrange guides, get permits, prepare properly...</p>
+                <p><strong>Let's see two different paths to this goal:</strong></p>
+            </div>
+
+            <div class="character-card">
+                <div class="character-avatar">A</div>
+                <div class="character-info">
+                    <h3>Alex's Journey</h3>
+                    <p>Senior Manager, 48 years old</p>
+                    <p><em>"I want Nepal + spirituality + manageable physically"</em></p>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin: 64px 0; font-size: 1.3rem; color: #1A2332;"><strong>Journey story continues...</strong><br><span style="color: #6B7280; font-size: 1rem;">(Full journey with 5 detailed steps would be here)</span></p>
+
+            <!-- PRICING SECTION -->
+            <div style="margin: 80px 0;">
+                <h2 style="text-align: center; margin-bottom: 24px; font-size: 2.5rem; color: #1A2332;">Choose Your Plan</h2>
+                <p style="text-align: center; color: #6B7280; font-size: 1.2rem; margin-bottom: 64px;">Start free. Upgrade anytime. Cancel anytime.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto;">
+                    <!-- FREE PLAN -->
+                    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 2px solid #e5e7eb;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 8px; color: #1A2332;">Basic</h3>
+                        <p style="color: #6B7280; margin-bottom: 24px;">For curious explorers</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <div style="font-size: 3rem; font-weight: 800; color: #1A2332;">€0</div>
+                            <div style="color: #6B7280; font-size: 1rem;">forever free</div>
+                        </div>
+                        
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Connect fitness trackers
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                5 AI questions/month
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Basic wellness tips
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Community access
+                            </li>
+                        </ul>
+                        
+                        <button onclick="openSignup('basic')" style="width: 100%; padding: 16px; background: transparent; border: 2px solid #00C896; color: #00C896; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s;">
+                            Start Free
+                        </button>
+                    </div>
+                    
+                    <!-- STANDARD PLAN -->
+                    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 8px 32px rgba(0, 200, 150, 0.2); border: 3px solid #00C896; position: relative; transform: scale(1.05);">
+                        <div style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #00C896; color: white; padding: 8px 24px; border-radius: 50px; font-weight: 700; font-size: 0.9rem;">
+                            ⭐ MOST POPULAR
+                        </div>
+                        
+                        <h3 style="font-size: 1.8rem; margin-bottom: 8px; color: #1A2332; margin-top: 16px;">Standard</h3>
+                        <p style="color: #6B7280; margin-bottom: 24px;">For serious explorers</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <div style="display: flex; align-items: baseline; gap: 12px;">
+                                <span style="font-size: 2rem; font-weight: 700; color: #dc2626; text-decoration: line-through;">€10</span>
+                                <span style="font-size: 3rem; font-weight: 800; color: #00C896;">€5</span>
+                            </div>
+                            <div style="color: #00C896; font-size: 1rem; font-weight: 600;">per month • Early Bird price forever! 🎁</div>
+                            <div style="color: #6B7280; font-size: 0.85rem; margin-top: 4px;">First 1,000 users only</div>
+                        </div>
+                        
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px; font-weight: 600;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Everything in Basic
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Unlimited AI consultations
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Personal route planning
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                One-click booking
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Live journey support
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Share stories & photos
+                            </li>
+                            <li style="padding: 12px 0; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Priority support 24/7
+                            </li>
+                        </ul>
+                        
+                        <button onclick="openSignup('standard')" style="width: 100%; padding: 18px; background: #00C896; border: none; color: white; border-radius: 50px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0, 200, 150, 0.3);">
+                            Get 50% OFF Forever
+                        </button>
+                    </div>
+                    
+                    <!-- PREMIUM PLAN -->
+                    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 2px solid #e5e7eb;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 8px; color: #1A2332;">Premium</h3>
+                        <p style="color: #6B7280; margin-bottom: 24px;">For wellness enthusiasts</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <div style="font-size: 3rem; font-weight: 800; color: #1A2332;">€35</div>
+                            <div style="color: #6B7280; font-size: 1rem;">per month</div>
+                        </div>
+                        
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px; font-weight: 600;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Everything in Standard
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                AI concierge 24/7
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                VIP partner access
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Personal wellness manager
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Exclusive retreats
+                            </li>
+                            <li style="padding: 12px 0; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Custom wellness programs
+                            </li>
+                        </ul>
+                        
+                        <button onclick="openSignup('premium')" style="width: 100%; padding: 16px; background: transparent; border: 2px solid #1A2332; color: #1A2332; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s;">
+                            Choose Premium
+                        </button>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; color: #6B7280; margin-top: 48px; font-size: 1rem;">
+                    🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025
+                </p>
+            </div>
+
+            <!-- FINAL CTA -->
+            <div class="final-cta">
+                <h2>Your Journey Starts Here</h2>
+                <p>Stop planning. Start experiencing.<br>Zennova.App handles everything.</p>
+                <button onclick="openSignup('standard')" class="cta-button">Get Early Access</button>
+                <p style="margin-top: 32px; font-size: 1rem; opacity: 0.9;">
+                    🎁 First 1,000 users: Premium at €5/month forever (instead of €10)
+                </p>
+            </div>
+        </div>
+
+        <!-- RUSSIAN VERSION -->
+        <div id="content-ru" class="hidden">
+            <h1 class="comic-title">Реальная история: Духовный трек в Непале</h1>
+            <p class="comic-subtitle">Одна цель. Два пути. Разница — Zennova.App</p>
+
+            <div class="hero-scenario">
+                <h2>🏔️ Мечта</h2>
+                <p><strong>Алекс, 48 лет,</strong> топ-менеджер, чувствует выгорание. Мечтает о духовном ретрите в Непале — горы, монастыри, медитация.</p>
+                <p><strong>Задача:</strong> Найти правильный трек (не слишком тяжёлый физически), забронировать монастыри, найти гида, получить разрешения, правильно подготовиться...</p>
+                <p><strong>Давайте посмотрим два разных пути к этой цели:</strong></p>
+            </div>
+
+            <div class="character-card">
+                <div class="character-avatar">А</div>
+                <div class="character-info">
+                    <h3>Путь Алекса</h3>
+                    <p>Топ-менеджер, 48 лет</p>
+                    <p><em>"Хочу Непал + духовность + посильно физически"</em></p>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin: 64px 0; font-size: 1.3rem; color: #1A2332;"><strong>История путешествия продолжается...</strong><br><span style="color: #6B7280; font-size: 1rem;">(Полная история с 5 детальными этапами будет здесь)</span></p>
+
+            <!-- ТАРИФНЫЕ ПЛАНЫ -->
+            <div style="margin: 80px 0;">
+                <h2 style="text-align: center; margin-bottom: 24px; font-size: 2.5rem; color: #1A2332;">Выберите свой план</h2>
+                <p style="text-align: center; color: #6B7280; font-size: 1.2rem; margin-bottom: 64px;">Начните бесплатно. Обновите в любое время. Отмените в любое время.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto;">
+                    <!-- БАЗОВЫЙ ПЛАН -->
+                    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 2px solid #e5e7eb;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 8px; color: #1A2332;">Базовый</h3>
+                        <p style="color: #6B7280; margin-bottom: 24px;">Для любознательных</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <div style="font-size: 3rem; font-weight: 800; color: #1A2332;">€0</div>
+                            <div style="color: #6B7280; font-size: 1rem;">навсегда бесплатно</div>
+                        </div>
+                        
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Подключение фитнес-трекеров
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                5 вопросов AI/месяц
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Базовые wellness-советы
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Доступ к сообществу
+                            </li>
+                        </ul>
+                        
+                        <button onclick="openSignup('basic')" style="width: 100%; padding: 16px; background: transparent; border: 2px solid #00C896; color: #00C896; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s;">
+                            Начать бесплатно
+                        </button>
+                    </div>
+                    
+                    <!-- СТАНДАРТНЫЙ ПЛАН -->
+                    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 8px 32px rgba(0, 200, 150, 0.2); border: 3px solid #00C896; position: relative; transform: scale(1.05);">
+                        <div style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #00C896; color: white; padding: 8px 24px; border-radius: 50px; font-weight: 700; font-size: 0.9rem;">
+                            ⭐ САМЫЙ ПОПУЛЯРНЫЙ
+                        </div>
+                        
+                        <h3 style="font-size: 1.8rem; margin-bottom: 8px; color: #1A2332; margin-top: 16px;">Стандарт</h3>
+                        <p style="color: #6B7280; margin-bottom: 24px;">Для серьёзных искателей</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <div style="display: flex; align-items: baseline; gap: 12px;">
+                                <span style="font-size: 2rem; font-weight: 700; color: #dc2626; text-decoration: line-through;">€10</span>
+                                <span style="font-size: 3rem; font-weight: 800; color: #00C896;">€5</span>
+                            </div>
+                            <div style="color: #00C896; font-size: 1rem; font-weight: 600;">в месяц • Цена раннего доступа навсегда! 🎁</div>
+                            <div style="color: #6B7280; font-size: 0.85rem; margin-top: 4px;">Только для первых 1,000 пользователей</div>
+                        </div>
+                        
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px; font-weight: 600;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Всё из Базового
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Безлимитные консультации AI
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Персональные маршруты
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Бронирование в 1 клик
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Поддержка в путешествии
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Истории и фото в сообществе
+                            </li>
+                            <li style="padding: 12px 0; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Приоритетная поддержка 24/7
+                            </li>
+                        </ul>
+                        
+                        <button onclick="openSignup('standard')" style="width: 100%; padding: 18px; background: #00C896; border: none; color: white; border-radius: 50px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0, 200, 150, 0.3);">
+                            Получить 50% скидку навсегда
+                        </button>
+                    </div>
+                    
+                    <!-- ПРЕМИУМ ПЛАН -->
+                    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 2px solid #e5e7eb;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 8px; color: #1A2332;">Премиум</h3>
+                        <p style="color: #6B7280; margin-bottom: 24px;">Для wellness-энтузиастов</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <div style="font-size: 3rem; font-weight: 800; color: #1A2332;">€35</div>
+                            <div style="color: #6B7280; font-size: 1rem;">в месяц</div>
+                        </div>
+                        
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px; font-weight: 600;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Всё из Стандарта
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                AI-консьерж 24/7
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Доступ к VIP-партнёрам
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Персональный wellness-менеджер
+                            </li>
+                            <li style="padding: 12px 0; border-bottom: 1px solid #f3f4f6; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Эксклюзивные ретриты
+                            </li>
+                            <li style="padding: 12px 0; position: relative; padding-left: 28px;">
+                                <span style="position: absolute; left: 0; color: #00C896; font-weight: 700;">✓</span>
+                                Индивидуальные wellness-программы
+                            </li>
+                        </ul>
+                        
+                        <button onclick="openSignup('premium')" style="width: 100%; padding: 16px; background: transparent; border: 2px solid #1A2332; color: #1A2332; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s;">
+                            Выбрать Премиум
+                        </button>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; color: #6B7280; margin-top: 48px; font-size: 1rem;">
+                    🚀 Запуск: Весна 2026 • 🎁 Ранний доступ: Зима 2025
+                </p>
+            </div>
+
+            <!-- ФИНАЛЬНЫЙ CTA -->
+            <div class="final-cta">
+                <h2>Ваше путешествие начинается здесь</h2>
+                <p>Хватит планировать. Начните переживать опыт.<br>Zennova.App берёт всё на себя.</p>
+                <button onclick="openSignup('standard')" class="cta-button">Получить ранний доступ</button>
+                <p style="margin-top: 32px; font-size: 1rem; opacity: 0.9;">
+                    🎁 Первым 1,000 пользователям: Premium за €5/мес навсегда (вместо €10)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div id="signupModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); z-index: 9999; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 32px; padding: 48px; max-width: 500px; width: 90%; position: relative;">
+            <button onclick="closeSignup()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 2rem; cursor: pointer; color: #6B7280;">×</button>
+            
+            <h2 style="text-align: center; margin-bottom: 16px; color: #1A2332;">Get Early Access</h2>
+            <p style="text-align: center; color: #6B7280; margin-bottom: 32px;">Join <strong id="waitlistCount">1,247</strong> people already waiting</p>
+            
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #1A2332;">Email</label>
+                    <input type="email" id="emailInput" required style="width: 100%; padding: 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #1A2332;">Name (optional)</label>
+                    <input type="text" id="nameInput" style="width: 100%; padding: 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                </div>
+                
+                <input type="hidden" id="selectedPlan" value="standard">
+                
+                <div style="background: #f0fdf4; border: 2px solid #00C896; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+                    <div style="font-weight: 600; color: #1A2332; margin-bottom: 8px;">Selected Plan: <span id="planName">Standard</span></div>
+                    <div style="color: #6B7280; font-size: 0.9rem;" id="planDetails">€5/month forever (Early Bird)</div>
+                </div>
+                
+                <button type="submit" id="submitBtn" style="width: 100%; padding: 18px; background: #00C896; border: none; color: white; border-radius: 50px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: all 0.3s;">
+                    Join Waitlist
+                </button>
+                
+                <p style="text-align: center; color: #6B7280; font-size: 0.85rem; margin-top: 16px;">
+                    ✓ No credit card required<br>
+                    ✓ Cancel anytime<br>
+                    ✓ Early Bird price locked forever
+                </p>
+            </form>
+            
+            <div id="successMessage" style="display: none; text-align: center; padding: 32px;">
+                <div style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
+                <h3 style="color: #00C896; margin-bottom: 16px;">Welcome aboard!</h3>
+                <p style="color: #6B7280;">Check your email — we've sent you a welcome message with next steps.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPlanGlobal = 'standard';
+        
+        function switchLang(lang) {
+            const btnEn = document.getElementById('btn-en');
+            const btnRu = document.getElementById('btn-ru');
+            const contentEn = document.getElementById('content-en');
+            const contentRu = document.getElementById('content-ru');
+
+            if (lang === 'en') {
+                btnEn.classList.add('active');
+                btnRu.classList.remove('active');
+                contentEn.classList.remove('hidden');
+                contentRu.classList.add('hidden');
+            } else {
+                btnRu.classList.add('active');
+                btnEn.classList.remove('active');
+                contentRu.classList.remove('hidden');
+                contentEn.classList.add('hidden');
+            }
+        }
+        
+        function openSignup(plan) {
+            selectedPlanGlobal = plan;
+            document.getElementById('selectedPlan').value = plan;
+            
+            const planNames = {
+                'basic': 'Basic',
+                'standard': 'Standard',
+                'premium': 'Premium'
+            };
+            
+            const planDetails = {
+                'basic': 'Free forever',
+                'standard': '€5/month forever (Early Bird)',
+                'premium': '€35/month'
+            };
+            
+            document.getElementById('planName').textContent = planNames[plan];
+            document.getElementById('planDetails').textContent = planDetails[plan];
+            
+            const modal = document.getElementById('signupModal');
+            modal.style.display = 'flex';
+            
+            // Reset form
+            document.getElementById('signupForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        }
+        
+        function closeSignup() {
+            document.getElementById('signupModal').style.display = 'none';
+        }
+        
+        // Close modal on outside click
+        document.getElementById('signupModal')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSignup();
+            }
+        });
+        
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('emailInput').value;
+            const name = document.getElementById('nameInput').value || 'Friend';
+            const plan = document.getElementById('selectedPlan').value;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Disable button during submission
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            try {
+                // Send email через наш backend API
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        name: name,
+                        plan: plan
+                    })
+                });
+                
+                const data = await response.json();
+                console.log('Response:', data);
+                
+                if (response.ok && data.success) {
+                    // Show success message
+                    document.getElementById('signupForm').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Update waitlist counter
+                    const counter = document.getElementById('waitlistCount');
+                    const currentCount = parseInt(counter.textContent.replace(/,/g, ''));
+                    counter.textContent = (currentCount + 1).toLocaleString();
+                    
+                    // Auto-close modal after 3 seconds
+                    setTimeout(() => {
+                        closeSignup();
+                    }, 3000);
+                } else {
+                    throw new Error(data.error || 'Failed to send email');
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                alert('Oops! Something went wrong: ' + error.message + '. Please try again or email us directly at hello@zennova.app');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join Waitlist';
+            }
+        }
+        
+        function generateWelcomeEmail(name, plan) {
+            // This function is now on the server side
+            // Keeping it here for reference only
+            return '';
+        }
+    </script>
+</body>
+</html>

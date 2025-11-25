@@ -31,19 +31,48 @@ export default function ZennovaLanding() {
         setIsModalOpen(true);
     };
 
-    const handleSignup = async (e: React.FormEvent) => {
+    const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setFormState('loading');
 
-        // Mock API call
-        setTimeout(() => {
-            setFormState('success');
-            setWaitlistCount(prev => prev + 1);
-            toast({
-                title: "Welcome aboard! 🎉",
-                description: "Check your email — we've sent you a welcome message.",
+        const formData = new FormData(e.currentTarget);
+        const email = formData.get('email');
+        const name = formData.get('name');
+
+        try {
+            const response = await fetch('/api/signup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email,
+                    name,
+                    plan: selectedPlan
+                }),
             });
-        }, 1500);
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setFormState('success');
+                setWaitlistCount(prev => prev + 1);
+                toast({
+                    title: "Welcome aboard! 🎉",
+                    description: "Check your email — we've sent you a welcome message.",
+                });
+            } else {
+                throw new Error(data.error || 'Failed to signup');
+            }
+        } catch (error) {
+            console.error(error);
+            toast({
+                title: "Server Connection Issue",
+                description: "We are connecting the backend. Please try again in a moment.",
+                variant: "destructive",
+            });
+            setFormState('idle');
+        }
     };
 
     return (
@@ -441,12 +470,12 @@ export default function ZennovaLanding() {
                                 <form onSubmit={handleSignup}>
                                     <div style={{marginBottom: '20px'}}>
                                         <label style={{display: 'block', marginBottom: '8px', fontWeight: 600, color: '#1A2332'}}>Email</label>
-                                        <input type="email" required style={{width: '100%', padding: '16px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '1rem'}} />
+                                        <input name="email" type="email" required style={{width: '100%', padding: '16px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '1rem'}} />
                                     </div>
                                     
                                     <div style={{marginBottom: '20px'}}>
                                         <label style={{display: 'block', marginBottom: '8px', fontWeight: 600, color: '#1A2332'}}>Name (optional)</label>
-                                        <input type="text" style={{width: '100%', padding: '16px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '1rem'}} />
+                                        <input name="name" type="text" style={{width: '100%', padding: '16px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '1rem'}} />
                                     </div>
                                     
                                     <div style={{background: '#f0fdf4', border: '2px solid #00C896', borderRadius: '12px', padding: '16px', marginBottom: '24px'}}>

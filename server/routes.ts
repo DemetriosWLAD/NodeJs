@@ -20,11 +20,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       };
 
       // Send email via Resend API
+      const resendApiKey = process.env.RESEND_API_KEY;
+      
+      if (!resendApiKey) {
+        return res.status(500).json({ error: 'Resend API key not configured' });
+      }
+
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer re_2yi3YnMY_Mo7rzKc2SQRtnPpxfksRP7Mu'
+          'Authorization': `Bearer ${resendApiKey}`
         },
         body: JSON.stringify({
           from: 'Zennova.App <onboarding@resend.dev>',

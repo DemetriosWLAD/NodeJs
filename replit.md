@@ -13,6 +13,9 @@ The project follows a monorepo structure with a React/Vite frontend, Express.js 
 - **Community Section**: New section targeting wellness influencers with stats and feature cards
 - **Feed Section**: New section showcasing user posts/content with likes and comments
 - **Responsive Design**: Added responsive CSS for all new sections and demo modal
+- **Demo Color Cleanup**: Updated demo.html to use brand palette only (green #00C896, white, beige #FAF8F5, purple #8B5CF6)
+- **Demo Content Cleanup**: Removed emotional alerts and stress messaging, replaced with neutral wellness route/journey terminology
+- **Updated Messaging**: Landing page now emphasizes "app of apps" / "one window" concept with seamless booking flow (body signals → route → hotel/retreat/flights in one click)
 
 ## User Preferences
 

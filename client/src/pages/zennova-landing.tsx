@@ -16,11 +16,11 @@ const translations = {
             joinWaitlist: "Join Waitlist"
         },
         hero: {
-            badge: "For True Wellness Warriors",
-            title1: "Don't track life —",
-            title2: "navigate it.",
-            title3: "All in one app.",
-            subtitle: "We create new life standard — wellness navigation.",
+            badge: "App of Apps • One Window for Wellness",
+            title1: "From signal to",
+            title2: "booking",
+            title3: "in one click.",
+            subtitle: "Body signals → Optimal route → Hotel, retreat, flight — all booked in seconds. No more juggling 10+ apps.",
             cta: "Start Your Journey",
             demo: "See How It Works",
             countries: "47 countries",
@@ -40,14 +40,14 @@ const translations = {
         },
         solution: {
             label: "The Solution",
-            title: "How AI Navigation Works",
-            subtitle: "From data to action in 5 simple steps",
+            title: "One Window for Everything",
+            subtitle: "Wellness apps + Social network + Booking platform — all in one place",
             steps: [
-                { title: "Connect", text: "Link your wearables, health apps, and wellness data. Apple Health, Garmin, Whoop, Oura — all unified." },
-                { title: "Understand", text: "AI analyzes your patterns, goals, and preferences. It learns what works for YOU specifically." },
-                { title: "Navigate", text: "Get personalized recommendations: \"Your HRV is low — skip HIIT today, try yoga instead.\"" },
-                { title: "Act", text: "One-click booking for retreats, classes, and experiences. No research needed — AI did it for you." },
-                { title: "Thrive", text: "Build sustainable habits with our caring community. Replace scattered routines with a positive lifestyle." }
+                { title: "Connect", text: "Link all your devices and apps. Apple Health, Garmin, Whoop, Oura — unified in one window." },
+                { title: "Detect", text: "AI reads your body signals: sleep, HRV, activity, recovery. It understands what you need." },
+                { title: "Route", text: "Get optimal recovery routes: spa day today, weekend retreat, or a wellness journey abroad." },
+                { title: "Book", text: "Hotel, retreat, program + flights and trains — all booked in one click. No more separate apps." },
+                { title: "Share", text: "Connect with the community, share your journey, find like-minded wellness enthusiasts." }
             ],
             privacy: {
                 title: "Your data stays yours.",
@@ -72,11 +72,11 @@ const translations = {
         features: {
             label: "Key Features",
             title: "Finally! A Universal Solution",
-            subtitle: "Three pillars of wellness navigation",
+            subtitle: "The best of wellness apps, social networks, and booking platforms — in one window",
             cards: [
-                { icon: "💚", title: "Healthy Attachment", text: "Replace scattered routines with a sustainable lifestyle. It's not tracking — it's caring. Build positive habits that stick.", list: ["Unified wellness dashboard", "Caring community support", "Progress visualization"] },
-                { icon: "⚡", title: "1-Click Actions", text: "From data to decision in seconds. Simple steps instead of complex research and endless scrolling.", list: ["AI recommendations", "Instant booking", "Smart scheduling"] },
-                { icon: "🎯", title: "One Wellness Hub", text: "Replace 10+ apps with one intelligent platform. Everything connected. Everything in sync.", list: ["50+ device integrations", "Unified data view", "Cross-platform sync"] }
+                { icon: "🗺️", title: "Smart Routes", text: "From body signals to booking in one flow. AI creates optimal recovery routes: spa, retreat, or wellness journey — with transport and accommodation included.", list: ["Body signal recognition", "Personalized routes", "Complete trip planning"] },
+                { icon: "⚡", title: "1-Click Booking", text: "Hotel, retreat, wellness program + flights and trains — all booked in seconds. No more juggling booking apps.", list: ["Instant booking", "Integrated transport", "Unified checkout"] },
+                { icon: "💚", title: "One Window", text: "Wellness tracking + Social community + Booking platform. Everything you need, unified. No more doing it all separately.", list: ["50+ device integrations", "Community & sharing", "All-in-one platform"] }
             ]
         },
         trust: {
@@ -211,11 +211,11 @@ const translations = {
             joinWaitlist: "Присоединиться"
         },
         hero: {
-            badge: "Для настоящих фанатов здоровья",
-            title1: "Не отслеживай жизнь —",
-            title2: "управляй ей.",
-            title3: "Все в одном приложении.",
-            subtitle: "Мы создаем новый стандарт жизни — навигация здоровья.",
+            badge: "Приложение приложений • Одно окно для здоровья",
+            title1: "От сигнала до",
+            title2: "бронирования",
+            title3: "в один клик.",
+            subtitle: "Сигналы тела → Оптимальный маршрут → Отель, ретрит, билеты — всё за секунды. Больше не нужно жонглировать 10+ приложениями.",
             cta: "Начать путешествие",
             demo: "Посмотреть демо",
             countries: "47 стран",
@@ -235,14 +235,14 @@ const translations = {
         },
         solution: {
             label: "Решение",
-            title: "Как работает AI-навигация",
-            subtitle: "От данных к действиям за 5 простых шагов",
+            title: "Одно окно для всего",
+            subtitle: "Wellness-приложения + Соцсеть + Платформа бронирования — всё в одном месте",
             steps: [
-                { title: "Подключение", text: "Свяжите ваши устройства, приложения здоровья и wellness-данные. Apple Health, Garmin, Whoop, Oura — все объединено." },
-                { title: "Понимание", text: "AI анализирует ваши паттерны, цели и предпочтения. Он учится тому, что работает именно для ВАС." },
-                { title: "Навигация", text: "Получайте персональные рекомендации: \"Ваш HRV низкий — пропустите HIIT сегодня, попробуйте йогу.\"" },
-                { title: "Действие", text: "Бронирование в один клик для ретритов, классов и опытов. Никаких исследований — AI сделал это за вас." },
-                { title: "Процветание", text: "Формируйте устойчивые привычки с заботливым сообществом. Замените разрозненные рутины на позитивный образ жизни." }
+                { title: "Подключение", text: "Объедините все устройства и приложения. Apple Health, Garmin, Whoop, Oura — всё в одном окне." },
+                { title: "Распознавание", text: "AI читает сигналы тела: сон, HRV, активность, восстановление. Он понимает, что вам нужно." },
+                { title: "Маршрут", text: "Получите оптимальный маршрут восстановления: спа сегодня, ретрит на выходные или wellness-путешествие." },
+                { title: "Бронирование", text: "Отель, ретрит, программа + авиа и ж/д билеты — всё за один клик. Больше никаких отдельных приложений." },
+                { title: "Сообщество", text: "Общайтесь с единомышленниками, делитесь путешествиями, находите wellness-партнёров." }
             ],
             privacy: {
                 title: "Ваши данные остаются вашими.",
@@ -267,11 +267,11 @@ const translations = {
         features: {
             label: "Ключевые функции",
             title: "Наконец-то! Универсальное решение",
-            subtitle: "Три столпа wellness-навигации",
+            subtitle: "Лучшее из wellness-приложений, соцсетей и сервисов бронирования — в одном окне",
             cards: [
-                { icon: "💚", title: "Здоровая привязанность", text: "Замените разрозненные рутины на устойчивый образ жизни. Это не отслеживание — это забота. Формируйте позитивные привычки.", list: ["Единая wellness-панель", "Заботливое сообщество", "Визуализация прогресса"] },
-                { icon: "⚡", title: "Действия в 1 клик", text: "От данных к решению за секунды. Простые шаги вместо сложных исследований и бесконечного скроллинга.", list: ["AI рекомендации", "Мгновенное бронирование", "Умное планирование"] },
-                { icon: "🎯", title: "Единый Wellness Хаб", text: "Замените 10+ приложений одной интеллектуальной платформой. Все связано. Все синхронизировано.", list: ["50+ интеграций устройств", "Единый просмотр данных", "Кросс-платформенная синхронизация"] }
+                { icon: "🗺️", title: "Умные маршруты", text: "От сигналов тела до бронирования в одном потоке. AI создаёт оптимальные маршруты восстановления: спа, ретрит или путешествие — с транспортом и проживанием.", list: ["Распознавание сигналов тела", "Персональные маршруты", "Полное планирование поездки"] },
+                { icon: "⚡", title: "Бронирование в 1 клик", text: "Отель, ретрит, wellness-программа + авиа и ж/д билеты — всё за секунды. Больше не нужно переключаться между приложениями.", list: ["Мгновенное бронирование", "Интегрированный транспорт", "Единая оплата"] },
+                { icon: "💚", title: "Одно окно", text: "Wellness-трекинг + Соцсеть + Бронирование. Всё что нужно — объединено. Больше не нужно делать всё по отдельности.", list: ["50+ интеграций устройств", "Сообщество и обмен", "Всё-в-одном платформа"] }
             ]
         },
         trust: {

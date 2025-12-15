@@ -1,6 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Email signup endpoint
@@ -19,36 +22,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'premium': 'Premium (€35/month)'
       };
 
-      // Send email via Resend API
-      const resendApiKey = process.env.RESEND_API_KEY;
-      
-      if (!resendApiKey) {
-        return res.status(500).json({ error: 'Resend API key not configured' });
-      }
-
-      const response = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${resendApiKey}`
-        },
-        body: JSON.stringify({
-          from: 'Zennova.App <onboarding@resend.dev>',
-          to: [email],
-          subject: '🎉 Welcome to Zennova.App Early Access!',
-          html: generateWelcomeEmail(name || 'Friend', plan, planNames)
-        })
+      // Send email via Resend SDK
+      const { data, error } = await resend.emails.send({
+        from: 'ZenNova <onboarding@resend.dev>',
+        to: [email],
+        subject: `Welcome to ZenNova, ${name || 'Friend'}! 🌟`,
+        html: generateWelcomeEmail(name || 'Friend', plan, planNames)
       });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        console.log('Email sent successfully:', data);
-        res.json({ success: true, message: 'Email sent!' });
-      } else {
-        console.error('Resend API error:', data);
-        res.status(400).json({ error: (data as any).message || 'Failed to send email' });
+      if (error) {
+        console.error('Resend API error:', error);
+        return res.status(400).json({ error: error.message || 'Failed to send email' });
       }
+
+      console.log(`✅ Email sent to ${email} - ID: ${data?.id}`);
+      res.json({ success: true, message: 'Email sent!', emailId: data?.id });
     } catch (error: any) {
       console.error('Server error:', error);
       res.status(500).json({ error: 'Server error: ' + error.message });

@@ -1,0 +1,56 @@
+# ZenNova.App
+
+## Overview
+
+ZenNova is an AI-powered wellness navigation platform designed to replace multiple wellness apps with a single intelligent hub. The application serves as a landing page and waitlist signup system for the ZenNova wellness service, featuring email collection via Resend API and a modern React-based frontend.
+
+The project follows a monorepo structure with a React/Vite frontend, Express.js backend, and PostgreSQL database using Drizzle ORM for schema management.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite with custom plugins for Replit integration
+- **Routing**: Wouter (lightweight React router)
+- **Styling**: Tailwind CSS v4 with custom CSS variables and a dedicated ZenNova design system
+- **UI Components**: shadcn/ui component library with Radix UI primitives
+- **State Management**: TanStack React Query for server state
+- **Fonts**: Inter, Space Grotesk, and JetBrains Mono
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js
+- **Language**: TypeScript with ESM modules
+- **Development**: tsx for hot-reloading during development
+- **Production**: esbuild for bundling the server
+
+### Data Storage
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Database**: PostgreSQL (via Neon serverless driver)
+- **Schema Location**: `shared/schema.ts` for shared type definitions
+- **Current Storage**: In-memory storage implementation exists as fallback (`server/storage.ts`)
+
+### Key Design Patterns
+- **Monorepo Structure**: Client, server, and shared code in separate directories
+- **Path Aliases**: `@/` for client source, `@shared/` for shared modules
+- **API Pattern**: RESTful endpoints under `/api/` prefix
+- **Environment-based Builds**: Separate entry points for development (`index-dev.ts`) and production (`index-prod.ts`)
+
+## External Dependencies
+
+### Third-Party Services
+- **Resend**: Email delivery service for waitlist signup confirmations (requires `RESEND_API_KEY` environment variable)
+- **Neon Database**: Serverless PostgreSQL hosting (requires `DATABASE_URL` environment variable)
+
+### Key NPM Packages
+- **Frontend**: React, Vite, Tailwind CSS, Radix UI components, TanStack Query
+- **Backend**: Express.js, Drizzle ORM, Resend SDK
+- **Database**: `@neondatabase/serverless`, `drizzle-orm`, `drizzle-kit`
+- **Validation**: Zod with drizzle-zod integration
+
+### Development Tools
+- **Replit Plugins**: Runtime error overlay, cartographer, dev banner
+- **Database Migrations**: Drizzle Kit with `db:push` command

@@ -6,11 +6,11 @@ import { useToast } from '@/hooks/use-toast';
 type PlanType = 'basic' | 'standard' | 'premium';
 
 export default function ZennovaLanding() {
-    const [lang, setLang] = useState<'en' | 'ru'>('en');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedPlan, setSelectedPlan] = useState<PlanType>('standard');
     const [waitlistCount, setWaitlistCount] = useState(1247);
     const [formState, setFormState] = useState<'idle' | 'loading' | 'success'>('idle');
+    const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
     const { toast } = useToast();
 
     const planNames = {
@@ -42,14 +42,8 @@ export default function ZennovaLanding() {
         try {
             const response = await fetch('/api/signup', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email,
-                    name,
-                    plan: selectedPlan
-                }),
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, name, plan: selectedPlan }),
             });
 
             const data = await response.json();
@@ -58,462 +52,591 @@ export default function ZennovaLanding() {
                 setFormState('success');
                 setWaitlistCount(prev => prev + 1);
                 toast({
-                    title: "Welcome aboard! 🎉",
-                    description: "Check your email — we've sent you a welcome message.",
+                    title: "Welcome to ZenNova! 🎉",
+                    description: "Check your email for a welcome message.",
                 });
             } else {
                 throw new Error(data.error || 'Failed to signup');
             }
-        } catch (error) {
-            console.error(error);
+        } catch (error: any) {
             toast({
-                title: "Server Connection Issue",
-                description: "We are connecting the backend. Please try again in a moment.",
+                title: "Oops!",
+                description: error.message || "Something went wrong. Please try again.",
                 variant: "destructive",
             });
             setFormState('idle');
         }
     };
 
+    const scrollToSection = (id: string) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    const faqs = [
+        {
+            q: "When will ZenNova launch?",
+            a: "Beta access starts Winter 2025 for waitlist members. Full launch is planned for Spring 2026. Early adopters get lifetime pricing lock."
+        },
+        {
+            q: "Which fitness trackers do you support?",
+            a: "We integrate with Apple Health, Google Fit, Garmin, Fitbit, Whoop, Oura, and 50+ other devices. Your data stays unified in one place."
+        },
+        {
+            q: "How does AI personalization work?",
+            a: "Our AI analyzes your health data, goals, and preferences to provide tailored recommendations — from daily routines to retreat bookings. The more you use it, the smarter it gets."
+        },
+        {
+            q: "Is my health data secure?",
+            a: "Absolutely. We use bank-level encryption, never sell your data, and are GDPR compliant. Your wellness data is yours alone."
+        },
+        {
+            q: "Can I cancel anytime?",
+            a: "Yes! No contracts, no commitments. Cancel with one click whenever you want. Early Bird pricing stays locked even if you pause and return."
+        },
+        {
+            q: "What makes ZenNova different from other wellness apps?",
+            a: "We don't just track — we navigate. One unified hub replaces 10+ apps. AI turns your data into actionable steps. One-click booking for retreats, classes, and experiences."
+        }
+    ];
+
     return (
-        <div className="zennova-body min-h-screen">
-            <div className="z-container">
-                <div className="z-header">
-                    <div className="z-logo">Z.App</div>
-                    
-                    <div className="z-lang-toggle">
-                        <button 
-                            className={`z-lang-btn ${lang === 'en' ? 'active' : ''}`} 
-                            onClick={() => setLang('en')}
-                        >
-                            English
-                        </button>
-                        <button 
-                            className={`z-lang-btn ${lang === 'ru' ? 'active' : ''}`} 
-                            onClick={() => setLang('ru')}
-                        >
-                            Русский
-                        </button>
+        <div className="zn-body">
+            {/* HEADER */}
+            <header className="zn-header" data-testid="header">
+                <nav className="zn-nav">
+                    <a href="#" className="zn-logo" data-testid="logo">ZenNova</a>
+                    <div className="zn-nav-links">
+                        <a href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToSection('how-it-works'); }} data-testid="link-how-it-works">How It Works</a>
+                        <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }} data-testid="link-features">Features</a>
+                        <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }} data-testid="link-pricing">Pricing</a>
+                        <button className="zn-nav-cta" onClick={() => openSignup('standard')} data-testid="button-nav-cta">Join Waitlist</button>
                     </div>
-                </div>
+                </nav>
+            </header>
 
-                {/* ENGLISH VERSION */}
-                <div className={lang === 'en' ? '' : 'z-hidden'}>
-                    <h1 className="z-comic-title">The Real Journey: Nepal Spiritual Trek</h1>
-                    <p className="z-comic-subtitle">One goal. Two paths. The difference is Zennova.App</p>
-
-                    <div className="z-hero-scenario">
-                        <h2>🏔️ The Dream</h2>
-                        <p><strong>Alex, 48,</strong> senior manager, feels burned out. Dreams of a spiritual retreat in Nepal — mountains, monasteries, meditation.</p>
-                        <p><strong>The challenge:</strong> Find the right trek (not too hard physically), book monasteries, arrange guides, get permits, prepare properly...</p>
-                        <p><strong>Let's see two different paths to this goal:</strong></p>
+            {/* SECTION 1: HERO */}
+            <section className="zn-hero" id="hero" data-testid="section-hero">
+                <div className="zn-hero-content">
+                    <div className="zn-hero-badge" data-testid="hero-badge">
+                        <span className="zn-pulse"></span>
+                        For True Wellness Warriors
                     </div>
-
-                    <div className="z-character-card">
-                        <div className="z-character-avatar">A</div>
-                        <div className="z-character-info">
-                            <h3>Alex's Journey</h3>
-                            <p>Senior Manager, 48 years old</p>
-                            <p><em>"I want Nepal + spirituality + manageable physically"</em></p>
-                        </div>
-                    </div>
-
-                    <p style={{textAlign: 'center', margin: '64px 0', fontSize: '1.3rem', color: '#1A2332'}}>
-                        <strong>Journey story continues...</strong><br/>
-                        <span style={{color: '#6B7280', fontSize: '1rem'}}>(Full journey with 5 detailed steps would be here)</span>
+                    <h1 className="zn-hero-title" data-testid="hero-title">
+                        Don't track life —<br />
+                        <span className="zn-gradient-text">navigate it.</span><br />
+                        All in one app.
+                    </h1>
+                    <p className="zn-hero-subtitle" data-testid="hero-subtitle">
+                        We create new life standard — wellness navigation.
                     </p>
-
-                    {/* PRICING SECTION */}
-                    <div style={{margin: '80px 0'}}>
-                        <h2 style={{textAlign: 'center', marginBottom: '24px', fontSize: '2.5rem', color: '#1A2332'}}>Choose Your Plan</h2>
-                        <p style={{textAlign: 'center', color: '#6B7280', fontSize: '1.2rem', marginBottom: '64px'}}>Start free. Upgrade anytime. Cancel anytime.</p>
-                        
-                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px', maxWidth: '1200px', margin: '0 auto'}}>
-                            {/* FREE PLAN */}
-                            <div style={{background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)', border: '2px solid #e5e7eb'}}>
-                                <h3 style={{fontSize: '1.8rem', marginBottom: '8px', color: '#1A2332'}}>Basic</h3>
-                                <p style={{color: '#6B7280', marginBottom: '24px'}}>For curious explorers</p>
-                                
-                                <div style={{marginBottom: '32px'}}>
-                                    <div style={{fontSize: '3rem', fontWeight: 800, color: '#1A2332'}}>€0</div>
-                                    <div style={{color: '#6B7280', fontSize: '1rem'}}>forever free</div>
-                                </div>
-                                
-                                <ul style={{listStyle: 'none', marginBottom: '32px'}}>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Connect fitness trackers
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        5 AI questions/month
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Basic wellness tips
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Community access
-                                    </li>
-                                </ul>
-                                
-                                <button onClick={() => openSignup('basic')} style={{width: '100%', padding: '16px', background: 'transparent', border: '2px solid #00C896', color: '#00C896', borderRadius: '50px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', transition: 'all 0.3s'}}>
-                                    Start Free
-                                </button>
-                            </div>
-                            
-                            {/* STANDARD PLAN */}
-                            <div style={{background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 8px 32px rgba(0, 200, 150, 0.2)', border: '3px solid #00C896', position: 'relative', transform: 'scale(1.05)'}}>
-                                <div style={{position: 'absolute', top: '-16px', left: '50%', transform: 'translateX(-50%)', background: '#00C896', color: 'white', padding: '8px 24px', borderRadius: '50px', fontWeight: 700, fontSize: '0.9rem'}}>
-                                    ⭐ MOST POPULAR
-                                </div>
-                                
-                                <h3 style={{fontSize: '1.8rem', marginBottom: '8px', color: '#1A2332', marginTop: '16px'}}>Standard</h3>
-                                <p style={{color: '#6B7280', marginBottom: '24px'}}>For serious explorers</p>
-                                
-                                <div style={{marginBottom: '32px'}}>
-                                    <div style={{display: 'flex', alignItems: 'baseline', gap: '12px'}}>
-                                        <span style={{fontSize: '2rem', fontWeight: 700, color: '#dc2626', textDecoration: 'line-through'}}>€10</span>
-                                        <span style={{fontSize: '3rem', fontWeight: 800, color: '#00C896'}}>€5</span>
-                                    </div>
-                                    <div style={{color: '#00C896', fontSize: '1rem', fontWeight: 600}}>per month • Early Bird price forever! 🎁</div>
-                                    <div style={{color: '#6B7280', fontSize: '0.85rem', marginTop: '4px'}}>First 1,000 users only</div>
-                                </div>
-                                
-                                <ul style={{listStyle: 'none', marginBottom: '32px'}}>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px', fontWeight: 600}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Everything in Basic
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Unlimited AI consultations
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Personal route planning
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        One-click booking
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Live journey support
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Share stories & photos
-                                    </li>
-                                    <li style={{padding: '12px 0', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Priority support 24/7
-                                    </li>
-                                </ul>
-                                
-                                <button onClick={() => openSignup('standard')} style={{width: '100%', padding: '18px', background: '#00C896', border: 'none', color: 'white', borderRadius: '50px', fontWeight: 700, fontSize: '1.1rem', cursor: 'pointer', transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(0, 200, 150, 0.3)'}}>
-                                    Get 50% OFF Forever
-                                </button>
-                            </div>
-                            
-                            {/* PREMIUM PLAN */}
-                            <div style={{background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)', border: '2px solid #e5e7eb'}}>
-                                <h3 style={{fontSize: '1.8rem', marginBottom: '8px', color: '#1A2332'}}>Premium</h3>
-                                <p style={{color: '#6B7280', marginBottom: '24px'}}>For wellness enthusiasts</p>
-                                
-                                <div style={{marginBottom: '32px'}}>
-                                    <div style={{fontSize: '3rem', fontWeight: 800, color: '#1A2332'}}>€35</div>
-                                    <div style={{color: '#6B7280', fontSize: '1rem'}}>per month</div>
-                                </div>
-                                
-                                <ul style={{listStyle: 'none', marginBottom: '32px'}}>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px', fontWeight: 600}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Everything in Standard
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        AI concierge 24/7
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        VIP partner access
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Personal wellness manager
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Exclusive retreats
-                                    </li>
-                                    <li style={{padding: '12px 0', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Custom wellness programs
-                                    </li>
-                                </ul>
-                                
-                                <button onClick={() => openSignup('premium')} style={{width: '100%', padding: '16px', background: 'transparent', border: '2px solid #1A2332', color: '#1A2332', borderRadius: '50px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', transition: 'all 0.3s'}}>
-                                    Choose Premium
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <p style={{textAlign: 'center', color: '#6B7280', marginTop: '48px', fontSize: '1rem'}}>
-                            🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025
-                        </p>
+                    <div className="zn-hero-ctas">
+                        <button className="zn-btn-primary" onClick={() => openSignup('standard')} data-testid="button-hero-cta">
+                            Start Your Journey
+                        </button>
+                        <button className="zn-btn-secondary" onClick={() => scrollToSection('how-it-works')} data-testid="button-hero-demo">
+                            See How It Works
+                        </button>
                     </div>
-
-                    {/* FINAL CTA */}
-                    <div className="z-final-cta">
-                        <h2>Your Journey Starts Here</h2>
-                        <p>Stop planning. Start experiencing.<br/>Zennova.App handles everything.</p>
-                        <button onClick={() => openSignup('standard')} className="z-cta-button">Get Early Access</button>
-                        <p style={{marginTop: '32px', fontSize: '1rem', opacity: 0.9}}>
-                            🎁 First 1,000 users: Premium at €5/month forever (instead of €10)
-                        </p>
+                    <div className="zn-trust-bar" data-testid="trust-bar">
+                        <div className="zn-trust-item">
+                            <span className="zn-trust-icon">🌍</span>
+                            <span>47 countries</span>
+                        </div>
+                        <div className="zn-trust-item">
+                            <span className="zn-trust-icon">✨</span>
+                            <span>{waitlistCount.toLocaleString()} early adopters</span>
+                        </div>
+                        <div className="zn-trust-item">
+                            <span className="zn-trust-icon">🔒</span>
+                            <span>Privacy-first</span>
+                        </div>
                     </div>
                 </div>
-
-                {/* RUSSIAN VERSION */}
-                <div className={lang === 'ru' ? '' : 'z-hidden'}>
-                    <h1 className="z-comic-title">Реальная история: Духовный трек в Непале</h1>
-                    <p className="z-comic-subtitle">Одна цель. Два пути. Разница — Zennova.App</p>
-
-                    <div className="z-hero-scenario">
-                        <h2>🏔️ Мечта</h2>
-                        <p><strong>Алекс, 48 лет,</strong> топ-менеджер, чувствует выгорание. Мечтает о духовном ретрите в Непале — горы, монастыри, медитация.</p>
-                        <p><strong>Задача:</strong> Найти правильный трек (не слишком тяжёлый физически), забронировать монастыри, найти гида, получить разрешения, правильно подготовиться...</p>
-                        <p><strong>Давайте посмотрим два разных пути к этой цели:</strong></p>
-                    </div>
-
-                    <div className="z-character-card">
-                        <div className="z-character-avatar">А</div>
-                        <div className="z-character-info">
-                            <h3>Путь Алекса</h3>
-                            <p>Топ-менеджер, 48 лет</p>
-                            <p><em>"Хочу Непал + духовность + посильно физически"</em></p>
+                <div className="zn-hero-visual">
+                    <div className="zn-phone-mockup">
+                        <div className="zn-phone-screen">
+                            <div className="zn-app-header">
+                                <span className="zn-app-logo">ZN</span>
+                                <span className="zn-app-title">Your Navigator</span>
+                            </div>
+                            <div className="zn-app-card">
+                                <div className="zn-app-card-icon">🧬</div>
+                                <div>
+                                    <div className="zn-app-card-title">AI Insight</div>
+                                    <div className="zn-app-card-text">Your HRV is 15% up! Perfect day for HIIT.</div>
+                                </div>
+                            </div>
+                            <div className="zn-app-card">
+                                <div className="zn-app-card-icon">📅</div>
+                                <div>
+                                    <div className="zn-app-card-title">Recommended</div>
+                                    <div className="zn-app-card-text">Yoga retreat in Bali — matches your goals</div>
+                                </div>
+                            </div>
+                            <button className="zn-app-btn">Book in 1 Click</button>
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    <p style={{textAlign: 'center', margin: '64px 0', fontSize: '1.3rem', color: '#1A2332'}}>
-                        <strong>История путешествия продолжается...</strong><br/>
-                        <span style={{color: '#6B7280', fontSize: '1rem'}}>(Полная история с 5 детальными этапами будет здесь)</span>
+            {/* SECTION 2: THE PROBLEM */}
+            <section className="zn-section zn-problem" id="problem" data-testid="section-problem">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">The Problem</span>
+                        <h2 className="zn-section-title">Sound Familiar?</h2>
+                        <p className="zn-section-subtitle">You're tracking everything. But nothing feels connected.</p>
+                    </div>
+                    <div className="zn-problem-grid">
+                        <div className="zn-problem-card">
+                            <div className="zn-problem-icon">📱</div>
+                            <h3>App Overload</h3>
+                            <p>10+ apps for fitness, sleep, nutrition, meditation... yet nothing talks to each other.</p>
+                        </div>
+                        <div className="zn-problem-card">
+                            <div className="zn-problem-icon">🔍</div>
+                            <h3>Hours of Research</h3>
+                            <p>Finding the right retreat, class, or wellness experience takes forever. Too many options, no guidance.</p>
+                        </div>
+                        <div className="zn-problem-card">
+                            <div className="zn-problem-icon">📊</div>
+                            <h3>Data Without Action</h3>
+                            <p>You have all the numbers — HRV, steps, calories — but what should you actually DO with them?</p>
+                        </div>
+                        <div className="zn-problem-card">
+                            <div className="zn-problem-icon">😤</div>
+                            <h3>Scattered Habits</h3>
+                            <p>Your wellness routine feels fragmented. Tracking becomes a chore, not a lifestyle.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 3: THE SOLUTION (AI) */}
+            <section className="zn-section zn-solution" id="how-it-works" data-testid="section-solution">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">The Solution</span>
+                        <h2 className="zn-section-title">How AI Navigation Works</h2>
+                        <p className="zn-section-subtitle">From data to action in 5 simple steps</p>
+                    </div>
+                    <div className="zn-steps-timeline">
+                        <div className="zn-step" data-testid="step-1">
+                            <div className="zn-step-number">1</div>
+                            <div className="zn-step-content">
+                                <h3>Connect</h3>
+                                <p>Link your wearables, health apps, and wellness data. Apple Health, Garmin, Whoop, Oura — all unified.</p>
+                            </div>
+                        </div>
+                        <div className="zn-step" data-testid="step-2">
+                            <div className="zn-step-number">2</div>
+                            <div className="zn-step-content">
+                                <h3>Understand</h3>
+                                <p>AI analyzes your patterns, goals, and preferences. It learns what works for YOU specifically.</p>
+                            </div>
+                        </div>
+                        <div className="zn-step" data-testid="step-3">
+                            <div className="zn-step-number">3</div>
+                            <div className="zn-step-content">
+                                <h3>Navigate</h3>
+                                <p>Get personalized recommendations: "Your HRV is low — skip HIIT today, try yoga instead."</p>
+                            </div>
+                        </div>
+                        <div className="zn-step" data-testid="step-4">
+                            <div className="zn-step-number">4</div>
+                            <div className="zn-step-content">
+                                <h3>Act</h3>
+                                <p>One-click booking for retreats, classes, and experiences. No research needed — AI did it for you.</p>
+                            </div>
+                        </div>
+                        <div className="zn-step" data-testid="step-5">
+                            <div className="zn-step-number">5</div>
+                            <div className="zn-step-content">
+                                <h3>Thrive</h3>
+                                <p>Build sustainable habits with our caring community. Replace scattered routines with a positive lifestyle.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="zn-privacy-badge" data-testid="privacy-badge">
+                        <span className="zn-privacy-icon">🔒</span>
+                        <div>
+                            <strong>Your data stays yours.</strong>
+                            <p>Bank-level encryption. GDPR compliant. We never sell your information.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 4: CUSTOMER JOURNEY STORY */}
+            <section className="zn-section zn-story" id="story" data-testid="section-story">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">Real Stories</span>
+                        <h2 className="zn-section-title">From Burnout to Balance</h2>
+                        <p className="zn-section-subtitle">See how ZenNova transforms wellness journeys</p>
+                    </div>
+                    <div className="zn-story-card">
+                        <div className="zn-story-avatar">
+                            <span>M</span>
+                        </div>
+                        <div className="zn-story-content">
+                            <div className="zn-story-header">
+                                <h3>Maria, 34</h3>
+                                <span className="zn-story-tag">Wellness Warrior</span>
+                            </div>
+                            <div className="zn-story-quote">
+                                "I was using 8 different apps. Sleep tracker, nutrition app, fitness tracker, meditation timer... 
+                                Nothing connected. I spent hours researching retreats, reading reviews, comparing prices."
+                            </div>
+                            <div className="zn-story-divider">
+                                <span>After ZenNova</span>
+                            </div>
+                            <div className="zn-story-result">
+                                <p>"One app. One dashboard. AI that actually understands my goals. Last week, it suggested a yoga retreat 
+                                in Portugal that matched my schedule, budget, AND fitness level. Booked it in 30 seconds."</p>
+                                <div className="zn-story-stats">
+                                    <div className="zn-story-stat">
+                                        <span className="zn-stat-number">8→1</span>
+                                        <span className="zn-stat-label">Apps replaced</span>
+                                    </div>
+                                    <div className="zn-story-stat">
+                                        <span className="zn-stat-number">5h</span>
+                                        <span className="zn-stat-label">Saved weekly</span>
+                                    </div>
+                                    <div className="zn-story-stat">
+                                        <span className="zn-stat-number">30s</span>
+                                        <span className="zn-stat-label">To book retreat</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 5: KEY FEATURES */}
+            <section className="zn-section zn-features" id="features" data-testid="section-features">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">Key Features</span>
+                        <h2 className="zn-section-title">Finally! A Universal Solution</h2>
+                        <p className="zn-section-subtitle">Three pillars of wellness navigation</p>
+                    </div>
+                    <div className="zn-features-grid">
+                        <div className="zn-feature-card zn-feature-main" data-testid="feature-1">
+                            <div className="zn-feature-icon">💚</div>
+                            <h3>Healthy Attachment</h3>
+                            <p>Replace scattered routines with a sustainable lifestyle. It's not tracking — it's caring. Build positive habits that stick.</p>
+                            <ul className="zn-feature-list">
+                                <li>Unified wellness dashboard</li>
+                                <li>Caring community support</li>
+                                <li>Progress visualization</li>
+                            </ul>
+                        </div>
+                        <div className="zn-feature-card" data-testid="feature-2">
+                            <div className="zn-feature-icon">⚡</div>
+                            <h3>1-Click Actions</h3>
+                            <p>From data to decision in seconds. Simple steps instead of complex research and endless scrolling.</p>
+                            <ul className="zn-feature-list">
+                                <li>AI recommendations</li>
+                                <li>Instant booking</li>
+                                <li>Smart scheduling</li>
+                            </ul>
+                        </div>
+                        <div className="zn-feature-card" data-testid="feature-3">
+                            <div className="zn-feature-icon">🎯</div>
+                            <h3>One Wellness Hub</h3>
+                            <p>Replace 10+ apps with one intelligent platform. Everything connected. Everything in sync.</p>
+                            <ul className="zn-feature-list">
+                                <li>50+ device integrations</li>
+                                <li>Unified data view</li>
+                                <li>Cross-platform sync</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 6: SOCIAL PROOF & TRUST */}
+            <section className="zn-section zn-trust" id="trust" data-testid="section-trust">
+                <div className="zn-container">
+                    <div className="zn-stats-grid">
+                        <div className="zn-stat-card" data-testid="stat-1">
+                            <div className="zn-stat-value">{waitlistCount.toLocaleString()}+</div>
+                            <div className="zn-stat-desc">Early Adopters</div>
+                        </div>
+                        <div className="zn-stat-card" data-testid="stat-2">
+                            <div className="zn-stat-value">47</div>
+                            <div className="zn-stat-desc">Countries</div>
+                        </div>
+                        <div className="zn-stat-card" data-testid="stat-3">
+                            <div className="zn-stat-value">50+</div>
+                            <div className="zn-stat-desc">Device Integrations</div>
+                        </div>
+                        <div className="zn-stat-card" data-testid="stat-4">
+                            <div className="zn-stat-value">100%</div>
+                            <div className="zn-stat-desc">Privacy Focused</div>
+                        </div>
+                    </div>
+                    <div className="zn-integrations">
+                        <p className="zn-integrations-title">Connects with your favorite devices</p>
+                        <div className="zn-integrations-grid">
+                            <div className="zn-integration-badge">Apple Health</div>
+                            <div className="zn-integration-badge">Garmin</div>
+                            <div className="zn-integration-badge">Fitbit</div>
+                            <div className="zn-integration-badge">Whoop</div>
+                            <div className="zn-integration-badge">Oura</div>
+                            <div className="zn-integration-badge">Google Fit</div>
+                        </div>
+                    </div>
+                    <div className="zn-security-badges">
+                        <div className="zn-security-badge">
+                            <span>🔐</span>
+                            <span>Bank-Level Encryption</span>
+                        </div>
+                        <div className="zn-security-badge">
+                            <span>🇪🇺</span>
+                            <span>GDPR Compliant</span>
+                        </div>
+                        <div className="zn-security-badge">
+                            <span>🚫</span>
+                            <span>Never Sell Data</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 7: PRICING */}
+            <section className="zn-section zn-pricing" id="pricing" data-testid="section-pricing">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">Pricing</span>
+                        <h2 className="zn-section-title">Choose Your Journey</h2>
+                        <p className="zn-section-subtitle">Start free. Upgrade anytime. Cancel anytime.</p>
+                    </div>
+                    <div className="zn-pricing-grid">
+                        {/* BASIC */}
+                        <div className="zn-pricing-card" data-testid="pricing-basic">
+                            <h3 className="zn-pricing-name">Basic</h3>
+                            <p className="zn-pricing-desc">For curious explorers</p>
+                            <div className="zn-pricing-amount">
+                                <span className="zn-price">€0</span>
+                                <span className="zn-price-period">forever free</span>
+                            </div>
+                            <ul className="zn-pricing-features">
+                                <li>Connect fitness trackers</li>
+                                <li>5 AI questions/month</li>
+                                <li>Basic wellness tips</li>
+                                <li>Community access</li>
+                            </ul>
+                            <button className="zn-pricing-btn" onClick={() => openSignup('basic')} data-testid="button-basic">
+                                Start Free
+                            </button>
+                        </div>
+
+                        {/* STANDARD */}
+                        <div className="zn-pricing-card zn-pricing-featured" data-testid="pricing-standard">
+                            <div className="zn-pricing-badge">⭐ MOST POPULAR</div>
+                            <h3 className="zn-pricing-name">Standard</h3>
+                            <p className="zn-pricing-desc">For serious enthusiasts</p>
+                            <div className="zn-pricing-amount">
+                                <span className="zn-price-old">€10</span>
+                                <span className="zn-price zn-price-green">€5</span>
+                                <span className="zn-price-period">per month</span>
+                            </div>
+                            <div className="zn-early-bird">
+                                🎁 Early Bird: €5/month locked forever!
+                            </div>
+                            <ul className="zn-pricing-features">
+                                <li><strong>Everything in Basic</strong></li>
+                                <li>Unlimited AI consultations</li>
+                                <li>Personal route planning</li>
+                                <li>One-click booking</li>
+                                <li>Live journey support</li>
+                                <li>Share stories & photos</li>
+                                <li>Priority support 24/7</li>
+                            </ul>
+                            <button className="zn-pricing-btn zn-pricing-btn-primary" onClick={() => openSignup('standard')} data-testid="button-standard">
+                                Get 50% OFF Forever
+                            </button>
+                            <p className="zn-pricing-note">First 1,000 users only</p>
+                        </div>
+
+                        {/* PREMIUM */}
+                        <div className="zn-pricing-card" data-testid="pricing-premium">
+                            <h3 className="zn-pricing-name">Premium</h3>
+                            <p className="zn-pricing-desc">For wellness warriors</p>
+                            <div className="zn-pricing-amount">
+                                <span className="zn-price">€35</span>
+                                <span className="zn-price-period">per month</span>
+                            </div>
+                            <ul className="zn-pricing-features">
+                                <li><strong>Everything in Standard</strong></li>
+                                <li>AI concierge 24/7</li>
+                                <li>VIP partner access</li>
+                                <li>Personal wellness manager</li>
+                                <li>Exclusive retreats</li>
+                                <li>Custom wellness programs</li>
+                            </ul>
+                            <button className="zn-pricing-btn" onClick={() => openSignup('premium')} data-testid="button-premium">
+                                Choose Premium
+                            </button>
+                        </div>
+                    </div>
+                    <p className="zn-launch-info">
+                        🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025
                     </p>
+                </div>
+            </section>
 
-                    {/* ТАРИФНЫЕ ПЛАНЫ */}
-                    <div style={{margin: '80px 0'}}>
-                        <h2 style={{textAlign: 'center', marginBottom: '24px', fontSize: '2.5rem', color: '#1A2332'}}>Выберите свой план</h2>
-                        <p style={{textAlign: 'center', color: '#6B7280', fontSize: '1.2rem', marginBottom: '64px'}}>Начните бесплатно. Обновите в любое время. Отмените в любое время.</p>
-                        
-                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px', maxWidth: '1200px', margin: '0 auto'}}>
-                            {/* БАЗОВЫЙ ПЛАН */}
-                            <div style={{background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)', border: '2px solid #e5e7eb'}}>
-                                <h3 style={{fontSize: '1.8rem', marginBottom: '8px', color: '#1A2332'}}>Базовый</h3>
-                                <p style={{color: '#6B7280', marginBottom: '24px'}}>Для любознательных</p>
-                                
-                                <div style={{marginBottom: '32px'}}>
-                                    <div style={{fontSize: '3rem', fontWeight: 800, color: '#1A2332'}}>€0</div>
-                                    <div style={{color: '#6B7280', fontSize: '1rem'}}>навсегда бесплатно</div>
-                                </div>
-                                
-                                <ul style={{listStyle: 'none', marginBottom: '32px'}}>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Подключение фитнес-трекеров
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        5 вопросов AI/месяц
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Базовые wellness-советы
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Доступ к сообществу
-                                    </li>
-                                </ul>
-                                
-                                <button onClick={() => openSignup('basic')} style={{width: '100%', padding: '16px', background: 'transparent', border: '2px solid #00C896', color: '#00C896', borderRadius: '50px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', transition: 'all 0.3s'}}>
-                                    Начать бесплатно
-                                </button>
-                            </div>
-                            
-                            {/* СТАНДАРТНЫЙ ПЛАН */}
-                            <div style={{background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 8px 32px rgba(0, 200, 150, 0.2)', border: '3px solid #00C896', position: 'relative', transform: 'scale(1.05)'}}>
-                                <div style={{position: 'absolute', top: '-16px', left: '50%', transform: 'translateX(-50%)', background: '#00C896', color: 'white', padding: '8px 24px', borderRadius: '50px', fontWeight: 700, fontSize: '0.9rem'}}>
-                                    ⭐ САМЫЙ ПОПУЛЯРНЫЙ
-                                </div>
-                                
-                                <h3 style={{fontSize: '1.8rem', marginBottom: '8px', color: '#1A2332', marginTop: '16px'}}>Стандарт</h3>
-                                <p style={{color: '#6B7280', marginBottom: '24px'}}>Для серьёзных искателей</p>
-                                
-                                <div style={{marginBottom: '32px'}}>
-                                    <div style={{display: 'flex', alignItems: 'baseline', gap: '12px'}}>
-                                        <span style={{fontSize: '2rem', fontWeight: 700, color: '#dc2626', textDecoration: 'line-through'}}>€10</span>
-                                        <span style={{fontSize: '3rem', fontWeight: 800, color: '#00C896'}}>€5</span>
-                                    </div>
-                                    <div style={{color: '#00C896', fontSize: '1rem', fontWeight: 600}}>в месяц • Цена раннего доступа навсегда! 🎁</div>
-                                    <div style={{color: '#6B7280', fontSize: '0.85rem', marginTop: '4px'}}>Только для первых 1,000 пользователей</div>
-                                </div>
-                                
-                                <ul style={{listStyle: 'none', marginBottom: '32px'}}>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px', fontWeight: 600}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Всё из Базового
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Безлимитные консультации AI
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Персональные маршруты
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Бронирование в 1 клик
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Поддержка в путешествии
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Истории и фото в сообществе
-                                    </li>
-                                    <li style={{padding: '12px 0', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Приоритетная поддержка 24/7
-                                    </li>
-                                </ul>
-                                
-                                <button onClick={() => openSignup('standard')} style={{width: '100%', padding: '18px', background: '#00C896', border: 'none', color: 'white', borderRadius: '50px', fontWeight: 700, fontSize: '1.1rem', cursor: 'pointer', transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(0, 200, 150, 0.3)'}}>
-                                    Получить 50% скидку навсегда
-                                </button>
-                            </div>
-                            
-                            {/* ПРЕМИУМ ПЛАН */}
-                            <div style={{background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)', border: '2px solid #e5e7eb'}}>
-                                <h3 style={{fontSize: '1.8rem', marginBottom: '8px', color: '#1A2332'}}>Премиум</h3>
-                                <p style={{color: '#6B7280', marginBottom: '24px'}}>Для wellness-энтузиастов</p>
-                                
-                                <div style={{marginBottom: '32px'}}>
-                                    <div style={{fontSize: '3rem', fontWeight: 800, color: '#1A2332'}}>€35</div>
-                                    <div style={{color: '#6B7280', fontSize: '1rem'}}>в месяц</div>
-                                </div>
-                                
-                                <ul style={{listStyle: 'none', marginBottom: '32px'}}>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px', fontWeight: 600}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Всё из Стандарта
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        AI-консьерж 24/7
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Доступ к VIP-партнёрам
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Персональный wellness-менеджер
-                                    </li>
-                                    <li style={{padding: '12px 0', borderBottom: '1px solid #f3f4f6', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Эксклюзивные ретриты
-                                    </li>
-                                    <li style={{padding: '12px 0', position: 'relative', paddingLeft: '28px'}}>
-                                        <span style={{position: 'absolute', left: 0, color: '#00C896', fontWeight: 700}}>✓</span>
-                                        Индивидуальные wellness-программы
-                                    </li>
-                                </ul>
-                                
-                                <button onClick={() => openSignup('premium')} style={{width: '100%', padding: '16px', background: 'transparent', border: '2px solid #1A2332', color: '#1A2332', borderRadius: '50px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', transition: 'all 0.3s'}}>
-                                    Выбрать Премиум
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <p style={{textAlign: 'center', color: '#6B7280', marginTop: '48px', fontSize: '1rem'}}>
-                            🚀 Запуск: Весна 2026 • 🎁 Ранний доступ: Зима 2025
-                        </p>
+            {/* SECTION 8: FAQ */}
+            <section className="zn-section zn-faq" id="faq" data-testid="section-faq">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">FAQ</span>
+                        <h2 className="zn-section-title">Questions & Answers</h2>
                     </div>
+                    <div className="zn-faq-list">
+                        {faqs.map((faq, index) => (
+                            <div 
+                                key={index} 
+                                className={`zn-faq-item ${expandedFaq === index ? 'active' : ''}`}
+                                onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
+                                data-testid={`faq-item-${index}`}
+                            >
+                                <div className="zn-faq-question">
+                                    <span>{faq.q}</span>
+                                    <span className="zn-faq-icon">{expandedFaq === index ? '−' : '+'}</span>
+                                </div>
+                                {expandedFaq === index && (
+                                    <div className="zn-faq-answer">{faq.a}</div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-                    {/* ФИНАЛЬНЫЙ CTA */}
-                    <div className="z-final-cta">
-                        <h2>Ваше путешествие начинается здесь</h2>
-                        <p>Хватит планировать. Начните переживать опыт.<br/>Zennova.App берёт всё на себя.</p>
-                        <button onClick={() => openSignup('standard')} className="z-cta-button">Получить ранний доступ</button>
-                        <p style={{marginTop: '32px', fontSize: '1rem', opacity: 0.9}}>
-                            🎁 Первым 1,000 пользователям: Premium за €5/мес навсегда (вместо €10)
+            {/* SECTION 9: FINAL CTA */}
+            <section className="zn-section zn-final-cta" id="final-cta" data-testid="section-final-cta">
+                <div className="zn-container">
+                    <div className="zn-cta-content">
+                        <h2>Ready to Navigate Your Wellness?</h2>
+                        <p>Join {waitlistCount.toLocaleString()}+ early adopters. Get exclusive beta access and Early Bird pricing.</p>
+                        <button className="zn-cta-button" onClick={() => openSignup('standard')} data-testid="button-final-cta">
+                            Start Your Journey
+                        </button>
+                        <p className="zn-cta-note">
+                            🎁 First 1,000 users: €5/month forever (instead of €10)<br />
+                            No credit card required now.
                         </p>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            {/* SECTION 10: FOOTER */}
+            <footer className="zn-footer" data-testid="footer">
+                <div className="zn-container">
+                    <div className="zn-footer-content">
+                        <div className="zn-footer-brand">
+                            <span className="zn-footer-logo">ZenNova</span>
+                            <p>Don't track life — navigate it.</p>
+                        </div>
+                        <div className="zn-footer-links">
+                            <div className="zn-footer-col">
+                                <h4>Product</h4>
+                                <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }}>Features</a>
+                                <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }}>Pricing</a>
+                                <a href="#faq" onClick={(e) => { e.preventDefault(); scrollToSection('faq'); }}>FAQ</a>
+                            </div>
+                            <div className="zn-footer-col">
+                                <h4>Company</h4>
+                                <a href="mailto:hello@zennova.app">Contact</a>
+                                <a href="#">Privacy Policy</a>
+                                <a href="#">Terms of Service</a>
+                            </div>
+                            <div className="zn-footer-col">
+                                <h4>Connect</h4>
+                                <a href="#">Instagram</a>
+                                <a href="#">Twitter</a>
+                                <a href="#">LinkedIn</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="zn-footer-bottom">
+                        <p>Made with 💚 in Vienna</p>
+                        <p>© 2025 ZenNova.App • All rights reserved</p>
+                    </div>
+                </div>
+            </footer>
 
             {/* SIGNUP MODAL */}
             {isModalOpen && (
-                <div style={{display: 'flex', position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0, 0, 0, 0.7)', zIndex: 9999, alignItems: 'center', justifyContent: 'center'}} onClick={() => setIsModalOpen(false)}>
-                    <div style={{background: 'white', borderRadius: '32px', padding: '48px', maxWidth: '500px', width: '90%', position: 'relative'}} onClick={e => e.stopPropagation()}>
-                        <button onClick={() => setIsModalOpen(false)} style={{position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', fontSize: '2rem', cursor: 'pointer', color: '#6B7280'}}>×</button>
+                <div className="zn-modal-overlay" onClick={() => setIsModalOpen(false)} data-testid="modal-overlay">
+                    <div className="zn-modal" onClick={(e) => e.stopPropagation()} data-testid="signup-modal">
+                        <button className="zn-modal-close" onClick={() => setIsModalOpen(false)} data-testid="button-close-modal">×</button>
                         
                         {formState !== 'success' ? (
                             <>
-                                <h2 style={{textAlign: 'center', marginBottom: '16px', color: '#1A2332'}}>Get Early Access</h2>
-                                <p style={{textAlign: 'center', color: '#6B7280', marginBottom: '32px'}}>Join <strong>{waitlistCount.toLocaleString()}</strong> people already waiting</p>
+                                <h2 className="zn-modal-title">Join the Waitlist</h2>
+                                <p className="zn-modal-subtitle">Get early access • <strong>{waitlistCount.toLocaleString()}</strong> people waiting</p>
                                 
-                                <form onSubmit={handleSignup}>
-                                    <div style={{marginBottom: '20px'}}>
-                                        <label style={{display: 'block', marginBottom: '8px', fontWeight: 600, color: '#1A2332'}}>Email</label>
-                                        <input name="email" type="email" required style={{width: '100%', padding: '16px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '1rem'}} />
+                                <form onSubmit={handleSignup} className="zn-modal-form" data-testid="signup-form">
+                                    <div className="zn-form-group">
+                                        <label>Email *</label>
+                                        <input 
+                                            type="email" 
+                                            name="email" 
+                                            required 
+                                            placeholder="your@email.com"
+                                            data-testid="input-email"
+                                        />
+                                    </div>
+                                    <div className="zn-form-group">
+                                        <label>Name *</label>
+                                        <input 
+                                            type="text" 
+                                            name="name" 
+                                            required 
+                                            placeholder="Your name"
+                                            data-testid="input-name"
+                                        />
                                     </div>
                                     
-                                    <div style={{marginBottom: '20px'}}>
-                                        <label style={{display: 'block', marginBottom: '8px', fontWeight: 600, color: '#1A2332'}}>Name (optional)</label>
-                                        <input name="name" type="text" style={{width: '100%', padding: '16px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '1rem'}} />
-                                    </div>
-                                    
-                                    <div style={{background: '#f0fdf4', border: '2px solid #00C896', borderRadius: '12px', padding: '16px', marginBottom: '24px'}}>
-                                        <div style={{fontWeight: 600, color: '#1A2332', marginBottom: '8px'}}>Selected Plan: <span>{planNames[selectedPlan]}</span></div>
-                                        <div style={{color: '#6B7280', fontSize: '0.9rem'}}>{planDetails[selectedPlan]}</div>
+                                    <div className="zn-plan-info">
+                                        <div className="zn-plan-name">
+                                            Selected Plan: <strong>{planNames[selectedPlan]}</strong>
+                                        </div>
+                                        <div className="zn-plan-price">{planDetails[selectedPlan]}</div>
                                     </div>
                                     
                                     <button 
                                         type="submit" 
+                                        className="zn-btn-primary zn-btn-full"
                                         disabled={formState === 'loading'}
-                                        style={{width: '100%', padding: '18px', background: '#00C896', border: 'none', color: 'white', borderRadius: '50px', fontWeight: 700, fontSize: '1.1rem', cursor: 'pointer', transition: 'all 0.3s', opacity: formState === 'loading' ? 0.7 : 1}}
+                                        data-testid="button-submit"
                                     >
-                                        {formState === 'loading' ? 'Sending...' : 'Join Waitlist'}
+                                        {formState === 'loading' ? 'Joining...' : 'Join Waitlist'}
                                     </button>
                                     
-                                    <p style={{textAlign: 'center', color: '#6B7280', fontSize: '0.85rem', marginTop: '16px'}}>
-                                        ✓ No credit card required<br/>
-                                        ✓ Cancel anytime<br/>
+                                    <p className="zn-modal-note">
+                                        ✓ No credit card required<br />
                                         ✓ Early Bird price locked forever
                                     </p>
                                 </form>
                             </>
                         ) : (
-                            <div style={{textAlign: 'center', padding: '32px'}}>
-                                <div style={{fontSize: '4rem', marginBottom: '16px'}}>🎉</div>
-                                <h3 style={{color: '#00C896', marginBottom: '16px'}}>Welcome aboard!</h3>
-                                <p style={{color: '#6B7280'}}>Check your email — we've sent you a welcome message with next steps.</p>
-                                <button 
-                                    onClick={() => setIsModalOpen(false)} 
-                                    style={{marginTop: '24px', padding: '12px 32px', background: 'transparent', border: '2px solid #00C896', color: '#00C896', borderRadius: '50px', fontWeight: 600, cursor: 'pointer'}}
-                                >
-                                    Close
-                                </button>
+                            <div className="zn-success-message" data-testid="success-message">
+                                <div className="zn-success-icon">🎉</div>
+                                <h3>Welcome to ZenNova!</h3>
+                                <p>Check your email — we've sent you a welcome message.</p>
                             </div>
                         )}
                     </div>
                 </div>
             )}
+
+            <Toaster />
         </div>
     );
 }

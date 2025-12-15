@@ -1,0 +1,31 @@
+Работаю вот над чем. Собери мне для моего лендинга лучшие идеи вот отсюда и предложи их мне, прежде чем воплощать: 10 референсных лендингов для ZenNova.App
+Вот подборка лендингов, наиболее релевантных для вашего проекта — с фокусом на AI-персонализацию, wellness-навигацию, marketplace-функциональность и чистый UX:
+AI-Powered Wellness Platforms
+1. Betterness.ai – https://www.betterness.ai/ AI-wellness платформа с интеграцией wearables, персонализированным AI-ассистентом и маркетплейсом wellness-провайдеров
+2. Headspace – https://www.headspace.com Эталон минималистичного дизайна для mental wellness с четким value proposition и спокойной эстетикой
+Wellness Booking Marketplaces
+1. Mindbody – https://www.mindbodyonline.com/ Крупнейшая wellness booking платформа с AI-функциями, сетью провайдеров и персонализацией
+2. BookRetreats.com – https://bookretreats.com Маркетплейс wellness-ретритов с эмоциональным storytelling и социальной миссией
+3. ZenBooking – https://www.zenbooking.com/ Специализированная платформа для бронирования ретритов с акцентом на спокойствие и трансформацию
+Retreat & Travel Booking Platforms
+1. YouLi – https://go.youli.io/retreat-planning Комплексная платформа для организации ретритов с красивыми landing pages и автоматизацией
+2. Heallist – https://www.heallist.com/ Holistic wellness marketplace с AI-concierge и персонализированным подбором услуг
+Design Inspiration & Best Practices
+1. Calm Landing Page Examples – https://unbounce.com/landing-page-examples/best-landing-page-examples/ Лучшая коллекция примеров с разбором того, что делает Calm и другие wellness лендинги эффективными
+2. ConvertFlow Health Landing Pages – https://www.convertflow.com/campaigns/health-landing-pages 6 примеров конверсионных health & fitness лендингов с практическими разборами
+3. Zenoti – https://www.zenoti.com/spa-management-software/ Enterprise-уровень spa/wellness management с AI-функциями и продуманным UX для сложных операций
+Ключевые паттерны для ZenNova:
+Дизайн:
+* Минималистичные, спокойные цветовые палитры (Headspace, Calm)
+* Hero-секции с четким value proposition
+* Визуальная иерархия без overload
+Функциональность:
+* AI-персонализация (Betterness)
+* Интеграция wearables и данных
+* Бесшовное бронирование "в один клик"
+Коммуникация:
+* Эмоциональный storytelling (BookRetreats)
+* Социальное доказательство и trust signals
+* Фокус на результат/трансформацию, а не на features
+Эти примеры покрывают весь спектр: от чистого дизайна до сложной AI-логики и marketplace-функциональности.
+

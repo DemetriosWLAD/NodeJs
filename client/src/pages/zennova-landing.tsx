@@ -4,6 +4,400 @@ import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 
 type PlanType = 'basic' | 'standard' | 'premium';
+type Language = 'en' | 'ru';
+
+const translations = {
+    en: {
+        nav: {
+            howItWorks: "How It Works",
+            features: "Features",
+            pricing: "Pricing",
+            community: "Community",
+            joinWaitlist: "Join Waitlist"
+        },
+        hero: {
+            badge: "For True Wellness Warriors",
+            title1: "Don't track life —",
+            title2: "navigate it.",
+            title3: "All in one app.",
+            subtitle: "We create new life standard — wellness navigation.",
+            cta: "Start Your Journey",
+            demo: "See How It Works",
+            countries: "47 countries",
+            earlyAdopters: "early adopters",
+            privacy: "Privacy-first"
+        },
+        problem: {
+            label: "The Problem",
+            title: "Sound Familiar?",
+            subtitle: "You're tracking everything. But nothing feels connected.",
+            cards: [
+                { icon: "📱", title: "App Overload", text: "10+ apps for fitness, sleep, nutrition, meditation... yet nothing talks to each other." },
+                { icon: "🔍", title: "Hours of Research", text: "Finding the right retreat, class, or wellness experience takes forever. Too many options, no guidance." },
+                { icon: "📊", title: "Data Without Action", text: "You have all the numbers — HRV, steps, calories — but what should you actually DO with them?" },
+                { icon: "😤", title: "Scattered Habits", text: "Your wellness routine feels fragmented. Tracking becomes a chore, not a lifestyle." }
+            ]
+        },
+        solution: {
+            label: "The Solution",
+            title: "How AI Navigation Works",
+            subtitle: "From data to action in 5 simple steps",
+            steps: [
+                { title: "Connect", text: "Link your wearables, health apps, and wellness data. Apple Health, Garmin, Whoop, Oura — all unified." },
+                { title: "Understand", text: "AI analyzes your patterns, goals, and preferences. It learns what works for YOU specifically." },
+                { title: "Navigate", text: "Get personalized recommendations: \"Your HRV is low — skip HIIT today, try yoga instead.\"" },
+                { title: "Act", text: "One-click booking for retreats, classes, and experiences. No research needed — AI did it for you." },
+                { title: "Thrive", text: "Build sustainable habits with our caring community. Replace scattered routines with a positive lifestyle." }
+            ],
+            privacy: {
+                title: "Your data stays yours.",
+                text: "Bank-level encryption. GDPR compliant. We never sell your information."
+            }
+        },
+        story: {
+            label: "Real Stories",
+            title: "From Burnout to Balance",
+            subtitle: "See how ZenNova transforms wellness journeys",
+            name: "Maria, 34",
+            tag: "Wellness Warrior",
+            quote: "I was using 8 different apps. Sleep tracker, nutrition app, fitness tracker, meditation timer... Nothing connected. I spent hours researching retreats, reading reviews, comparing prices.",
+            after: "After ZenNova",
+            result: "One app. One dashboard. AI that actually understands my goals. Last week, it suggested a yoga retreat in Portugal that matched my schedule, budget, AND fitness level. Booked it in 30 seconds.",
+            stats: [
+                { number: "8→1", label: "Apps replaced" },
+                { number: "5h", label: "Saved weekly" },
+                { number: "30s", label: "To book retreat" }
+            ]
+        },
+        features: {
+            label: "Key Features",
+            title: "Finally! A Universal Solution",
+            subtitle: "Three pillars of wellness navigation",
+            cards: [
+                { icon: "💚", title: "Healthy Attachment", text: "Replace scattered routines with a sustainable lifestyle. It's not tracking — it's caring. Build positive habits that stick.", list: ["Unified wellness dashboard", "Caring community support", "Progress visualization"] },
+                { icon: "⚡", title: "1-Click Actions", text: "From data to decision in seconds. Simple steps instead of complex research and endless scrolling.", list: ["AI recommendations", "Instant booking", "Smart scheduling"] },
+                { icon: "🎯", title: "One Wellness Hub", text: "Replace 10+ apps with one intelligent platform. Everything connected. Everything in sync.", list: ["50+ device integrations", "Unified data view", "Cross-platform sync"] }
+            ]
+        },
+        trust: {
+            earlyAdopters: "Early Adopters",
+            countries: "Countries",
+            integrations: "Device Integrations",
+            privacyFocused: "Privacy Focused",
+            connectsWith: "Connects with your favorite devices",
+            bankLevel: "Bank-Level Encryption",
+            gdpr: "GDPR Compliant",
+            neverSell: "Never Sell Data"
+        },
+        pricing: {
+            label: "Pricing",
+            title: "Choose Your Journey",
+            subtitle: "Start free. Upgrade anytime. Cancel anytime.",
+            basic: {
+                name: "Basic",
+                desc: "For curious explorers",
+                price: "€0",
+                period: "forever free",
+                features: ["Connect fitness trackers", "5 AI questions/month", "Basic wellness tips", "Community access"],
+                cta: "Start Free"
+            },
+            standard: {
+                name: "Standard",
+                badge: "⭐ MOST POPULAR",
+                desc: "For serious enthusiasts",
+                oldPrice: "€10",
+                price: "€5",
+                period: "per month",
+                earlyBird: "🎁 Early Bird: €5/month locked forever!",
+                features: ["Everything in Basic", "Unlimited AI consultations", "Personal route planning", "One-click booking", "Live journey support", "Share stories & photos", "Priority support 24/7"],
+                cta: "Get 50% OFF Forever",
+                note: "First 1,000 users only"
+            },
+            premium: {
+                name: "Premium",
+                desc: "For wellness warriors",
+                price: "€35",
+                period: "per month",
+                features: ["Everything in Standard", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
+                cta: "Choose Premium"
+            },
+            launch: "🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025"
+        },
+        community: {
+            label: "Community",
+            title: "Join the Movement",
+            subtitle: "Connect with wellness warriors worldwide",
+            stats: [
+                { icon: "🌍", value: "47+", label: "Countries" },
+                { icon: "👥", value: "1.2K+", label: "Members" },
+                { icon: "💬", value: "5K+", label: "Posts shared" }
+            ],
+            features: [
+                { icon: "🏆", title: "Challenges", text: "Join monthly wellness challenges and compete with friends" },
+                { icon: "📸", title: "Share Journeys", text: "Post your retreat photos, workouts, and wellness wins" },
+                { icon: "🤝", title: "Find Partners", text: "Connect with like-minded people for group activities" },
+                { icon: "💡", title: "Get Inspired", text: "Discover tips, routines, and recommendations from the community" }
+            ],
+            cta: "Join Community"
+        },
+        feed: {
+            label: "Feed",
+            title: "What's Happening",
+            subtitle: "Real stories from our wellness community",
+            posts: [
+                { name: "Anna K.", location: "Bali, Indonesia", time: "2h ago", text: "Just finished a 7-day silent retreat. My mind has never been clearer! 🧘‍♀️ ZenNova found the perfect place for me.", likes: 234, comments: 45 },
+                { name: "Marco D.", location: "Vienna, Austria", time: "5h ago", text: "HRV up 23% after following AI recommendations for 3 weeks. This app actually works! 💪", likes: 189, comments: 32 },
+                { name: "Sarah L.", location: "Barcelona, Spain", time: "1d ago", text: "Booked a yoga retreat in 30 seconds. No more endless research. This is the future! 🌟", likes: 312, comments: 67 }
+            ],
+            viewMore: "View More Stories"
+        },
+        faq: {
+            label: "FAQ",
+            title: "Questions & Answers",
+            items: [
+                { q: "When will ZenNova launch?", a: "Beta access starts Winter 2025 for waitlist members. Full launch is planned for Spring 2026. Early adopters get lifetime pricing lock." },
+                { q: "Which fitness trackers do you support?", a: "We integrate with Apple Health, Google Fit, Garmin, Fitbit, Whoop, Oura, and 50+ other devices. Your data stays unified in one place." },
+                { q: "How does AI personalization work?", a: "Our AI analyzes your health data, goals, and preferences to provide tailored recommendations — from daily routines to retreat bookings. The more you use it, the smarter it gets." },
+                { q: "Is my health data secure?", a: "Absolutely. We use bank-level encryption, never sell your data, and are GDPR compliant. Your wellness data is yours alone." },
+                { q: "Can I cancel anytime?", a: "Yes! No contracts, no commitments. Cancel with one click whenever you want. Early Bird pricing stays locked even if you pause and return." },
+                { q: "What makes ZenNova different from other wellness apps?", a: "We don't just track — we navigate. One unified hub replaces 10+ apps. AI turns your data into actionable steps. One-click booking for retreats, classes, and experiences." }
+            ]
+        },
+        finalCta: {
+            title: "Ready to Navigate Your Wellness?",
+            subtitle: "early adopters. Get exclusive beta access and Early Bird pricing.",
+            cta: "Start Your Journey",
+            note1: "🎁 First 1,000 users: €5/month forever (instead of €10)",
+            note2: "No credit card required now."
+        },
+        footer: {
+            tagline: "Don't track life — navigate it.",
+            product: "Product",
+            company: "Company",
+            connect: "Connect",
+            contact: "Contact",
+            privacy: "Privacy Policy",
+            terms: "Terms of Service",
+            madeWith: "Made with 💚 in Vienna",
+            copyright: "© 2025 ZenNova.App • All rights reserved"
+        },
+        modal: {
+            title: "Join the Waitlist",
+            subtitle: "Get early access",
+            peopleWaiting: "people waiting",
+            email: "Email *",
+            emailPlaceholder: "your@email.com",
+            name: "Name *",
+            namePlaceholder: "Your name",
+            selectedPlan: "Selected Plan:",
+            submit: "Join Waitlist",
+            submitting: "Joining...",
+            noCard: "✓ No credit card required",
+            priceLocked: "✓ Early Bird price locked forever",
+            successTitle: "Welcome to ZenNova!",
+            successText: "Check your email — we've sent you a welcome message."
+        },
+        demo: {
+            tryDemo: "Try Interactive Demo",
+            tapToStart: "Tap to start"
+        }
+    },
+    ru: {
+        nav: {
+            howItWorks: "Как это работает",
+            features: "Функции",
+            pricing: "Цены",
+            community: "Сообщество",
+            joinWaitlist: "Присоединиться"
+        },
+        hero: {
+            badge: "Для настоящих фанатов здоровья",
+            title1: "Не отслеживай жизнь —",
+            title2: "управляй ей.",
+            title3: "Все в одном приложении.",
+            subtitle: "Мы создаем новый стандарт жизни — навигация здоровья.",
+            cta: "Начать путешествие",
+            demo: "Посмотреть демо",
+            countries: "47 стран",
+            earlyAdopters: "ранних пользователей",
+            privacy: "Приватность прежде всего"
+        },
+        problem: {
+            label: "Проблема",
+            title: "Знакомо?",
+            subtitle: "Вы отслеживаете все. Но ничего не связано между собой.",
+            cards: [
+                { icon: "📱", title: "Перегрузка приложениями", text: "10+ приложений для фитнеса, сна, питания, медитации... но ничего не связано друг с другом." },
+                { icon: "🔍", title: "Часы исследований", text: "Поиск подходящего ретрита, класса или wellness-опыта занимает вечность. Слишком много вариантов, никакого руководства." },
+                { icon: "📊", title: "Данные без действий", text: "У вас есть все цифры — HRV, шаги, калории — но что с ними ДЕЛАТЬ?" },
+                { icon: "😤", title: "Разрозненные привычки", text: "Ваша wellness-рутина фрагментирована. Отслеживание становится рутиной, а не образом жизни." }
+            ]
+        },
+        solution: {
+            label: "Решение",
+            title: "Как работает AI-навигация",
+            subtitle: "От данных к действиям за 5 простых шагов",
+            steps: [
+                { title: "Подключение", text: "Свяжите ваши устройства, приложения здоровья и wellness-данные. Apple Health, Garmin, Whoop, Oura — все объединено." },
+                { title: "Понимание", text: "AI анализирует ваши паттерны, цели и предпочтения. Он учится тому, что работает именно для ВАС." },
+                { title: "Навигация", text: "Получайте персональные рекомендации: \"Ваш HRV низкий — пропустите HIIT сегодня, попробуйте йогу.\"" },
+                { title: "Действие", text: "Бронирование в один клик для ретритов, классов и опытов. Никаких исследований — AI сделал это за вас." },
+                { title: "Процветание", text: "Формируйте устойчивые привычки с заботливым сообществом. Замените разрозненные рутины на позитивный образ жизни." }
+            ],
+            privacy: {
+                title: "Ваши данные остаются вашими.",
+                text: "Банковский уровень шифрования. Соответствие GDPR. Мы никогда не продаем вашу информацию."
+            }
+        },
+        story: {
+            label: "Реальные истории",
+            title: "От выгорания к балансу",
+            subtitle: "Посмотрите, как ZenNova трансформирует wellness-путешествия",
+            name: "Мария, 34",
+            tag: "Wellness воин",
+            quote: "Я использовала 8 разных приложений. Трекер сна, приложение питания, фитнес-трекер, таймер медитации... Ничего не было связано. Я тратила часы на поиск ретритов, чтение отзывов, сравнение цен.",
+            after: "После ZenNova",
+            result: "Одно приложение. Одна панель. AI, который действительно понимает мои цели. На прошлой неделе он предложил йога-ретрит в Португалии, который соответствовал моему расписанию, бюджету И уровню подготовки. Забронировала за 30 секунд.",
+            stats: [
+                { number: "8→1", label: "Приложений заменено" },
+                { number: "5ч", label: "Экономия в неделю" },
+                { number: "30с", label: "На бронь ретрита" }
+            ]
+        },
+        features: {
+            label: "Ключевые функции",
+            title: "Наконец-то! Универсальное решение",
+            subtitle: "Три столпа wellness-навигации",
+            cards: [
+                { icon: "💚", title: "Здоровая привязанность", text: "Замените разрозненные рутины на устойчивый образ жизни. Это не отслеживание — это забота. Формируйте позитивные привычки.", list: ["Единая wellness-панель", "Заботливое сообщество", "Визуализация прогресса"] },
+                { icon: "⚡", title: "Действия в 1 клик", text: "От данных к решению за секунды. Простые шаги вместо сложных исследований и бесконечного скроллинга.", list: ["AI рекомендации", "Мгновенное бронирование", "Умное планирование"] },
+                { icon: "🎯", title: "Единый Wellness Хаб", text: "Замените 10+ приложений одной интеллектуальной платформой. Все связано. Все синхронизировано.", list: ["50+ интеграций устройств", "Единый просмотр данных", "Кросс-платформенная синхронизация"] }
+            ]
+        },
+        trust: {
+            earlyAdopters: "Ранних пользователей",
+            countries: "Стран",
+            integrations: "Интеграций устройств",
+            privacyFocused: "Фокус на приватность",
+            connectsWith: "Подключается к вашим любимым устройствам",
+            bankLevel: "Банковское шифрование",
+            gdpr: "Соответствие GDPR",
+            neverSell: "Не продаем данные"
+        },
+        pricing: {
+            label: "Цены",
+            title: "Выберите свой путь",
+            subtitle: "Начните бесплатно. Обновляйтесь когда угодно. Отменяйте когда угодно.",
+            basic: {
+                name: "Базовый",
+                desc: "Для любопытных исследователей",
+                price: "€0",
+                period: "навсегда бесплатно",
+                features: ["Подключение фитнес-трекеров", "5 AI вопросов/месяц", "Базовые wellness советы", "Доступ к сообществу"],
+                cta: "Начать бесплатно"
+            },
+            standard: {
+                name: "Стандартный",
+                badge: "⭐ САМЫЙ ПОПУЛЯРНЫЙ",
+                desc: "Для серьезных энтузиастов",
+                oldPrice: "€10",
+                price: "€5",
+                period: "в месяц",
+                earlyBird: "🎁 Early Bird: €5/месяц навсегда!",
+                features: ["Все из Базового", "Безлимитные AI консультации", "Персональное планирование", "Бронирование в 1 клик", "Поддержка во время путешествия", "Делитесь историями и фото", "Приоритетная поддержка 24/7"],
+                cta: "Получить 50% скидку навсегда",
+                note: "Только для первых 1,000 пользователей"
+            },
+            premium: {
+                name: "Премиум",
+                desc: "Для wellness воинов",
+                price: "€35",
+                period: "в месяц",
+                features: ["Все из Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
+                cta: "Выбрать Премиум"
+            },
+            launch: "🚀 Запуск: Весна 2026 • 🎁 Ранний доступ: Зима 2025"
+        },
+        community: {
+            label: "Сообщество",
+            title: "Присоединяйтесь к движению",
+            subtitle: "Общайтесь с wellness энтузиастами по всему миру",
+            stats: [
+                { icon: "🌍", value: "47+", label: "Стран" },
+                { icon: "👥", value: "1.2K+", label: "Участников" },
+                { icon: "💬", value: "5K+", label: "Постов" }
+            ],
+            features: [
+                { icon: "🏆", title: "Челленджи", text: "Участвуйте в ежемесячных wellness челленджах и соревнуйтесь с друзьями" },
+                { icon: "📸", title: "Делитесь путешествиями", text: "Публикуйте фото ретритов, тренировок и wellness побед" },
+                { icon: "🤝", title: "Находите партнеров", text: "Общайтесь с единомышленниками для групповых активностей" },
+                { icon: "💡", title: "Вдохновляйтесь", text: "Открывайте советы, рутины и рекомендации от сообщества" }
+            ],
+            cta: "Присоединиться к сообществу"
+        },
+        feed: {
+            label: "Лента",
+            title: "Что происходит",
+            subtitle: "Реальные истории из нашего wellness сообщества",
+            posts: [
+                { name: "Анна К.", location: "Бали, Индонезия", time: "2ч назад", text: "Только что закончила 7-дневный silent ретрит. Мой ум никогда не был так чист! 🧘‍♀️ ZenNova нашел идеальное место для меня.", likes: 234, comments: 45 },
+                { name: "Марко Д.", location: "Вена, Австрия", time: "5ч назад", text: "HRV вырос на 23% после 3 недель следования AI рекомендациям. Это приложение реально работает! 💪", likes: 189, comments: 32 },
+                { name: "Сара Л.", location: "Барселона, Испания", time: "1д назад", text: "Забронировала йога ретрит за 30 секунд. Больше никаких бесконечных исследований. Это будущее! 🌟", likes: 312, comments: 67 }
+            ],
+            viewMore: "Смотреть больше историй"
+        },
+        faq: {
+            label: "Вопросы",
+            title: "Вопросы и ответы",
+            items: [
+                { q: "Когда запустится ZenNova?", a: "Бета-доступ начнется зимой 2025 для участников списка ожидания. Полный запуск запланирован на весну 2026. Ранние пользователи получают пожизненную фиксацию цены." },
+                { q: "Какие фитнес-трекеры поддерживаются?", a: "Мы интегрируемся с Apple Health, Google Fit, Garmin, Fitbit, Whoop, Oura и 50+ другими устройствами. Ваши данные объединены в одном месте." },
+                { q: "Как работает AI персонализация?", a: "Наш AI анализирует ваши данные о здоровье, цели и предпочтения для предоставления индивидуальных рекомендаций — от ежедневных рутин до бронирования ретритов. Чем больше вы используете, тем умнее он становится." },
+                { q: "Мои данные о здоровье в безопасности?", a: "Абсолютно. Мы используем банковский уровень шифрования, никогда не продаем ваши данные и соответствуем GDPR. Ваши wellness данные принадлежат только вам." },
+                { q: "Можно отменить в любое время?", a: "Да! Никаких контрактов, никаких обязательств. Отмените одним кликом когда захотите. Early Bird цена остается даже если вы приостановите и вернетесь." },
+                { q: "Что отличает ZenNova от других wellness приложений?", a: "Мы не просто отслеживаем — мы навигируем. Один единый хаб заменяет 10+ приложений. AI превращает ваши данные в действия. Бронирование в один клик для ретритов, классов и опытов." }
+            ]
+        },
+        finalCta: {
+            title: "Готовы управлять своим здоровьем?",
+            subtitle: "ранних пользователей. Получите эксклюзивный бета-доступ и Early Bird цены.",
+            cta: "Начать путешествие",
+            note1: "🎁 Первые 1,000 пользователей: €5/месяц навсегда (вместо €10)",
+            note2: "Карта не требуется сейчас."
+        },
+        footer: {
+            tagline: "Не отслеживай жизнь — управляй ей.",
+            product: "Продукт",
+            company: "Компания",
+            connect: "Связаться",
+            contact: "Контакты",
+            privacy: "Политика конфиденциальности",
+            terms: "Условия использования",
+            madeWith: "Сделано с 💚 в Вене",
+            copyright: "© 2025 ZenNova.App • Все права защищены"
+        },
+        modal: {
+            title: "Присоединиться к списку ожидания",
+            subtitle: "Получите ранний доступ",
+            peopleWaiting: "человек ожидают",
+            email: "Email *",
+            emailPlaceholder: "ваш@email.com",
+            name: "Имя *",
+            namePlaceholder: "Ваше имя",
+            selectedPlan: "Выбранный план:",
+            submit: "Присоединиться",
+            submitting: "Присоединяемся...",
+            noCard: "✓ Карта не требуется",
+            priceLocked: "✓ Early Bird цена зафиксирована навсегда",
+            successTitle: "Добро пожаловать в ZenNova!",
+            successText: "Проверьте вашу почту — мы отправили приветственное сообщение."
+        },
+        demo: {
+            tryDemo: "Попробуйте интерактивное демо",
+            tapToStart: "Нажмите для начала"
+        }
+    }
+};
 
 export default function ZennovaLanding() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -11,7 +405,11 @@ export default function ZennovaLanding() {
     const [waitlistCount, setWaitlistCount] = useState(1247);
     const [formState, setFormState] = useState<'idle' | 'loading' | 'success'>('idle');
     const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
+    const [lang, setLang] = useState<Language>('en');
+    const [showDemo, setShowDemo] = useState(false);
     const { toast } = useToast();
+    
+    const t = translations[lang];
 
     const planNames = {
         'basic': 'Basic',
@@ -72,33 +470,6 @@ export default function ZennovaLanding() {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     };
 
-    const faqs = [
-        {
-            q: "When will ZenNova launch?",
-            a: "Beta access starts Winter 2025 for waitlist members. Full launch is planned for Spring 2026. Early adopters get lifetime pricing lock."
-        },
-        {
-            q: "Which fitness trackers do you support?",
-            a: "We integrate with Apple Health, Google Fit, Garmin, Fitbit, Whoop, Oura, and 50+ other devices. Your data stays unified in one place."
-        },
-        {
-            q: "How does AI personalization work?",
-            a: "Our AI analyzes your health data, goals, and preferences to provide tailored recommendations — from daily routines to retreat bookings. The more you use it, the smarter it gets."
-        },
-        {
-            q: "Is my health data secure?",
-            a: "Absolutely. We use bank-level encryption, never sell your data, and are GDPR compliant. Your wellness data is yours alone."
-        },
-        {
-            q: "Can I cancel anytime?",
-            a: "Yes! No contracts, no commitments. Cancel with one click whenever you want. Early Bird pricing stays locked even if you pause and return."
-        },
-        {
-            q: "What makes ZenNova different from other wellness apps?",
-            a: "We don't just track — we navigate. One unified hub replaces 10+ apps. AI turns your data into actionable steps. One-click booking for retreats, classes, and experiences."
-        }
-    ];
-
     return (
         <div className="zn-body">
             {/* HEADER */}
@@ -106,10 +477,23 @@ export default function ZennovaLanding() {
                 <nav className="zn-nav">
                     <a href="#" className="zn-logo" data-testid="logo">ZenNova</a>
                     <div className="zn-nav-links">
-                        <a href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToSection('how-it-works'); }} data-testid="link-how-it-works">How It Works</a>
-                        <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }} data-testid="link-features">Features</a>
-                        <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }} data-testid="link-pricing">Pricing</a>
-                        <button className="zn-nav-cta" onClick={() => openSignup('standard')} data-testid="button-nav-cta">Join Waitlist</button>
+                        <a href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToSection('how-it-works'); }} data-testid="link-how-it-works">{t.nav.howItWorks}</a>
+                        <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }} data-testid="link-features">{t.nav.features}</a>
+                        <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }} data-testid="link-pricing">{t.nav.pricing}</a>
+                        <a href="#community" onClick={(e) => { e.preventDefault(); scrollToSection('community'); }} data-testid="link-community">{t.nav.community}</a>
+                        <div className="zn-lang-toggle" data-testid="lang-toggle">
+                            <button 
+                                className={`zn-lang-btn ${lang === 'en' ? 'active' : ''}`}
+                                onClick={() => setLang('en')}
+                                data-testid="lang-en"
+                            >EN</button>
+                            <button 
+                                className={`zn-lang-btn ${lang === 'ru' ? 'active' : ''}`}
+                                onClick={() => setLang('ru')}
+                                data-testid="lang-ru"
+                            >RU</button>
+                        </div>
+                        <button className="zn-nav-cta" onClick={() => openSignup('standard')} data-testid="button-nav-cta">{t.nav.joinWaitlist}</button>
                     </div>
                 </nav>
             </header>
@@ -119,61 +503,47 @@ export default function ZennovaLanding() {
                 <div className="zn-hero-content">
                     <div className="zn-hero-badge" data-testid="hero-badge">
                         <span className="zn-pulse"></span>
-                        For True Wellness Warriors
+                        {t.hero.badge}
                     </div>
                     <h1 className="zn-hero-title" data-testid="hero-title">
-                        Don't track life —<br />
-                        <span className="zn-gradient-text">navigate it.</span><br />
-                        All in one app.
+                        {t.hero.title1}<br />
+                        <span className="zn-gradient-text">{t.hero.title2}</span><br />
+                        {t.hero.title3}
                     </h1>
                     <p className="zn-hero-subtitle" data-testid="hero-subtitle">
-                        We create new life standard — wellness navigation.
+                        {t.hero.subtitle}
                     </p>
                     <div className="zn-hero-ctas">
                         <button className="zn-btn-primary" onClick={() => openSignup('standard')} data-testid="button-hero-cta">
-                            Start Your Journey
+                            {t.hero.cta}
                         </button>
-                        <button className="zn-btn-secondary" onClick={() => scrollToSection('how-it-works')} data-testid="button-hero-demo">
-                            See How It Works
+                        <button className="zn-btn-secondary" onClick={() => setShowDemo(true)} data-testid="button-hero-demo">
+                            {t.hero.demo}
                         </button>
                     </div>
                     <div className="zn-trust-bar" data-testid="trust-bar">
                         <div className="zn-trust-item">
                             <span className="zn-trust-icon">🌍</span>
-                            <span>47 countries</span>
+                            <span>{t.hero.countries}</span>
                         </div>
                         <div className="zn-trust-item">
                             <span className="zn-trust-icon">✨</span>
-                            <span>{waitlistCount.toLocaleString()} early adopters</span>
+                            <span>{waitlistCount.toLocaleString()} {t.hero.earlyAdopters}</span>
                         </div>
                         <div className="zn-trust-item">
                             <span className="zn-trust-icon">🔒</span>
-                            <span>Privacy-first</span>
+                            <span>{t.hero.privacy}</span>
                         </div>
                     </div>
                 </div>
                 <div className="zn-hero-visual">
-                    <div className="zn-phone-mockup">
+                    <div className="zn-phone-mockup zn-phone-interactive" onClick={() => setShowDemo(true)} data-testid="phone-mockup">
                         <div className="zn-phone-screen">
-                            <div className="zn-app-header">
-                                <span className="zn-app-logo">ZN</span>
-                                <span className="zn-app-title">Your Navigator</span>
+                            <div className="zn-demo-preview">
+                                <div className="zn-demo-preview-icon">📱</div>
+                                <div className="zn-demo-preview-title">{t.demo.tryDemo}</div>
+                                <div className="zn-demo-preview-subtitle">{t.demo.tapToStart}</div>
                             </div>
-                            <div className="zn-app-card">
-                                <div className="zn-app-card-icon">🧬</div>
-                                <div>
-                                    <div className="zn-app-card-title">AI Insight</div>
-                                    <div className="zn-app-card-text">Your HRV is 15% up! Perfect day for HIIT.</div>
-                                </div>
-                            </div>
-                            <div className="zn-app-card">
-                                <div className="zn-app-card-icon">📅</div>
-                                <div>
-                                    <div className="zn-app-card-title">Recommended</div>
-                                    <div className="zn-app-card-text">Yoga retreat in Bali — matches your goals</div>
-                                </div>
-                            </div>
-                            <button className="zn-app-btn">Book in 1 Click</button>
                         </div>
                     </div>
                 </div>
@@ -183,31 +553,18 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-problem" id="problem" data-testid="section-problem">
                 <div className="zn-container">
                     <div className="zn-section-header">
-                        <span className="zn-section-label">The Problem</span>
-                        <h2 className="zn-section-title">Sound Familiar?</h2>
-                        <p className="zn-section-subtitle">You're tracking everything. But nothing feels connected.</p>
+                        <span className="zn-section-label">{t.problem.label}</span>
+                        <h2 className="zn-section-title">{t.problem.title}</h2>
+                        <p className="zn-section-subtitle">{t.problem.subtitle}</p>
                     </div>
                     <div className="zn-problem-grid">
-                        <div className="zn-problem-card">
-                            <div className="zn-problem-icon">📱</div>
-                            <h3>App Overload</h3>
-                            <p>10+ apps for fitness, sleep, nutrition, meditation... yet nothing talks to each other.</p>
-                        </div>
-                        <div className="zn-problem-card">
-                            <div className="zn-problem-icon">🔍</div>
-                            <h3>Hours of Research</h3>
-                            <p>Finding the right retreat, class, or wellness experience takes forever. Too many options, no guidance.</p>
-                        </div>
-                        <div className="zn-problem-card">
-                            <div className="zn-problem-icon">📊</div>
-                            <h3>Data Without Action</h3>
-                            <p>You have all the numbers — HRV, steps, calories — but what should you actually DO with them?</p>
-                        </div>
-                        <div className="zn-problem-card">
-                            <div className="zn-problem-icon">😤</div>
-                            <h3>Scattered Habits</h3>
-                            <p>Your wellness routine feels fragmented. Tracking becomes a chore, not a lifestyle.</p>
-                        </div>
+                        {t.problem.cards.map((card, i) => (
+                            <div className="zn-problem-card" key={i}>
+                                <div className="zn-problem-icon">{card.icon}</div>
+                                <h3>{card.title}</h3>
+                                <p>{card.text}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -216,52 +573,26 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-solution" id="how-it-works" data-testid="section-solution">
                 <div className="zn-container">
                     <div className="zn-section-header">
-                        <span className="zn-section-label">The Solution</span>
-                        <h2 className="zn-section-title">How AI Navigation Works</h2>
-                        <p className="zn-section-subtitle">From data to action in 5 simple steps</p>
+                        <span className="zn-section-label">{t.solution.label}</span>
+                        <h2 className="zn-section-title">{t.solution.title}</h2>
+                        <p className="zn-section-subtitle">{t.solution.subtitle}</p>
                     </div>
                     <div className="zn-steps-timeline">
-                        <div className="zn-step" data-testid="step-1">
-                            <div className="zn-step-number">1</div>
-                            <div className="zn-step-content">
-                                <h3>Connect</h3>
-                                <p>Link your wearables, health apps, and wellness data. Apple Health, Garmin, Whoop, Oura — all unified.</p>
+                        {t.solution.steps.map((step, i) => (
+                            <div className="zn-step" key={i} data-testid={`step-${i + 1}`}>
+                                <div className="zn-step-number">{i + 1}</div>
+                                <div className="zn-step-content">
+                                    <h3>{step.title}</h3>
+                                    <p>{step.text}</p>
+                                </div>
                             </div>
-                        </div>
-                        <div className="zn-step" data-testid="step-2">
-                            <div className="zn-step-number">2</div>
-                            <div className="zn-step-content">
-                                <h3>Understand</h3>
-                                <p>AI analyzes your patterns, goals, and preferences. It learns what works for YOU specifically.</p>
-                            </div>
-                        </div>
-                        <div className="zn-step" data-testid="step-3">
-                            <div className="zn-step-number">3</div>
-                            <div className="zn-step-content">
-                                <h3>Navigate</h3>
-                                <p>Get personalized recommendations: "Your HRV is low — skip HIIT today, try yoga instead."</p>
-                            </div>
-                        </div>
-                        <div className="zn-step" data-testid="step-4">
-                            <div className="zn-step-number">4</div>
-                            <div className="zn-step-content">
-                                <h3>Act</h3>
-                                <p>One-click booking for retreats, classes, and experiences. No research needed — AI did it for you.</p>
-                            </div>
-                        </div>
-                        <div className="zn-step" data-testid="step-5">
-                            <div className="zn-step-number">5</div>
-                            <div className="zn-step-content">
-                                <h3>Thrive</h3>
-                                <p>Build sustainable habits with our caring community. Replace scattered routines with a positive lifestyle.</p>
-                            </div>
-                        </div>
+                        ))}
                     </div>
                     <div className="zn-privacy-badge" data-testid="privacy-badge">
                         <span className="zn-privacy-icon">🔒</span>
                         <div>
-                            <strong>Your data stays yours.</strong>
-                            <p>Bank-level encryption. GDPR compliant. We never sell your information.</p>
+                            <strong>{t.solution.privacy.title}</strong>
+                            <p>{t.solution.privacy.text}</p>
                         </div>
                     </div>
                 </div>
@@ -271,9 +602,9 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-story" id="story" data-testid="section-story">
                 <div className="zn-container">
                     <div className="zn-section-header">
-                        <span className="zn-section-label">Real Stories</span>
-                        <h2 className="zn-section-title">From Burnout to Balance</h2>
-                        <p className="zn-section-subtitle">See how ZenNova transforms wellness journeys</p>
+                        <span className="zn-section-label">{t.story.label}</span>
+                        <h2 className="zn-section-title">{t.story.title}</h2>
+                        <p className="zn-section-subtitle">{t.story.subtitle}</p>
                     </div>
                     <div className="zn-story-card">
                         <div className="zn-story-avatar">
@@ -281,32 +612,24 @@ export default function ZennovaLanding() {
                         </div>
                         <div className="zn-story-content">
                             <div className="zn-story-header">
-                                <h3>Maria, 34</h3>
-                                <span className="zn-story-tag">Wellness Warrior</span>
+                                <h3>{t.story.name}</h3>
+                                <span className="zn-story-tag">{t.story.tag}</span>
                             </div>
                             <div className="zn-story-quote">
-                                "I was using 8 different apps. Sleep tracker, nutrition app, fitness tracker, meditation timer... 
-                                Nothing connected. I spent hours researching retreats, reading reviews, comparing prices."
+                                "{t.story.quote}"
                             </div>
                             <div className="zn-story-divider">
-                                <span>After ZenNova</span>
+                                <span>{t.story.after}</span>
                             </div>
                             <div className="zn-story-result">
-                                <p>"One app. One dashboard. AI that actually understands my goals. Last week, it suggested a yoga retreat 
-                                in Portugal that matched my schedule, budget, AND fitness level. Booked it in 30 seconds."</p>
+                                <p>"{t.story.result}"</p>
                                 <div className="zn-story-stats">
-                                    <div className="zn-story-stat">
-                                        <span className="zn-stat-number">8→1</span>
-                                        <span className="zn-stat-label">Apps replaced</span>
-                                    </div>
-                                    <div className="zn-story-stat">
-                                        <span className="zn-stat-number">5h</span>
-                                        <span className="zn-stat-label">Saved weekly</span>
-                                    </div>
-                                    <div className="zn-story-stat">
-                                        <span className="zn-stat-number">30s</span>
-                                        <span className="zn-stat-label">To book retreat</span>
-                                    </div>
+                                    {t.story.stats.map((stat, i) => (
+                                        <div className="zn-story-stat" key={i}>
+                                            <span className="zn-stat-number">{stat.number}</span>
+                                            <span className="zn-stat-label">{stat.label}</span>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         </div>
@@ -318,41 +641,21 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-features" id="features" data-testid="section-features">
                 <div className="zn-container">
                     <div className="zn-section-header">
-                        <span className="zn-section-label">Key Features</span>
-                        <h2 className="zn-section-title">Finally! A Universal Solution</h2>
-                        <p className="zn-section-subtitle">Three pillars of wellness navigation</p>
+                        <span className="zn-section-label">{t.features.label}</span>
+                        <h2 className="zn-section-title">{t.features.title}</h2>
+                        <p className="zn-section-subtitle">{t.features.subtitle}</p>
                     </div>
                     <div className="zn-features-grid">
-                        <div className="zn-feature-card zn-feature-main" data-testid="feature-1">
-                            <div className="zn-feature-icon">💚</div>
-                            <h3>Healthy Attachment</h3>
-                            <p>Replace scattered routines with a sustainable lifestyle. It's not tracking — it's caring. Build positive habits that stick.</p>
-                            <ul className="zn-feature-list">
-                                <li>Unified wellness dashboard</li>
-                                <li>Caring community support</li>
-                                <li>Progress visualization</li>
-                            </ul>
-                        </div>
-                        <div className="zn-feature-card" data-testid="feature-2">
-                            <div className="zn-feature-icon">⚡</div>
-                            <h3>1-Click Actions</h3>
-                            <p>From data to decision in seconds. Simple steps instead of complex research and endless scrolling.</p>
-                            <ul className="zn-feature-list">
-                                <li>AI recommendations</li>
-                                <li>Instant booking</li>
-                                <li>Smart scheduling</li>
-                            </ul>
-                        </div>
-                        <div className="zn-feature-card" data-testid="feature-3">
-                            <div className="zn-feature-icon">🎯</div>
-                            <h3>One Wellness Hub</h3>
-                            <p>Replace 10+ apps with one intelligent platform. Everything connected. Everything in sync.</p>
-                            <ul className="zn-feature-list">
-                                <li>50+ device integrations</li>
-                                <li>Unified data view</li>
-                                <li>Cross-platform sync</li>
-                            </ul>
-                        </div>
+                        {t.features.cards.map((card, i) => (
+                            <div className={`zn-feature-card ${i === 0 ? 'zn-feature-main' : ''}`} key={i} data-testid={`feature-${i + 1}`}>
+                                <div className="zn-feature-icon">{card.icon}</div>
+                                <h3>{card.title}</h3>
+                                <p>{card.text}</p>
+                                <ul className="zn-feature-list">
+                                    {card.list.map((item, j) => <li key={j}>{item}</li>)}
+                                </ul>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -363,23 +666,23 @@ export default function ZennovaLanding() {
                     <div className="zn-stats-grid">
                         <div className="zn-stat-card" data-testid="stat-1">
                             <div className="zn-stat-value">{waitlistCount.toLocaleString()}+</div>
-                            <div className="zn-stat-desc">Early Adopters</div>
+                            <div className="zn-stat-desc">{t.trust.earlyAdopters}</div>
                         </div>
                         <div className="zn-stat-card" data-testid="stat-2">
                             <div className="zn-stat-value">47</div>
-                            <div className="zn-stat-desc">Countries</div>
+                            <div className="zn-stat-desc">{t.trust.countries}</div>
                         </div>
                         <div className="zn-stat-card" data-testid="stat-3">
                             <div className="zn-stat-value">50+</div>
-                            <div className="zn-stat-desc">Device Integrations</div>
+                            <div className="zn-stat-desc">{t.trust.integrations}</div>
                         </div>
                         <div className="zn-stat-card" data-testid="stat-4">
                             <div className="zn-stat-value">100%</div>
-                            <div className="zn-stat-desc">Privacy Focused</div>
+                            <div className="zn-stat-desc">{t.trust.privacyFocused}</div>
                         </div>
                     </div>
                     <div className="zn-integrations">
-                        <p className="zn-integrations-title">Connects with your favorite devices</p>
+                        <p className="zn-integrations-title">{t.trust.connectsWith}</p>
                         <div className="zn-integrations-grid">
                             <div className="zn-integration-badge">Apple Health</div>
                             <div className="zn-integration-badge">Garmin</div>
@@ -392,17 +695,81 @@ export default function ZennovaLanding() {
                     <div className="zn-security-badges">
                         <div className="zn-security-badge">
                             <span>🔐</span>
-                            <span>Bank-Level Encryption</span>
+                            <span>{t.trust.bankLevel}</span>
                         </div>
                         <div className="zn-security-badge">
                             <span>🇪🇺</span>
-                            <span>GDPR Compliant</span>
+                            <span>{t.trust.gdpr}</span>
                         </div>
                         <div className="zn-security-badge">
                             <span>🚫</span>
-                            <span>Never Sell Data</span>
+                            <span>{t.trust.neverSell}</span>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            {/* SECTION 6.5: COMMUNITY */}
+            <section className="zn-section zn-community" id="community" data-testid="section-community">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">{t.community.label}</span>
+                        <h2 className="zn-section-title">{t.community.title}</h2>
+                        <p className="zn-section-subtitle">{t.community.subtitle}</p>
+                    </div>
+                    <div className="zn-community-stats">
+                        {t.community.stats.map((stat, i) => (
+                            <div className="zn-community-stat" key={i}>
+                                <span className="zn-community-stat-icon">{stat.icon}</span>
+                                <span className="zn-community-stat-value">{stat.value}</span>
+                                <span className="zn-community-stat-label">{stat.label}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="zn-community-features">
+                        {t.community.features.map((feature, i) => (
+                            <div className="zn-community-feature" key={i}>
+                                <div className="zn-community-feature-icon">{feature.icon}</div>
+                                <h3>{feature.title}</h3>
+                                <p>{feature.text}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <button className="zn-btn-primary" onClick={() => openSignup('standard')} data-testid="button-community-cta">
+                        {t.community.cta}
+                    </button>
+                </div>
+            </section>
+
+            {/* SECTION 6.6: FEED */}
+            <section className="zn-section zn-feed" id="feed" data-testid="section-feed">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">{t.feed.label}</span>
+                        <h2 className="zn-section-title">{t.feed.title}</h2>
+                        <p className="zn-section-subtitle">{t.feed.subtitle}</p>
+                    </div>
+                    <div className="zn-feed-grid">
+                        {t.feed.posts.map((post, i) => (
+                            <div className="zn-feed-post" key={i} data-testid={`feed-post-${i}`}>
+                                <div className="zn-feed-post-header">
+                                    <div className="zn-feed-avatar">{post.name.charAt(0)}</div>
+                                    <div className="zn-feed-user-info">
+                                        <div className="zn-feed-user-name">{post.name}</div>
+                                        <div className="zn-feed-user-location">📍 {post.location} • {post.time}</div>
+                                    </div>
+                                </div>
+                                <div className="zn-feed-post-content">{post.text}</div>
+                                <div className="zn-feed-post-actions">
+                                    <span>❤️ {post.likes}</span>
+                                    <span>💬 {post.comments}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <button className="zn-btn-secondary" onClick={() => openSignup('standard')} data-testid="button-feed-more">
+                        {t.feed.viewMore}
+                    </button>
                 </div>
             </section>
 
@@ -410,82 +777,61 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-pricing" id="pricing" data-testid="section-pricing">
                 <div className="zn-container">
                     <div className="zn-section-header">
-                        <span className="zn-section-label">Pricing</span>
-                        <h2 className="zn-section-title">Choose Your Journey</h2>
-                        <p className="zn-section-subtitle">Start free. Upgrade anytime. Cancel anytime.</p>
+                        <span className="zn-section-label">{t.pricing.label}</span>
+                        <h2 className="zn-section-title">{t.pricing.title}</h2>
+                        <p className="zn-section-subtitle">{t.pricing.subtitle}</p>
                     </div>
                     <div className="zn-pricing-grid">
-                        {/* BASIC */}
                         <div className="zn-pricing-card" data-testid="pricing-basic">
-                            <h3 className="zn-pricing-name">Basic</h3>
-                            <p className="zn-pricing-desc">For curious explorers</p>
+                            <h3 className="zn-pricing-name">{t.pricing.basic.name}</h3>
+                            <p className="zn-pricing-desc">{t.pricing.basic.desc}</p>
                             <div className="zn-pricing-amount">
-                                <span className="zn-price">€0</span>
-                                <span className="zn-price-period">forever free</span>
+                                <span className="zn-price">{t.pricing.basic.price}</span>
+                                <span className="zn-price-period">{t.pricing.basic.period}</span>
                             </div>
                             <ul className="zn-pricing-features">
-                                <li>Connect fitness trackers</li>
-                                <li>5 AI questions/month</li>
-                                <li>Basic wellness tips</li>
-                                <li>Community access</li>
+                                {t.pricing.basic.features.map((f, i) => <li key={i}>{f}</li>)}
                             </ul>
                             <button className="zn-pricing-btn" onClick={() => openSignup('basic')} data-testid="button-basic">
-                                Start Free
+                                {t.pricing.basic.cta}
                             </button>
                         </div>
 
-                        {/* STANDARD */}
                         <div className="zn-pricing-card zn-pricing-featured" data-testid="pricing-standard">
-                            <div className="zn-pricing-badge">⭐ MOST POPULAR</div>
-                            <h3 className="zn-pricing-name">Standard</h3>
-                            <p className="zn-pricing-desc">For serious enthusiasts</p>
+                            <div className="zn-pricing-badge">{t.pricing.standard.badge}</div>
+                            <h3 className="zn-pricing-name">{t.pricing.standard.name}</h3>
+                            <p className="zn-pricing-desc">{t.pricing.standard.desc}</p>
                             <div className="zn-pricing-amount">
-                                <span className="zn-price-old">€10</span>
-                                <span className="zn-price zn-price-green">€5</span>
-                                <span className="zn-price-period">per month</span>
+                                <span className="zn-price-old">{t.pricing.standard.oldPrice}</span>
+                                <span className="zn-price zn-price-green">{t.pricing.standard.price}</span>
+                                <span className="zn-price-period">{t.pricing.standard.period}</span>
                             </div>
-                            <div className="zn-early-bird">
-                                🎁 Early Bird: €5/month locked forever!
-                            </div>
+                            <div className="zn-early-bird">{t.pricing.standard.earlyBird}</div>
                             <ul className="zn-pricing-features">
-                                <li><strong>Everything in Basic</strong></li>
-                                <li>Unlimited AI consultations</li>
-                                <li>Personal route planning</li>
-                                <li>One-click booking</li>
-                                <li>Live journey support</li>
-                                <li>Share stories & photos</li>
-                                <li>Priority support 24/7</li>
+                                {t.pricing.standard.features.map((f, i) => <li key={i}>{i === 0 ? <strong>{f}</strong> : f}</li>)}
                             </ul>
                             <button className="zn-pricing-btn zn-pricing-btn-primary" onClick={() => openSignup('standard')} data-testid="button-standard">
-                                Get 50% OFF Forever
+                                {t.pricing.standard.cta}
                             </button>
-                            <p className="zn-pricing-note">First 1,000 users only</p>
+                            <p className="zn-pricing-note">{t.pricing.standard.note}</p>
                         </div>
 
-                        {/* PREMIUM */}
                         <div className="zn-pricing-card" data-testid="pricing-premium">
-                            <h3 className="zn-pricing-name">Premium</h3>
-                            <p className="zn-pricing-desc">For wellness warriors</p>
+                            <h3 className="zn-pricing-name">{t.pricing.premium.name}</h3>
+                            <p className="zn-pricing-desc">{t.pricing.premium.desc}</p>
                             <div className="zn-pricing-amount">
-                                <span className="zn-price">€35</span>
-                                <span className="zn-price-period">per month</span>
+                                <span className="zn-price">{t.pricing.premium.price}</span>
+                                <span className="zn-price-period">{t.pricing.premium.period}</span>
                             </div>
                             <ul className="zn-pricing-features">
-                                <li><strong>Everything in Standard</strong></li>
-                                <li>AI concierge 24/7</li>
-                                <li>VIP partner access</li>
-                                <li>Personal wellness manager</li>
-                                <li>Exclusive retreats</li>
-                                <li>Custom wellness programs</li>
+                                {t.pricing.premium.features.map((f, i) => <li key={i}>{i === 0 ? <strong>{f}</strong> : f}</li>)}
                             </ul>
                             <button className="zn-pricing-btn" onClick={() => openSignup('premium')} data-testid="button-premium">
-                                Choose Premium
+                                {t.pricing.premium.cta}
                             </button>
                         </div>
                     </div>
-                    <p className="zn-launch-info">
-                        🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025
-                    </p>
+                    <p className="zn-launch-info">{t.pricing.launch}</p>
                 </div>
             </section>
 
@@ -493,11 +839,11 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-faq" id="faq" data-testid="section-faq">
                 <div className="zn-container">
                     <div className="zn-section-header">
-                        <span className="zn-section-label">FAQ</span>
-                        <h2 className="zn-section-title">Questions & Answers</h2>
+                        <span className="zn-section-label">{t.faq.label}</span>
+                        <h2 className="zn-section-title">{t.faq.title}</h2>
                     </div>
                     <div className="zn-faq-list">
-                        {faqs.map((faq, index) => (
+                        {t.faq.items.map((faq, index) => (
                             <div 
                                 key={index} 
                                 className={`zn-faq-item ${expandedFaq === index ? 'active' : ''}`}
@@ -521,14 +867,14 @@ export default function ZennovaLanding() {
             <section className="zn-section zn-final-cta" id="final-cta" data-testid="section-final-cta">
                 <div className="zn-container">
                     <div className="zn-cta-content">
-                        <h2>Ready to Navigate Your Wellness?</h2>
-                        <p>Join {waitlistCount.toLocaleString()}+ early adopters. Get exclusive beta access and Early Bird pricing.</p>
+                        <h2>{t.finalCta.title}</h2>
+                        <p>{lang === 'en' ? 'Join' : 'Присоединяйтесь к'} {waitlistCount.toLocaleString()}+ {t.finalCta.subtitle}</p>
                         <button className="zn-cta-button" onClick={() => openSignup('standard')} data-testid="button-final-cta">
-                            Start Your Journey
+                            {t.finalCta.cta}
                         </button>
                         <p className="zn-cta-note">
-                            🎁 First 1,000 users: €5/month forever (instead of €10)<br />
-                            No credit card required now.
+                            {t.finalCta.note1}<br />
+                            {t.finalCta.note2}
                         </p>
                     </div>
                 </div>
@@ -540,23 +886,23 @@ export default function ZennovaLanding() {
                     <div className="zn-footer-content">
                         <div className="zn-footer-brand">
                             <span className="zn-footer-logo">ZenNova</span>
-                            <p>Don't track life — navigate it.</p>
+                            <p>{t.footer.tagline}</p>
                         </div>
                         <div className="zn-footer-links">
                             <div className="zn-footer-col">
-                                <h4>Product</h4>
-                                <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }}>Features</a>
-                                <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }}>Pricing</a>
+                                <h4>{t.footer.product}</h4>
+                                <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }}>{t.nav.features}</a>
+                                <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }}>{t.nav.pricing}</a>
                                 <a href="#faq" onClick={(e) => { e.preventDefault(); scrollToSection('faq'); }}>FAQ</a>
                             </div>
                             <div className="zn-footer-col">
-                                <h4>Company</h4>
-                                <a href="mailto:hello@zennova.app">Contact</a>
-                                <a href="#">Privacy Policy</a>
-                                <a href="#">Terms of Service</a>
+                                <h4>{t.footer.company}</h4>
+                                <a href="mailto:hello@zennova.app">{t.footer.contact}</a>
+                                <a href="#">{t.footer.privacy}</a>
+                                <a href="#">{t.footer.terms}</a>
                             </div>
                             <div className="zn-footer-col">
-                                <h4>Connect</h4>
+                                <h4>{t.footer.connect}</h4>
                                 <a href="#">Instagram</a>
                                 <a href="#">Twitter</a>
                                 <a href="#">LinkedIn</a>
@@ -564,8 +910,8 @@ export default function ZennovaLanding() {
                         </div>
                     </div>
                     <div className="zn-footer-bottom">
-                        <p>Made with 💚 in Vienna</p>
-                        <p>© 2025 ZenNova.App • All rights reserved</p>
+                        <p>{t.footer.madeWith}</p>
+                        <p>{t.footer.copyright}</p>
                     </div>
                 </div>
             </footer>
@@ -578,34 +924,34 @@ export default function ZennovaLanding() {
                         
                         {formState !== 'success' ? (
                             <>
-                                <h2 className="zn-modal-title">Join the Waitlist</h2>
-                                <p className="zn-modal-subtitle">Get early access • <strong>{waitlistCount.toLocaleString()}</strong> people waiting</p>
+                                <h2 className="zn-modal-title">{t.modal.title}</h2>
+                                <p className="zn-modal-subtitle">{t.modal.subtitle} • <strong>{waitlistCount.toLocaleString()}</strong> {t.modal.peopleWaiting}</p>
                                 
                                 <form onSubmit={handleSignup} className="zn-modal-form" data-testid="signup-form">
                                     <div className="zn-form-group">
-                                        <label>Email *</label>
+                                        <label>{t.modal.email}</label>
                                         <input 
                                             type="email" 
                                             name="email" 
                                             required 
-                                            placeholder="your@email.com"
+                                            placeholder={t.modal.emailPlaceholder}
                                             data-testid="input-email"
                                         />
                                     </div>
                                     <div className="zn-form-group">
-                                        <label>Name *</label>
+                                        <label>{t.modal.name}</label>
                                         <input 
                                             type="text" 
                                             name="name" 
                                             required 
-                                            placeholder="Your name"
+                                            placeholder={t.modal.namePlaceholder}
                                             data-testid="input-name"
                                         />
                                     </div>
                                     
                                     <div className="zn-plan-info">
                                         <div className="zn-plan-name">
-                                            Selected Plan: <strong>{planNames[selectedPlan]}</strong>
+                                            {t.modal.selectedPlan} <strong>{planNames[selectedPlan]}</strong>
                                         </div>
                                         <div className="zn-plan-price">{planDetails[selectedPlan]}</div>
                                     </div>
@@ -616,22 +962,39 @@ export default function ZennovaLanding() {
                                         disabled={formState === 'loading'}
                                         data-testid="button-submit"
                                     >
-                                        {formState === 'loading' ? 'Joining...' : 'Join Waitlist'}
+                                        {formState === 'loading' ? t.modal.submitting : t.modal.submit}
                                     </button>
                                     
                                     <p className="zn-modal-note">
-                                        ✓ No credit card required<br />
-                                        ✓ Early Bird price locked forever
+                                        {t.modal.noCard}<br />
+                                        {t.modal.priceLocked}
                                     </p>
                                 </form>
                             </>
                         ) : (
                             <div className="zn-success-message" data-testid="success-message">
                                 <div className="zn-success-icon">🎉</div>
-                                <h3>Welcome to ZenNova!</h3>
-                                <p>Check your email — we've sent you a welcome message.</p>
+                                <h3>{t.modal.successTitle}</h3>
+                                <p>{t.modal.successText}</p>
                             </div>
                         )}
+                    </div>
+                </div>
+            )}
+
+            {/* DEMO MODAL */}
+            {showDemo && (
+                <div className="zn-demo-overlay" onClick={() => setShowDemo(false)} data-testid="demo-overlay">
+                    <div className="zn-demo-modal" onClick={(e) => e.stopPropagation()}>
+                        <button className="zn-demo-close" onClick={() => setShowDemo(false)} data-testid="button-close-demo">×</button>
+                        <div className="zn-demo-phone">
+                            <iframe 
+                                src="/demo.html" 
+                                className="zn-demo-iframe"
+                                title="ZenNova Interactive Demo"
+                                data-testid="demo-iframe"
+                            />
+                        </div>
                     </div>
                 </div>
             )}

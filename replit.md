@@ -6,9 +6,20 @@ ZenNova is an AI-powered wellness navigation platform designed to replace multip
 
 The project follows a monorepo structure with a React/Vite frontend, Express.js backend, and PostgreSQL database using Drizzle ORM for schema management.
 
+## Recent Changes (December 15, 2025)
+
+- **Bilingual Support**: Added EN/RU language toggle in header with full translation system
+- **Interactive Demo**: Integrated full interactive demo from uploaded HTML file, accessible via phone mockup click
+- **Community Section**: New section targeting wellness influencers with stats and feature cards
+- **Feed Section**: New section showcasing user posts/content with likes and comments
+- **Responsive Design**: Added responsive CSS for all new sections and demo modal
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Target audience: Wellness enthusiasts, fitness fanatics, influencers who are disciplined about fitness.
+Design tone: Accessible, friendly, inspiring. Main emotion: "Finally! A truly universal solution!"
+Color palette: Green (#00C896), white, beige background (#FAF8F5), purple accent (#8B5CF6)
 
 ## System Architecture
 

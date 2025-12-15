@@ -1,0 +1,3809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenNova.App - Complete Interactive Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 375px;
+            height: 812px;
+            max-height: 90vh;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0; background: white; }
+            .phone-frame { border-radius: 0; max-width: 100%; height: 100vh; max-height: 100vh; box-shadow: none; }
+            .notch { display: none; }
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 1000;
+        }
+
+        .lang-switcher {
+            position: absolute;
+            top: 40px;
+            right: 20px;
+            z-index: 999;
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #7F8C8D;
+        }
+
+        .lang-btn.active {
+            background: #00A878;
+            color: white;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.4s ease-in-out;
+            overflow-y: auto;
+            padding-top: 30px;
+        }
+
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #00A878 0%, #4ECDC4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video::before {
+            content: "🧘‍♀️";
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .content {
+            padding: 30px 24px;
+            flex: 1;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: #00A878;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #5A6C7D;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #7F8C8D;
+            margin-bottom: 24px;
+        }
+
+        .features {
+            margin: 24px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .feature:nth-child(1) { animation-delay: 0.1s; }
+        .feature:nth-child(2) { animation-delay: 0.2s; }
+        .feature:nth-child(3) { animation-delay: 0.3s; }
+        .feature:nth-child(4) { animation-delay: 0.4s; }
+
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00A878 0%, #4ECDC4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,168,120,0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #00A878;
+            border: 2px solid #00A878;
+        }
+
+        .btn-small {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .disclaimer {
+            font-size: 11px;
+            color: #95A5A6;
+            text-align: center;
+            padding: 12px;
+            line-height: 1.4;
+        }
+
+        .path-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .path-card {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .path-card:hover {
+            border-color: #00A878;
+            box-shadow: 0 8px 24px rgba(0,168,120,0.15);
+            transform: translateY(-4px);
+        }
+
+        .path-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .path-icon {
+            font-size: 32px;
+            margin-right: 12px;
+        }
+
+        .path-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .checkmark-list {
+            list-style: none;
+            margin: 12px 0;
+        }
+
+        .checkmark-list li {
+            padding: 6px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 14px;
+            color: #5A6C7D;
+        }
+
+        .checkmark-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00A878;
+            font-weight: bold;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .device-btn {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .device-btn:hover {
+            border-color: #00A878;
+        }
+
+        .device-btn.connected {
+            border-color: #00A878;
+            background: #F0FFF8;
+        }
+
+        .device-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .device-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 4px;
+        }
+
+        .device-status {
+            font-size: 11px;
+            color: #00A878;
+            font-weight: 600;
+        }
+
+        .wellness-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            margin: 20px 0;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .wellness-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .wellness-title {
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .wellness-id {
+            font-size: 12px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .wellness-score {
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.15);
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .goal-card {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover, .goal-card.selected {
+            border-color: #00A878;
+            background: #F0FFF8;
+            transform: translateY(-4px);
+        }
+
+        .goal-emoji {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .goal-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.popular {
+            border-color: #FFD700;
+            box-shadow: 0 8px 24px rgba(255,215,0,0.2);
+        }
+
+        .pricing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .pricing-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .popular-badge {
+            background: #FFD700;
+            color: #2C3E50;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .pricing-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #00A878;
+            margin-bottom: 8px;
+        }
+
+        .zmap-card {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .zmap-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .zmap-card.urgent {
+            border-color: #FF6B6B;
+            background: #FFF5F5;
+        }
+
+        .zmap-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .zmap-icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        .zmap-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+            flex: 1;
+        }
+
+        .priority-badge {
+            background: #FF6B6B;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .booking-option {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .booking-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .booking-icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        .booking-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .booking-details {
+            font-size: 13px;
+            color: #7F8C8D;
+            margin: 6px 0;
+        }
+
+        .booking-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00A878;
+            margin: 8px 0;
+        }
+
+        .match-badge {
+            display: inline-block;
+            background: #FFD700;
+            color: #2C3E50;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .alert-box {
+            background: #FFF5F5;
+            border: 2px solid #FF6B6B;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .alert-icon {
+            font-size: 32px;
+            margin-right: 12px;
+        }
+
+        .alert-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FF6B6B;
+        }
+
+        .alert-text {
+            font-size: 14px;
+            color: #5A6C7D;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #E8E8E8;
+            border-top-color: #00A878;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 24px;
+        }
+
+        .loading-steps {
+            text-align: left;
+            margin-top: 24px;
+        }
+
+        .loading-step {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #7F8C8D;
+        }
+
+        .loading-step.complete {
+            color: #00A878;
+        }
+
+        .loading-step::before {
+            content: "○";
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .loading-step.complete::before {
+            content: "✓";
+            color: #00A878;
+        }
+
+        .nav-buttons {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 16px 24px;
+            border-top: 1px solid #E8E8E8;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-back {
+            background: #F8F9FA;
+            color: #5A6C7D;
+            flex: 1;
+        }
+
+        .btn-next {
+            flex: 2;
+        }
+
+        .header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #E8E8E8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .header-icon {
+            font-size: 24px;
+            color: #00A878;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background: #F0F8FF;
+            border-left: 4px solid #00A878;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 8px;
+        }
+
+        .info-box-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+
+        .info-box-text {
+            font-size: 13px;
+            color: #5A6C7D;
+            line-height: 1.5;
+        }
+
+        .success-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .scrollable::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid #E8E8E8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .modal-close {
+            font-size: 28px;
+            cursor: pointer;
+            color: #7F8C8D;
+            background: none;
+            border: none;
+        }
+
+        .modal-content {
+            padding: 24px;
+        }
+
+        .upgrade-box {
+            background: #FFF9E6;
+            border: 2px solid #FFD700;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .upgrade-icon {
+            font-size: 60px;
+            margin-bottom: 16px;
+        }
+
+        .upgrade-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 12px;
+        }
+
+        .upgrade-text {
+            font-size: 14px;
+            color: #5A6C7D;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .venue-list {
+            margin: 20px 0;
+        }
+
+        .venue-item {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .venue-item-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .venue-icon {
+            font-size: 40px;
+            margin-right: 12px;
+        }
+
+        .venue-info {
+            flex: 1;
+        }
+
+        .venue-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 4px;
+        }
+
+        .venue-location {
+            font-size: 13px;
+            color: #7F8C8D;
+            margin-bottom: 8px;
+        }
+
+        .venue-rating {
+            font-size: 12px;
+            color: #FFD700;
+        }
+
+        .venue-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00A878;
+            text-align: right;
+        }
+
+        .venue-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            background: #F0F8FF;
+            color: #00A878;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .external-link {
+            display: inline-flex;
+            align-items: center;
+            color: #00A878;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 8px;
+        }
+
+        .external-link:hover {
+            text-decoration: underline;
+        }
+
+        .premium-services {
+            margin: 20px 0;
+        }
+
+        .service-item {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-right: 16px;
+        }
+
+        .service-info {
+            flex: 1;
+        }
+
+        .service-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 4px;
+        }
+
+        .service-desc {
+            font-size: 13px;
+            color: #7F8C8D;
+        }
+
+        .service-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00A878;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E8E8E8;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #00A878;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .detail-section {
+            margin: 20px 0;
+        }
+
+        .detail-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        .detail-list {
+            list-style: none;
+        }
+
+        .detail-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: #5A6C7D;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .detail-list li:last-child {
+            border-bottom: none;
+        }
+
+        .transport-option {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .transport-option:hover {
+            border-color: #00A878;
+        }
+
+        .transport-option.selected {
+            border-color: #00A878;
+            background: #F0FFF8;
+        }
+
+        .transport-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .transport-route {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .transport-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00A878;
+        }
+
+        .transport-details {
+            font-size: 13px;
+            color: #7F8C8D;
+            margin-top: 4px;
+        }
+
+        .tab-nav {
+            display: flex;
+            border-bottom: 2px solid #E8E8E8;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #7F8C8D;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #00A878;
+        }
+
+        .tab-btn.active::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #00A878;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .summary-box {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #5A6C7D;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #E8E8E8;
+            margin-top: 12px;
+            padding-top: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .checkbox-group {
+            margin: 12px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #F8F9FA;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            flex: 1;
+            font-size: 14px;
+            color: #2C3E50;
+        }
+
+        .checkbox-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00A878;
+        }
+
+        .radio-group {
+            margin: 16px 0;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover {
+            border-color: #00A878;
+        }
+
+        .radio-item.selected {
+            border-color: #00A878;
+            background: #F0FFF8;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .diagnosis-card {
+            background: #FFF9E6;
+            border-left: 4px solid #FFD700;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .diagnosis-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .diagnosis-icon {
+            font-size: 28px;
+            margin-right: 12px;
+        }
+
+        .diagnosis-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .diagnosis-text {
+            font-size: 14px;
+            color: #5A6C7D;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #E8E8E8;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #7F8C8D;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .metric-change {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .metric-change.negative {
+            color: #FF6B6B;
+        }
+
+        .metric-change.positive {
+            color: #00A878;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="switchLang('en')" data-lang="en">EN</button>
+            <button class="lang-btn" onclick="switchLang('ru')" data-lang="ru">RU</button>
+        </div>
+
+        <!-- Screen 1: Welcome -->
+        <div class="screen active" id="screen1">
+            <div class="hero-video"></div>
+            <div class="content scrollable">
+                <div class="logo">ZenNova</div>
+                <h1 class="lang" data-en="Welcome to ZenNova 🌟" data-ru="Добро пожаловать в ZenNova 🌟">Welcome to ZenNova 🌟</h1>
+                <p class="subtitle lang" data-en="Your AI-powered wellness companion" data-ru="Ваш AI-помощник для здоровья">Your AI-powered wellness companion</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🧬</div>
+                        <div class="feature-text">
+                            <strong class="lang" data-en="Smart recommendations" data-ru="Умные рекомендации">Smart recommendations</strong>
+                            <span class="lang" data-en=" based on YOUR data" data-ru=" на основе ВАШИХ данных"> based on YOUR data</span>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-text">
+                            <strong class="lang" data-en="Ready-to-book" data-ru="Готовые к бронированию">Ready-to-book</strong>
+                            <span class="lang" data-en=" wellness experiences" data-ru=" wellness-программы"> wellness experiences</span>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <strong class="lang" data-en="From quick resets" data-ru="От быстрых перезагрузок">From quick resets</strong>
+                            <span class="lang" data-en=" to life-changing retreats" data-ru=" до трансформационных ретритов"> to life-changing retreats</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary lang" onclick="goToScreen(2)" 
+                    data-en="Start Your Journey — 2 minutes" 
+                    data-ru="Начать путешествие — 2 минуты">
+                    Start Your Journey — 2 minutes
+                </button>
+                
+                <div class="disclaimer lang" 
+                    data-en="⚠️ ZenNova.App is not a medical product. Consult a doctor before starting any program." 
+                    data-ru="⚠️ ZenNova.App не является медицинской продукцией. Перед началом любой программы проконсультируйтесь с врачом.">
+                    ⚠️ ZenNova.App is not a medical product. Consult a doctor before starting any program.
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: Choose Path -->
+        <div class="screen" id="screen2">
+            <div class="header">
+                <div class="header-title lang" data-en="Choose Your Path" data-ru="Выберите путь">Choose Your Path</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="How would you like to use ZenNova?" data-ru="Как вы хотите использовать ZenNova?">How would you like to use ZenNova?</h2>
+                
+                <div class="path-cards">
+                    <div class="path-card" onclick="selectPath('personal')">
+                        <div class="path-card-header">
+                            <div class="path-icon">🧬</div>
+                            <div>
+                                <div class="path-title lang" data-en="My Personal Path" data-ru="Мой личный путь">My Personal Path</div>
+                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Personalized journey" data-ru="Персональный маршрут">Personalized journey</div>
+                            </div>
+                        </div>
+                        
+                        <p style="font-size: 14px; margin: 12px 0;" class="lang" 
+                            data-en="Connect your wearables → Get your Personal Wellness ID → Receive smart recommendations" 
+                            data-ru="Подключите устройства → Получите ID → Получайте умные рекомендации">
+                            Connect your wearables → Get your Personal Wellness ID → Receive smart recommendations
+                        </p>
+                        
+                        <ul class="checkmark-list">
+                            <li class="lang" data-en="Personal Wellness ID" data-ru="Персональный Wellness ID">Personal Wellness ID</li>
+                            <li class="lang" data-en="Auto-updating data" data-ru="Автообновление данных">Auto-updating data</li>
+                            <li class="lang" data-en="Smart wellness maps" data-ru="Умные карты здоровья">Smart wellness maps</li>
+                            <li class="lang" data-en="5 focused options" data-ru="5 точных опций">5 focused options</li>
+                        </ul>
+                    </div>
+
+                    <div class="path-card" onclick="selectPath('standard')">
+                        <div class="path-card-header">
+                            <div class="path-icon">📋</div>
+                            <div>
+                                <div class="path-title lang" data-en="Standard Path" data-ru="Стандартный путь">Standard Path</div>
+                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="General wellness" data-ru="Общий wellness">General wellness</div>
+                            </div>
+                        </div>
+                        
+                        <p style="font-size: 14px; margin: 12px 0;" class="lang" 
+                            data-en="Simple profile → Browse 100+ options yourself" 
+                            data-ru="Простой профиль → Просматривайте 100+ вариантов">
+                            Simple profile → Browse 100+ options yourself
+                        </p>
+                        
+                        <ul class="checkmark-list">
+                            <li class="lang" data-en="No data sharing" data-ru="Без обмена данными">No data sharing</li>
+                            <li class="lang" data-en="Simple setup" data-ru="Простая настройка">Simple setup</li>
+                            <li class="lang" data-en="Wide selection" data-ru="Широкий выбор">Wide selection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Device Connection -->
+        <div class="screen" id="screen3">
+            <div class="header">
+                <div class="header-title lang" data-en="Connect Devices" data-ru="Подключить устройства">Connect Devices</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Create Your Personal Wellness ID" data-ru="Создайте ваш Wellness ID">Create Your Personal Wellness ID</h2>
+                <p class="lang" data-en="The more you connect, the smarter your recommendations" data-ru="Чем больше подключите, тем умнее рекомендации">The more you connect, the smarter your recommendations</p>
+                
+                <h3 style="margin-top: 24px;" class="lang" data-en="📱 Wearables" data-ru="📱 Носимые устройства">📱 Wearables</h3>
+                <div class="device-grid">
+                    <div class="device-btn" onclick="toggleDevice(this)">
+                        <div class="device-icon">⌚</div>
+                        <div class="device-name">Apple Watch</div>
+                        <div class="device-status lang" data-en="Connect" data-ru="Подключить">Connect</div>
+                    </div>
+                    <div class="device-btn" onclick="toggleDevice(this)">
+                        <div class="device-icon">⌚</div>
+                        <div class="device-name">Fitbit</div>
+                        <div class="device-status lang" data-en="Connect" data-ru="Подключить">Connect</div>
+                    </div>
+                    <div class="device-btn" onclick="toggleDevice(this)">
+                        <div class="device-icon">⌚</div>
+                        <div class="device-name">Garmin</div>
+                        <div class="device-status lang" data-en="Connect" data-ru="Подключить">Connect</div>
+                    </div>
+                    <div class="device-btn" onclick="toggleDevice(this)">
+                        <div class="device-icon">💍</div>
+                        <div class="device-name">Oura Ring</div>
+                        <div class="device-status lang" data-en="Connect" data-ru="Подключить">Connect</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 24px;" class="lang" data-en="🏃 Fitness Apps" data-ru="🏃 Фитнес приложения">🏃 Fitness Apps</h3>
+                <div class="device-grid">
+                    <div class="device-btn" onclick="toggleDevice(this)">
+                        <div class="device-icon">📊</div>
+                        <div class="device-name">Strava</div>
+                        <div class="device-status lang" data-en="Connect" data-ru="Подключить">Connect</div>
+                    </div>
+                    <div class="device-btn" onclick="toggleDevice(this)">
+                        <div class="device-icon">🍎</div>
+                        <div class="device-name">Apple Health</div>
+                        <div class="device-status lang" data-en="Connect" data-ru="Подключить">Connect</div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title lang" data-en="🔒 Your Privacy" data-ru="🔒 Ваша приватность">🔒 Your Privacy</div>
+                    <div class="info-box-text lang" 
+                        data-en="• End-to-end encrypted<br>• GDPR compliant<br>• You control access<br>• Delete anytime" 
+                        data-ru="• Сквозное шифрование<br>• Соответствие GDPR<br>• Вы контролируете доступ<br>• Удалить в любой момент">
+                        • End-to-end encrypted<br>• GDPR compliant<br>• You control access<br>• Delete anytime
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0; font-size: 14px; color: #7F8C8D;">
+                    <span class="lang" data-en="Connected:" data-ru="Подключено:">Connected:</span> <strong id="deviceCount">0</strong>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-back lang" onclick="goToScreen(2)" data-en="Back" data-ru="Назад">Back</button>
+                <button class="btn btn-primary btn-next" id="continueBtn" onclick="goToScreen(4)" disabled style="opacity: 0.5;">
+                    <span class="lang" data-en="Continue" data-ru="Продолжить">Continue</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 4: Generating Wellness ID -->
+        <div class="screen" id="screen4">
+            <div class="loading-screen">
+                <div class="spinner"></div>
+                <h2 class="lang" data-en="Creating Your Personal Wellness ID..." data-ru="Создаем ваш Wellness ID...">Creating Your Personal Wellness ID...</h2>
+                <p style="color: #7F8C8D; margin-top: 8px;" class="lang" data-en="Analyzing your data" data-ru="Анализируем ваши данные">Analyzing your data</p>
+                
+                <div class="loading-steps">
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Syncing Apple Watch" data-ru="Синхронизация Apple Watch">Syncing Apple Watch</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Analyzing sleep patterns" data-ru="Анализ паттернов сна">Analyzing sleep patterns</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Reading activity baseline" data-ru="Определение базовой активности">Reading activity baseline</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Detecting stress markers" data-ru="Определение маркеров стресса">Detecting stress markers</span>
+                    </div>
+                    <div class="loading-step">
+                        <span class="lang" data-en="Building profile..." data-ru="Создание профиля...">Building profile...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Screen 5: Wellness ID Ready -->
+        <div class="screen" id="screen5">
+            <div class="content scrollable">
+                <div style="text-align: center; margin: 24px 0;">
+                    <div style="font-size: 60px; margin-bottom: 16px;">🎉</div>
+                    <h1 class="lang" data-en="Your Personal Wellness ID is Ready!" data-ru="Ваш Wellness ID готов!">Your Personal Wellness ID is Ready!</h1>
+                </div>
+
+                <div class="wellness-card">
+                    <div class="wellness-header">
+                        <div class="wellness-title lang" data-en="PERSONAL WELLNESS ID" data-ru="ПЕРСОНАЛЬНЫЙ WELLNESS ID">PERSONAL WELLNESS ID</div>
+                        <div class="wellness-id">ID-7492</div>
+                    </div>
+
+                    <div class="wellness-score">
+                        <div class="score-number">68<span style="font-size: 24px;">/100</span></div>
+                        <div class="score-label lang" data-en="Wellness Score" data-ru="Показатель здоровья">Wellness Score</div>
+                        <div style="margin-top: 8px; font-size: 13px; opacity: 0.8;">
+                            <span class="lang" data-en="Needs Attention" data-ru="Требует внимания">Needs Attention</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon">😴</div>
+                            <div class="stat-label lang" data-en="Sleep" data-ru="Сон">Sleep</div>
+                            <div class="stat-value">6.1h</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">🏃</div>
+                            <div class="stat-label lang" data-en="Activity" data-ru="Активность">Activity</div>
+                            <div class="stat-value">3.2x</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">❤️</div>
+                            <div class="stat-label">HRV</div>
+                            <div class="stat-value">52ms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">😰</div>
+                            <div class="stat-label lang" data-en="Stress" data-ru="Стресс">Stress</div>
+                            <div class="stat-value lang" data-en="Elevated" data-ru="Повышен">Elevated</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <div style="font-size: 13px; opacity: 0.9; margin-bottom: 8px;">
+                            <span class="lang" data-en="Your Wellness Type:" data-ru="Ваш тип:">Your Wellness Type:</span>
+                        </div>
+                        <div style="font-size: 16px; font-weight: 700;">
+                            🔥 <span class="lang" data-en="Active Professional — Burnout Risk" data-ru="Активный профессионал — Риск выгорания">Active Professional — Burnout Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(6)">
+                    <span class="lang" data-en="Continue to Goals" data-ru="К целям">Continue to Goals</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 6: Goals -->
+        <div class="screen" id="screen6">
+            <div class="header">
+                <div class="header-title lang" data-en="Your Goals" data-ru="Ваши цели">Your Goals</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="What Are Your Goals?" data-ru="Каковы ваши цели?">What Are Your Goals?</h2>
+                <p class="lang" data-en="Select 1-3 priorities" data-ru="Выберите 1-3 приоритета">Select 1-3 priorities</p>
+                
+                <div class="goal-grid">
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-emoji">😴</div>
+                        <div class="goal-title lang" data-en="Better Sleep" data-ru="Лучший сон">Better Sleep</div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-emoji">🔥</div>
+                        <div class="goal-title lang" data-en="Overcome Burnout" data-ru="Преодолеть выгорание">Overcome Burnout</div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-emoji">💪</div>
+                        <div class="goal-title lang" data-en="Get Fit" data-ru="В форму">Get Fit</div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-emoji">🧘</div>
+                        <div class="goal-title lang" data-en="Mental Clarity" data-ru="Ясность ума">Mental Clarity</div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-emoji">🌊</div>
+                        <div class="goal-title lang" data-en="Recover & Detox" data-ru="Восстановление">Recover & Detox</div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-emoji">🗓️</div>
+                        <div class="goal-title lang" data-en="Plan Getaway" data-ru="Спланировать отдых">Plan Getaway</div>
+                    </div>
+                </div>
+
+                <div style="margin: 24px 0; text-align: center; font-size: 14px; color: #7F8C8D;">
+                    <span class="lang" data-en="Selected:" data-ru="Выбрано:">Selected:</span> <strong id="goalCount">0</strong> 
+                    <span class="lang" data-en="of 3" data-ru="из 3">of 3</span>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-back lang" onclick="goToScreen(5)" data-en="Back" data-ru="Назад">Back</button>
+                <button class="btn btn-primary btn-next" id="goalContinueBtn" onclick="goToScreen(7)" disabled style="opacity: 0.5;">
+                    <span class="lang" data-en="Continue" data-ru="Продолжить">Continue</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 7: Pricing -->
+        <div class="screen" id="screen7">
+            <div class="header">
+                <div class="header-title lang" data-en="Choose Plan" data-ru="Выбор тарифа">Choose Plan</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Select Your ZenNova Plan" data-ru="Выберите тариф ZenNova">Select Your ZenNova Plan</h2>
+                
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <div class="pricing-name lang" data-en="Basic" data-ru="Базовый">Basic</div>
+                        </div>
+                        <div class="pricing-price">FREE</div>
+                        <ul class="checkmark-list">
+                            <li class="lang" data-en="Browse experiences" data-ru="Просмотр программ">Browse experiences</li>
+                            <li class="lang" data-en="Get recommendations" data-ru="Рекомендации">Get recommendations</li>
+                        </ul>
+                        <p style="font-size: 12px; color: #FF6B6B; margin-top: 12px;">
+                            <span class="lang" data-en="✗ No booking" data-ru="✗ Без бронирования">✗ No booking</span>
+                        </p>
+                        <button class="btn btn-secondary" onclick="selectPlan('basic')">
+                            <span class="lang" data-en="Start Free" data-ru="Начать бесплатно">Start Free</span>
+                        </button>
+                    </div>
+
+                    <div class="pricing-card popular">
+                        <div class="pricing-header">
+                            <div class="pricing-name lang" data-en="Standard" data-ru="Стандартный">Standard</div>
+                            <div class="popular-badge">⭐</div>
+                        </div>
+                        <div class="pricing-price">€9.90<span style="font-size: 16px;">/mo</span></div>
+                        <div style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
+                            <span class="lang" data-en="First 14 days FREE" data-ru="Первые 14 дней БЕСПЛАТНО">First 14 days FREE</span>
+                        </div>
+                        <ul class="checkmark-list">
+                            <li class="lang" data-en="Full booking integration" data-ru="Полное бронирование">Full booking integration</li>
+                            <li class="lang" data-en="Hotels & retreats" data-ru="Отели и ретриты">Hotels & retreats</li>
+                            <li class="lang" data-en="Flights & trains" data-ru="Авиа и ж/д билеты">Flights & trains</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('standard')">
+                            <span class="lang" data-en="Start Trial" data-ru="Начать пробный период">Start Trial</span>
+                        </button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <div class="pricing-name lang" data-en="Premium" data-ru="Премиум">Premium</div>
+                            <div class="popular-badge">👑</div>
+                        </div>
+                        <div class="pricing-price">€29.90<span style="font-size: 16px;">/mo</span></div>
+                        <div style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
+                            <span class="lang" data-en="First 14 days FREE" data-ru="Первые 14 дней БЕСПЛАТНО">First 14 days FREE</span>
+                        </div>
+                        <ul class="checkmark-list">
+                            <li class="lang" data-en="Everything in Standard" data-ru="Всё из Стандартного">Everything in Standard</li>
+                            <li class="lang" data-en="Concierge service" data-ru="Услуги консьержа">Concierge service</li>
+                            <li class="lang" data-en="VIP booking" data-ru="VIP бронирование">VIP booking</li>
+                            <li class="lang" data-en="Personal guides & sherpas" data-ru="Личные гиды и шерпы">Personal guides & sherpas</li>
+                            <li class="lang" data-en="Priority support" data-ru="Приоритетная поддержка">Priority support</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('premium')">
+                            <span class="lang" data-en="Start Trial" data-ru="Начать пробный период">Start Trial</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Screen 8: Dashboard -->
+        <div class="screen" id="screen8">
+            <div class="header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="header-icon">🧬</div>
+                    <div>
+                        <div style="font-size: 12px; color: #7F8C8D;">
+                            <span class="lang" data-en="Hi there! 👋" data-ru="Привет! 👋">Hi there! 👋</span>
+                        </div>
+                        <div class="header-title">ID-7492</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 16px;">
+                    <div class="header-icon" onclick="showContactForm()">💬</div>
+                    <div class="header-icon">⚙️</div>
+                </div>
+            </div>
+            <div class="content scrollable">
+                <div class="alert-box">
+                    <div class="alert-header">
+                        <div class="alert-icon">🚨</div>
+                        <div class="alert-title lang" data-en="Smart Alert" data-ru="Умное уведомление">Smart Alert</div>
+                    </div>
+                    <div class="alert-text">
+                        <span class="lang" 
+                            data-en="Your data shows signs of burnout: Sleep deficit (12h), Stress elevated (7 days), Recovery critical"
+                            data-ru="Ваши данные показывают признаки выгорания: Дефицит сна (12ч), Стресс повышен (7 дней), Восстановление критично">
+                            Your data shows signs of burnout: Sleep deficit (12h), Stress elevated (7 days), Recovery critical
+                        </span>
+                    </div>
+                    <div style="margin-top: 12px; font-weight: 600; color: #2C3E50;">
+                        🎯 <span class="lang" data-en="We've created 3 personalized wellness maps for you" data-ru="Мы создали 3 персональные карты здоровья для вас">We've created 3 personalized wellness maps for you</span>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 24px;">
+                    <span class="lang" data-en="🗺️ Your Wellness Maps" data-ru="🗺️ Ваши карты здоровья">🗺️ Your Wellness Maps</span>
+                </h2>
+                <p style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
+                    <span class="lang" data-en="Choose your timeline" data-ru="Выберите время">Choose your timeline</span>
+                </p>
+
+                <!-- Track 1: Act Now! -->
+                <div class="zmap-card urgent" onclick="startTrack('actNow')">
+                    <div class="zmap-header">
+                        <div class="zmap-icon">⚡</div>
+                        <div class="zmap-title">"Act Now!"</div>
+                        <div class="priority-badge">
+                            <span class="lang" data-en="URGENT" data-ru="СРОЧНО">URGENT</span>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: #7F8C8D; margin-bottom: 12px;">
+                        <span class="lang" data-en="Duration: 1-2 days" data-ru="Длительность: 1-2 дня">Duration: 1-2 days</span>
+                    </div>
+                    
+                    <div class="booking-option">
+                        <div class="match-badge">⭐ 98% Match</div>
+                        <div class="booking-header">
+                            <div class="booking-icon">🏨</div>
+                            <div class="booking-name">Therme Wien Spa</div>
+                        </div>
+                        <div class="booking-details">
+                            📍 30 min • ⏰ <span class="lang" data-en="TODAY" data-ru="СЕГОДНЯ">TODAY</span> 14:00
+                        </div>
+                        <div class="booking-price">€45</div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-small" style="width: 100%;">
+                        <span class="lang" data-en="Start This Track →" data-ru="Начать этот трек →">Start This Track →</span>
+                    </button>
+                </div>
+
+                <!-- Track 2: Take A Break -->
+                <div class="zmap-card" onclick="startTrack('takeBreak')">
+                    <div class="zmap-header">
+                        <div class="zmap-icon">🌿</div>
+                        <div class="zmap-title">"Take A Break"</div>
+                        <div class="priority-badge" style="background: #FFD700; color: #2C3E50;">
+                            <span class="lang" data-en="HIGH" data-ru="ВЫСОКИЙ">HIGH</span>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: #7F8C8D; margin-bottom: 12px;">
+                        <span class="lang" data-en="Duration: 1 week" data-ru="Длительность: неделя">Duration: 1 week</span>
+                    </div>
+                    
+                    <div class="booking-option">
+                        <div class="match-badge">⭐ 94% Match</div>
+                        <div class="booking-header">
+                            <div class="booking-icon">🧘</div>
+                            <div class="booking-name">
+                                <span class="lang" data-en="Weekend Retreat" data-ru="Выходные на ретрите">Weekend Retreat</span>
+                            </div>
+                        </div>
+                        <div class="booking-details">
+                            📍 Lower Austria • 📅 Fri-Sun
+                        </div>
+                        <div class="booking-price">€450</div>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-small" style="width: 100%;">
+                        <span class="lang" data-en="Start This Track →" data-ru="Начать этот трек →">Start This Track →</span>
+                    </button>
+                </div>
+
+                <!-- Track 3: Go On, You Deserve It! -->
+                <div class="zmap-card" onclick="startTrack('goOn')">
+                    <div class="zmap-header">
+                        <div class="zmap-icon">🌟</div>
+                        <div class="zmap-title">"Go On, You Deserve It!"</div>
+                        <div class="priority-badge" style="background: #4ECDC4; color: white;">
+                            <span class="lang" data-en="RECOMMENDED" data-ru="РЕКОМЕНДОВАНО">RECOMMENDED</span>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: #7F8C8D; margin-bottom: 12px;">
+                        <span class="lang" data-en="Duration: 2-4 weeks" data-ru="Длительность: 2-4 недели">Duration: 2-4 weeks</span>
+                    </div>
+                    
+                    <div class="booking-option">
+                        <div class="match-badge">⭐ 96% Match</div>
+                        <div class="booking-header">
+                            <div class="booking-icon">🌍</div>
+                            <div class="booking-name">
+                                <span class="lang" data-en="21-Day Transformation" data-ru="21-дневная трансформация">21-Day Transformation</span>
+                            </div>
+                        </div>
+                        <div class="booking-details">
+                            📍 <span class="lang" data-en="Bali, Indonesia" data-ru="Бали, Индонезия">Bali, Indonesia</span> • 📅 Jan-Feb
+                        </div>
+                        <div class="booking-price">€2,800</div>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-small" style="width: 100%;">
+                        <span class="lang" data-en="Start This Track →" data-ru="Начать этот трек →">Start This Track →</span>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin: 32px 0;">
+                    <button class="btn btn-secondary" onclick="goToScreen(1)">
+                        🔄 <span class="lang" data-en="Restart Demo" data-ru="Начать заново">Restart Demo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================================ -->
+        <!-- FREE PLAN SCREENS - Recommendations ONLY     -->
+        <!-- (NO BOOKING - External links only)           -->
+        <!-- ============================================ -->
+
+        <!-- Screen 50: FREE Plan - Track 1 Recommendations -->
+        <div class="screen" id="screen50">
+            <div class="header">
+                <div class="header-title">⚡ "Act Now!" - <span class="lang" data-en="Recommendations" data-ru="Рекомендации">Recommendations</span></div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <div class="upgrade-box">
+                    <div class="upgrade-icon">👑</div>
+                    <div class="upgrade-title lang" data-en="Upgrade to Book Instantly" data-ru="Обновитесь для мгновенного бронирования">Upgrade to Book Instantly</div>
+                    <div class="upgrade-text lang"
+                        data-en="With Standard or Premium plan, you can book venues, transport and extras directly through ZenNova with one tap. For now, explore these personalized recommendations!"
+                        data-ru="С тарифом Standard или Premium вы можете бронировать заведения, транспорт и доп.услуги напрямую через ZenNova одним нажатием. Пока изучайте эти персональные рекомендации!">
+                        With Standard or Premium plan, you can book venues, transport and extras directly through ZenNova with one tap. For now, explore these personalized recommendations!
+                    </div>
+                    <button class="btn btn-primary" onclick="goToScreen(7)">
+                        <span class="lang" data-en="View Plans & Upgrade" data-ru="Посмотреть тарифы">View Plans & Upgrade</span>
+                    </button>
+                </div>
+
+                <h3 style="margin-top: 24px;" class="lang" data-en="🎯 Top Matches for You" data-ru="🎯 Лучшие совпадения">🎯 Top Matches for You</h3>
+                <p style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
+                    <span class="lang" 
+                        data-en="Based on your Wellness ID and urgent burnout signals"
+                        data-ru="На основе вашего Wellness ID и срочных сигналов выгорания">
+                        Based on your Wellness ID and urgent burnout signals
+                    </span>
+                </p>
+
+                <div class="venue-list">
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🏨</div>
+                            <div class="venue-info">
+                                <div class="venue-name">Therme Wien</div>
+                                <div class="venue-location">📍 30 min from Vienna</div>
+                                <div class="venue-rating">⭐ 4.8 (2,847 reviews)</div>
+                            </div>
+                            <div class="venue-price">€45</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 98% Match</span>
+                            <span class="tag">🔥 Available TODAY</span>
+                            <span class="tag">💆 Thermal Spa</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            <span class="lang"
+                                data-en="Premium thermal pools, 8 saunas, relaxation areas. Perfect for immediate stress relief."
+                                data-ru="Премиум термальные бассейны, 8 саун, зоны отдыха. Идеально для немедленного снятия стресса.">
+                                Premium thermal pools, 8 saunas, relaxation areas. Perfect for immediate stress relief.
+                            </span>
+                        </p>
+                        <a href="https://www.thermewien.at" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🧘</div>
+                            <div class="venue-info">
+                                <div class="venue-name">Urban Yoga Loft</div>
+                                <div class="venue-location">📍 15 min from center</div>
+                                <div class="venue-rating">⭐ 4.9 (1,243 reviews)</div>
+                            </div>
+                            <div class="venue-price">€28</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 95% Match</span>
+                            <span class="tag">🔥 Today 18:00</span>
+                            <span class="tag">🧘 Restorative</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            90-min restorative yoga + meditation. Small groups, calming environment.
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🌲</div>
+                            <div class="venue-info">
+                                <div class="venue-name">Kahlenberg Walk</div>
+                                <div class="venue-location">📍 25 min to Vienna Woods</div>
+                                <div class="venue-rating">⭐ 4.7 (892 reviews)</div>
+                            </div>
+                            <div class="venue-price lang" data-en="Free" data-ru="Бесплатно">Free</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 92% Match</span>
+                            <span class="tag">🌲 Nature</span>
+                            <span class="tag">💚 Free</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            2-hour guided forest bathing walk. Proven stress reduction.
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Learn More →" data-ru="Подробнее →">Learn More →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title">💡 <span class="lang" data-en="Tip" data-ru="Совет">Tip</span></div>
+                    <div class="info-box-text lang"
+                        data-en="We'll continue tracking your data. Check back tomorrow for updated recommendations!"
+                        data-ru="Мы продолжим отслеживать ваши данные. Проверьте завтра для обновленных рекомендаций!">
+                        We'll continue tracking your data. Check back tomorrow for updated recommendations!
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="margin-top: 20px;" onclick="goToScreen(8)">
+                    <span class="lang" data-en="← Back to Dashboard" data-ru="← На главную">← Back to Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 51: FREE Plan - Track 2 Recommendations -->
+        <div class="screen" id="screen51">
+            <div class="header">
+                <div class="header-title">🌿 "Take A Break" - <span class="lang" data-en="Recommendations" data-ru="Рекомендации">Recommendations</span></div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <div class="upgrade-box">
+                    <div class="upgrade-icon">👑</div>
+                    <div class="upgrade-title lang" data-en="Book Full Packages with Upgrade" data-ru="Бронируйте полные пакеты">Book Full Packages with Upgrade</div>
+                    <div class="upgrade-text lang"
+                        data-en="Standard & Premium plans include integrated booking: retreats + transport + classes in one flow!"
+                        data-ru="Тарифы Standard и Premium: ретриты + транспорт + классы в одном потоке!">
+                        Standard & Premium plans include integrated booking: retreats + transport + classes in one flow!
+                    </div>
+                    <button class="btn btn-primary" onclick="goToScreen(7)">
+                        <span class="lang" data-en="View Plans & Upgrade" data-ru="Посмотреть тарифы">View Plans & Upgrade</span>
+                    </button>
+                </div>
+
+                <h3 style="margin-top: 24px;" class="lang" data-en="🏞️ Weekend Retreat Options" data-ru="🏞️ Варианты ретритов">🏞️ Weekend Retreat Options</h3>
+
+                <div class="venue-list">
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🤫</div>
+                            <div class="venue-info">
+                                <div class="venue-name lang" data-en="Silent Meditation" data-ru="Тихий ретрит">Silent Meditation</div>
+                                <div class="venue-location">📍 Lower Austria • Fri-Sun</div>
+                                <div class="venue-rating">⭐ 4.9 (234 reviews)</div>
+                            </div>
+                            <div class="venue-price">€450</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 96% Match</span>
+                            <span class="tag">🤫 Silence</span>
+                            <span class="tag">🌲 Nature</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            2 nights, all meals, 4x daily meditations, private room
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🧘</div>
+                            <div class="venue-info">
+                                <div class="venue-name lang" data-en="Yoga Weekend" data-ru="Выходные йоги">Yoga Weekend</div>
+                                <div class="venue-location">📍 Styria • Next weekend</div>
+                                <div class="venue-rating">⭐ 4.8 (187 reviews)</div>
+                            </div>
+                            <div class="venue-price">€580</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 92% Match</span>
+                            <span class="tag">🧘 Yoga</span>
+                            <span class="tag">🥗 Organic</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            3 yoga sessions daily, meditation, healthy cuisine
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">📵</div>
+                            <div class="venue-info">
+                                <div class="venue-name lang" data-en="Digital Detox" data-ru="Цифровой детокс">Digital Detox</div>
+                                <div class="venue-location">📍 Salzburg • Flexible</div>
+                                <div class="venue-rating">⭐ 4.7 (156 reviews)</div>
+                            </div>
+                            <div class="venue-price">€520</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 89% Match</span>
+                            <span class="tag">📵 No Tech</span>
+                            <span class="tag">🌲 Hiking</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            Complete digital detox, nature hikes, workshops
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="margin-top: 20px;" onclick="goToScreen(8)">
+                    <span class="lang" data-en="← Back to Dashboard" data-ru="← На главную">← Back to Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 52: FREE Plan - Track 3 Recommendations -->
+        <div class="screen" id="screen52">
+            <div class="header">
+                <div class="header-title">🌟 "Go On!" - <span class="lang" data-en="Recommendations" data-ru="Рекомендации">Recommendations</span></div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <div class="upgrade-box">
+                    <div class="upgrade-icon">👑</div>
+                    <div class="upgrade-title lang" data-en="Premium Experience" data-ru="Премиум опыт">Premium Experience</div>
+                    <div class="upgrade-text lang"
+                        data-en="Book international retreats with flights, concierge, guides and full support!"
+                        data-ru="Бронируйте ретриты с авиабилетами, консьержем, гидами!">
+                        Book international retreats with flights, concierge, guides and full support!
+                    </div>
+                    <button class="btn btn-primary" onclick="goToScreen(7)">
+                        <span class="lang" data-en="View Plans & Upgrade" data-ru="Посмотреть тарифы">View Plans & Upgrade</span>
+                    </button>
+                </div>
+
+                <h3 style="margin-top: 24px;" class="lang" data-en="🌍 Transformation Retreats" data-ru="🌍 Трансформация">🌍 Transformation Retreats</h3>
+
+                <div class="venue-list">
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🌴</div>
+                            <div class="venue-info">
+                                <div class="venue-name lang" data-en="Bali Transformation" data-ru="Бали трансформация">Bali Transformation</div>
+                                <div class="venue-location">📍 Ubud • Jan-Feb 2025</div>
+                                <div class="venue-rating">⭐ 4.9 (412 reviews)</div>
+                            </div>
+                            <div class="venue-price">€2,800</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 96% Match</span>
+                            <span class="tag">🌴 Villa</span>
+                            <span class="tag">🧘 Yoga</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            21 days: luxury villa, yoga, meditation, nutrition, coaching
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🏔️</div>
+                            <div class="venue-info">
+                                <div class="venue-name lang" data-en="Nepal Journey" data-ru="Путешествие Непал">Nepal Journey</div>
+                                <div class="venue-location">📍 Kathmandu • Year-round</div>
+                                <div class="venue-rating">⭐ 4.8 (298 reviews)</div>
+                            </div>
+                            <div class="venue-price">€1,950</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 94% Match</span>
+                            <span class="tag">🏔️ Himalayas</span>
+                            <span class="tag">🧘 Meditation</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            14 days: meditation training, hiking, cultural immersion
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+
+                    <div class="venue-item">
+                        <div class="venue-item-header">
+                            <div class="venue-icon">🌊</div>
+                            <div class="venue-info">
+                                <div class="venue-name lang" data-en="Thailand Detox" data-ru="Детокс Таиланд">Thailand Detox</div>
+                                <div class="venue-location">📍 Koh Samui • Monthly</div>
+                                <div class="venue-rating">⭐ 4.7 (356 reviews)</div>
+                            </div>
+                            <div class="venue-price">€3,200</div>
+                        </div>
+                        <div class="venue-tags">
+                            <span class="tag">⭐ 91% Match</span>
+                            <span class="tag">🌊 Beach</span>
+                            <span class="tag">🥗 Detox</span>
+                        </div>
+                        <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
+                            28 days: complete reset, yoga, detox, spa treatments
+                        </p>
+                        <a href="#" target="_blank" class="external-link">
+                            <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title">✈️ <span class="lang" data-en="Note" data-ru="Заметка">Note</span></div>
+                    <div class="info-box-text lang"
+                        data-en="Prices for programs only. Arrange flights separately or upgrade for all-in-one booking!"
+                        data-ru="Цены только за программы. Авиабилеты отдельно или обновитесь для полного бронирования!">
+                        Prices for programs only. Arrange flights separately or upgrade for all-in-one booking!
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="margin-top: 20px;" onclick="goToScreen(8)">
+                    <span class="lang" data-en="← Back to Dashboard" data-ru="← На главную">← Back to Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ============================================ -->
+        <!-- TRACK 1: "ACT NOW!" - Complete Flow          -->
+        <!-- ============================================ -->
+
+        <!-- Screen 10: Act Now - Diagnosis -->
+        <div class="screen" id="screen10">
+            <div class="header">
+                <div class="header-title">⚡ "Act Now!"</div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Emergency Recovery Needed" data-ru="Необходимо экстренное восстановление">Emergency Recovery Needed</h2>
+                
+                <div class="diagnosis-card">
+                    <div class="diagnosis-header">
+                        <div class="diagnosis-icon">🔍</div>
+                        <div class="diagnosis-title lang" data-en="Your Current State" data-ru="Ваше текущее состояние">Your Current State</div>
+                    </div>
+                    <div class="diagnosis-text lang"
+                        data-en="Based on your Wellness ID data, you're showing critical signs of burnout. Immediate action is needed to prevent complete exhaustion."
+                        data-ru="На основе ваших данных Wellness ID вы показываете критические признаки выгорания. Необходимы немедленные действия.">
+                        Based on your Wellness ID data, you're showing critical signs of burnout. Immediate action is needed to prevent complete exhaustion.
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 24px;" class="lang" data-en="📊 Critical Metrics" data-ru="📊 Критические показатели">📊 Critical Metrics</h3>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Sleep Deficit" data-ru="Дефицит сна">Sleep Deficit</div>
+                        <div class="metric-value">15 hours</div>
+                        <div class="metric-change negative">
+                            <span class="lang" data-en="↓ Last 7 days" data-ru="↓ За 7 дней">↓ Last 7 days</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Stress Level" data-ru="Уровень стресса">Stress Level</div>
+                        <div class="metric-value lang" data-en="Elevated" data-ru="Повышен">Elevated</div>
+                        <div class="metric-change negative">
+                            <span class="lang" data-en="7 days" data-ru="7 дней">7 days</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Recovery Score" data-ru="Восстановление">Recovery Score</div>
+                        <div class="metric-value">34%</div>
+                        <div class="metric-change negative">
+                            <span class="lang" data-en="↓ Critical" data-ru="↓ Критично">↓ Critical</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">HRV</div>
+                        <div class="metric-value">42ms</div>
+                        <div class="metric-change negative">
+                            <span class="lang" data-en="↓ From 58ms" data-ru="↓ От 58ms">↓ From 58ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title">💡 <span class="lang" data-en="What This Means" data-ru="Что это значит">What This Means</span></div>
+                    <div class="info-box-text lang"
+                        data-en="Your body is running on empty. The combination of poor sleep, chronic stress, and low recovery puts you at risk of complete burnout. Taking immediate action today can prevent weeks of recovery later."
+                        data-ru="Ваше тело работает на пределе. Комбинация плохого сна, хронического стресса и низкого восстановления ставит вас под угрозу полного выгорания. Немедленные действия сегодня могут предотвратить недели восстановления позже.">
+                        Your body is running on empty. The combination of poor sleep, chronic stress, and low recovery puts you at risk of complete burnout. Taking immediate action today can prevent weeks of recovery later.
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(11)">
+                    <span class="lang" data-en="Continue: Tell Us Your Preferences" data-ru="Продолжить: Укажите предпочтения">Continue: Tell Us Your Preferences</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 11: Act Now - User Preferences -->
+        <div class="screen" id="screen11">
+            <div class="header">
+                <div class="header-title">⚡ "Act Now!" - <span class="lang" data-en="Your Preferences" data-ru="Предпочтения">Your Preferences</span></div>
+                <div class="header-icon" onclick="goToScreen(10)">←</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="What would work best for you TODAY?" data-ru="Что лучше всего подойдет вам СЕГОДНЯ?">What would work best for you TODAY?</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="How much time do you have?" data-ru="Сколько у вас есть времени?">How much time do you have?</span>
+                    </label>
+                    <select class="form-select" id="actNowTime">
+                        <option class="lang" data-en="2-3 hours (afternoon)" data-ru="2-3 часа (день)">2-3 hours (afternoon)</option>
+                        <option class="lang" data-en="4-6 hours (half day)" data-ru="4-6 часов (полдня)">4-6 hours (half day)</option>
+                        <option class="lang" data-en="Full day (8+ hours)" data-ru="Полный день (8+ часов)">Full day (8+ hours)</option>
+                        <option class="lang" data-en="Overnight (1-2 days)" data-ru="С ночевкой (1-2 дня)">Overnight (1-2 days)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="What appeals to you most?" data-ru="Что вам больше всего нравится?">What appeals to you most?</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="spa">
+                            <div class="checkbox-label">
+                                🏨 <span class="lang" data-en="Spa & Thermal Baths" data-ru="Спа и термальные ванны">Spa & Thermal Baths</span>
+                            </div>
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="nature">
+                            <div class="checkbox-label">
+                                🌲 <span class="lang" data-en="Nature Walk & Forest" data-ru="Прогулка на природе">Nature Walk & Forest</span>
+                            </div>
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="meditation">
+                            <div class="checkbox-label">
+                                🧘 <span class="lang" data-en="Meditation & Yoga" data-ru="Медитация и йога">Meditation & Yoga</span>
+                            </div>
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="massage">
+                            <div class="checkbox-label">
+                                💆 <span class="lang" data-en="Massage & Body Work" data-ru="Массаж и телесные практики">Massage & Body Work</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="Budget for today:" data-ru="Бюджет на сегодня:">Budget for today:</span>
+                    </label>
+                    <select class="form-select" id="actNowBudget">
+                        <option>€40-€80</option>
+                        <option>€80-€150</option>
+                        <option>€150-€300</option>
+                        <option class="lang" data-en="No limit" data-ru="Без ограничений">No limit</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="Additional notes (optional):" data-ru="Дополнительные заметки (опционально):">Additional notes (optional):</span>
+                    </label>
+                    <textarea class="form-textarea" id="actNowNotes" placeholder="E.g., 'Need quiet environment', 'Prefer indoors', 'Must finish by 18:00'"></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(12)">
+                    <span class="lang" data-en="Create My Wellness Map →" data-ru="Создать мою карту здоровья →">Create My Wellness Map →</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 12: Act Now - Generating Wellness Map -->
+        <div class="screen" id="screen12">
+            <div class="loading-screen">
+                <div class="spinner"></div>
+                <h2 class="lang" data-en="Creating Your Wellness Map..." data-ru="Создаем вашу карту здоровья...">Creating Your Wellness Map...</h2>
+                <p style="color: #7F8C8D; margin-top: 8px;" class="lang" data-en="Matching your needs with available options" data-ru="Сопоставляем ваши потребности с доступными опциями">Matching your needs with available options</p>
+                
+                <div class="loading-steps">
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Analyzing your preferences" data-ru="Анализ предпочтений">Analyzing your preferences</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Checking availability TODAY" data-ru="Проверка доступности СЕГОДНЯ">Checking availability TODAY</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Calculating match scores" data-ru="Расчет совместимости">Calculating match scores</span>
+                    </div>
+                    <div class="loading-step">
+                        <span class="lang" data-en="Building your map..." data-ru="Создание карты...">Building your map...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 13: Act Now - Wellness Map Results -->
+        <div class="screen" id="screen13">
+            <div class="header">
+                <div class="header-title">⚡ <span class="lang" data-en="Your Wellness Map" data-ru="Ваша карта">Your Wellness Map</span></div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #00A878; margin-bottom: 8px;">
+                        ✅ <span class="lang" data-en="Perfect Match Found!" data-ru="Идеальное совпадение найдено!">Perfect Match Found!</span>
+                    </div>
+                    <div style="font-size: 13px; color: #5A6C7D;">
+                        <span class="lang" 
+                            data-en="Based on your preferences and urgent needs, we found the best option available TODAY."
+                            data-ru="На основе ваших предпочтений и срочных потребностей мы нашли лучший вариант на СЕГОДНЯ.">
+                            Based on your preferences and urgent needs, we found the best option available TODAY.
+                        </span>
+                    </div>
+                </div>
+
+                <h3 class="lang" data-en="🎯 Recommended Action Plan" data-ru="🎯 Рекомендуемый план действий">🎯 Recommended Action Plan</h3>
+                
+                <div style="background: white; border: 2px solid #00A878; border-radius: 12px; padding: 20px; margin: 16px 0;">
+                    <div class="match-badge" style="margin-bottom: 12px;">⭐ 98% Match to Your Needs</div>
+                    
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="font-size: 48px; margin-right: 16px;">🏨</div>
+                        <div>
+                            <h3 style="margin: 0;">Therme Wien</h3>
+                            <div style="font-size: 14px; color: #7F8C8D; margin-top: 4px;">
+                                <span class="lang" data-en="Premium Thermal Spa Experience" data-ru="Премиум термальный спа">Premium Thermal Spa Experience</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="lang" data-en="📍 Details" data-ru="📍 Детали">📍 Details</h4>
+                        <ul class="detail-list">
+                            <li><strong class="lang" data-en="Time:" data-ru="Время:">Time:</strong> <span class="lang" data-en="TODAY, 14:00-17:00 (3 hours)" data-ru="СЕГОДНЯ, 14:00-17:00 (3 часа)">TODAY, 14:00-17:00 (3 hours)</span></li>
+                            <li><strong class="lang" data-en="Location:" data-ru="Место:">Location:</strong> Oberlaaer Str., Vienna (30 min <span class="lang" data-en="from you" data-ru="от вас">from you</span>)</li>
+                            <li><strong class="lang" data-en="Rating:" data-ru="Рейтинг:">Rating:</strong> ⭐ 4.8 (2,847 <span class="lang" data-en="reviews" data-ru="отзывов">reviews</span>)</li>
+                            <li><strong class="lang" data-en="Price:" data-ru="Цена:">Price:</strong> €45</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="lang" data-en="✨ What's Included" data-ru="✨ Что входит">✨ What's Included</h4>
+                        <ul class="checkmark-list" style="margin: 0;">
+                            <li class="lang" data-en="Thermal pools (indoor & outdoor, 32-38°C)" data-ru="Термальные бассейны (крытые и открытые, 32-38°C)">Thermal pools (indoor & outdoor, 32-38°C)</li>
+                            <li class="lang" data-en="8 different saunas & steam rooms" data-ru="8 различных саун и парных">8 different saunas & steam rooms</li>
+                            <li class="lang" data-en="Relaxation areas with loungers" data-ru="Зоны отдыха с шезлонгами">Relaxation areas with loungers</li>
+                            <li class="lang" data-en="Café (light meals & drinks available)" data-ru="Кафе (легкие закуски и напитки)">Café (light meals & drinks available)</li>
+                            <li class="lang" data-en="Towel & robe provided" data-ru="Полотенце и халат предоставляются">Towel & robe provided</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="lang" data-en="💪 Expected Benefits" data-ru="💪 Ожидаемая польза">💪 Expected Benefits</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-label lang" data-en="Recovery" data-ru="Восстановление">Recovery</div>
+                                <div class="metric-value">+18-25%</div>
+                                <div class="metric-change positive">
+                                    <span class="lang" data-en="Expected improvement" data-ru="Ожидаемое улучшение">Expected improvement</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label lang" data-en="Stress" data-ru="Стресс">Stress</div>
+                                <div class="metric-value">-35%</div>
+                                <div class="metric-change positive">
+                                    <span class="lang" data-en="Reduction" data-ru="Снижение">Reduction</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label lang" data-en="Sleep Quality" data-ru="Качество сна">Sleep Quality</div>
+                                <div class="metric-value">+2-3h</div>
+                                <div class="metric-change positive">
+                                    <span class="lang" data-en="Tonight" data-ru="Сегодня ночью">Tonight</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">HRV</div>
+                                <div class="metric-value">+12-18%</div>
+                                <div class="metric-change positive">
+                                    <span class="lang" data-en="24h effect" data-ru="Эффект 24ч">24h effect</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">
+                            💡 <span class="lang" data-en="Why This Works" data-ru="Почему это работает">Why This Works</span>
+                        </div>
+                        <div class="info-box-text lang"
+                            data-en="Heat therapy (sauna/thermal pools) is scientifically proven to reduce cortisol by 23-35%, improve HRV, and enhance sleep quality. The relaxing environment will help your nervous system shift from 'fight or flight' to 'rest and digest' mode."
+                            data-ru="Термотерапия (сауна/термальные бассейны) научно доказано снижает кортизол на 23-35%, улучшает HRV и качество сна. Расслабляющая среда поможет вашей нервной системе переключиться из режима 'бей или беги' в режим 'отдыхай и восстанавливайся'.">
+                            Heat therapy (sauna/thermal pools) is scientifically proven to reduce cortisol by 23-35%, improve HRV, and enhance sleep quality. The relaxing environment will help your nervous system shift from 'fight or flight' to 'rest and digest' mode.
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(14)">
+                    <span class="lang" data-en="Continue to Booking →" data-ru="К бронированию →">Continue to Booking →</span>
+                </button>
+                <button class="btn btn-secondary" onclick="goToScreen(11)">
+                    <span class="lang" data-en="← Change Preferences" data-ru="← Изменить предпочтения">← Change Preferences</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Screen 14: Act Now - Booking Details -->
+        <div class="screen" id="screen14">
+            <div class="header">
+                <div class="header-title">🏨 <span class="lang" data-en="Booking" data-ru="Бронирование">Booking</span></div>
+                <div class="header-icon" onclick="goToScreen(13)">←</div>
+            </div>
+            <div class="content scrollable">
+                <h2>Therme Wien</h2>
+                <p style="font-size: 14px; color: #7F8C8D;">
+                    📅 <span class="lang" data-en="TODAY" data-ru="СЕГОДНЯ">TODAY</span>, 14:00-17:00 • 📍 30 min <span class="lang" data-en="away" data-ru="от вас">away</span>
+                </p>
+
+                <div class="tab-nav" style="margin-top: 24px;">
+                    <button class="tab-btn active" onclick="switchTab('venue')" data-tab="venue">
+                        <span class="lang" data-en="Venue" data-ru="Место">Venue</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('transport')" data-tab="transport">
+                        <span class="lang" data-en="Transport" data-ru="Транспорт">Transport</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('premium')" data-tab="premium" id="premiumTab1">
+                        <span class="lang" data-en="Premium" data-ru="Премиум">Premium</span>
+                    </button>
+                </div>
+
+                <!-- Venue Tab -->
+                <div class="tab-content active" id="venueTab">
+                    <div class="detail-section">
+                        <h4 class="lang" data-en="🎫 Select Your Pass" data-ru="🎫 Выберите пропуск">🎫 Select Your Pass</h4>
+                        <div class="radio-group">
+                            <div class="radio-item selected" onclick="selectRadio(this, 'passType')">
+                                <input type="radio" name="passType" value="standard" checked>
+                                <div class="checkbox-label">
+                                    <div><strong class="lang" data-en="Standard Entry" data-ru="Стандартный вход">Standard Entry</strong></div>
+                                    <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="3h access to all areas" data-ru="3ч доступ ко всем зонам">3h access to all areas</div>
+                                </div>
+                                <div class="checkbox-price">€45</div>
+                            </div>
+                            <div class="radio-item" onclick="selectRadio(this, 'passType')">
+                                <input type="radio" name="passType" value="premium">
+                                <div class="checkbox-label">
+                                    <div><strong class="lang" data-en="Premium Entry" data-ru="Премиум вход">Premium Entry</strong></div>
+                                    <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="3h + private spa area" data-ru="3ч + приватная зона">3h + private spa area</div>
+                                </div>
+                                <div class="checkbox-price">€75</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="lang" data-en="➕ Add Extras" data-ru="➕ Дополнения">➕ Add Extras</h4>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" onchange="updateTotal()">
+                                <div class="checkbox-label">
+                                    <div><strong class="lang" data-en="30-min Massage" data-ru="30-мин массаж">30-min Massage</strong></div>
+                                    <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Professional therapist" data-ru="Профессиональный терапевт">Professional therapist</div>
+                                </div>
+                                <div class="checkbox-price">+€45</div>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" onchange="updateTotal()">
+                                <div class="checkbox-label">
+                                    <div><strong class="lang" data-en="Healthy Lunch" data-ru="Здоровый обед">Healthy Lunch</strong></div>
+                                    <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="At spa café" data-ru="В спа-кафе">At spa café</div>
+                                </div>
+                                <div class="checkbox-price">+€18</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4 class="lang" data-en="📝 Summary" data-ru="📝 Итого">📝 Summary</h4>
+                        <div class="summary-row">
+                            <span class="lang" data-en="Standard Entry (3h)" data-ru="Стандартный вход (3ч)">Standard Entry (3h)</span>
+                            <span>€45</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span>
+                            <span id="venueTotal">€45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Tab -->
+                <div class="tab-content" id="transportTab-content">
+                    <h4 class="lang" data-en="🚗 How to Get There" data-ru="🚗 Как добраться">🚗 How to Get There</h4>
+                    
+                    <div class="transport-option selected" onclick="selectTransport(this)">
+                        <div class="transport-header">
+                            <div class="transport-route">🚕 <span class="lang" data-en="Taxi" data-ru="Такси">Taxi</span></div>
+                            <div class="transport-price">€25</div>
+                        </div>
+                        <div class="transport-details">
+                            <span class="lang" 
+                                data-en="Pickup: 13:30 from your location • Comfortable ride • 30 min"
+                                data-ru="Забор: 13:30 из вашей локации • Комфортная поездка • 30 мин">
+                                Pickup: 13:30 from your location • Comfortable ride • 30 min
+                            </span>
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" onchange="updateTotal()">
+                                    <div class="checkbox-label">
+                                        <span class="lang" data-en="+ Return Taxi (after spa)" data-ru="+ Обратное такси (после спа)">+ Return Taxi (after spa)</span>
+                                    </div>
+                                    <div class="checkbox-price">+€25</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transport-option" onclick="selectTransport(this)">
+                        <div class="transport-header">
+                            <div class="transport-route">🚇 <span class="lang" data-en="Public Transport" data-ru="Общественный транспорт">Public Transport</span></div>
+                            <div class="transport-price">€5</div>
+                        </div>
+                        <div class="transport-details">
+                            <span class="lang"
+                                data-en="U1 to Reumannplatz, then Bus 67A • 45 min • Budget option"
+                                data-ru="U1 до Reumannplatz, затем автобус 67A • 45 мин • Бюджетный вариант">
+                                U1 to Reumannplatz, then Bus 67A • 45 min • Budget option
+                            </span>
+                        </div>
+                        <button class="btn btn-secondary btn-small" style="margin-top: 12px; width: 100%;">
+                            <span class="lang" data-en="📍 Get Directions" data-ru="📍 Маршрут">📍 Get Directions</span>
+                        </button>
+                    </div>
+
+                    <div class="transport-option" onclick="selectTransport(this)">
+                        <div class="transport-header">
+                            <div class="transport-route">🚗 <span class="lang" data-en="Drive Yourself" data-ru="На своем авто">Drive Yourself</span></div>
+                            <div class="transport-price lang" data-en="Free" data-ru="Бесплатно">Free</div>
+                        </div>
+                        <div class="transport-details">
+                            <span class="lang"
+                                data-en="Free parking at venue • 25-30 min drive"
+                                data-ru="Бесплатная парковка • 25-30 мин езды">
+                                Free parking at venue • 25-30 min drive
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Tab -->
+                <div class="tab-content" id="premiumTab-content">
+                    <div id="premiumContent"></div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-back" onclick="goToScreen(13)">
+                    <span class="lang" data-en="Back" data-ru="Назад">Back</span>
+                </button>
+                <button class="btn btn-primary btn-next" onclick="goToScreen(15)">
+                    <span class="lang" data-en="Confirm Booking" data-ru="Подтвердить">Confirm Booking</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 15: Act Now - Booking Confirmed -->
+        <div class="screen" id="screen15">
+            <div class="success-screen">
+                <div class="success-icon">✅</div>
+                <h1 class="lang" data-en="Booking Confirmed!" data-ru="Бронь подтверждена!">Booking Confirmed!</h1>
+                <p style="margin-top: 16px; font-size: 16px; color: #5A6C7D;">
+                    <span class="lang" data-en="You're going to Therme Wien today!" data-ru="Вы едете в Therme Wien сегодня!">You're going to Therme Wien today!</span> 🎉
+                </p>
+                
+                <div style="background: #F8F9FA; border-radius: 16px; padding: 24px; margin-top: 32px; text-align: left; width: 100%;">
+                    <h3 class="lang" data-en="📋 Booking Summary" data-ru="📋 Детали брони">📋 Booking Summary</h3>
+                    <div style="margin-top: 16px; font-size: 14px; color: #5A6C7D; line-height: 2;">
+                        <div>🏨 Therme Wien</div>
+                        <div>📅 <span class="lang" data-en="Today, 14:00-17:00" data-ru="Сегодня, 14:00-17:00">Today, 14:00-17:00</span></div>
+                        <div>📍 Oberlaaer Str., Vienna</div>
+                        <div>🚕 <span class="lang" data-en="Taxi pickup at 13:30" data-ru="Такси забор в 13:30">Taxi pickup at 13:30</span></div>
+                        <div>💰 <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span> €70</div>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E8E8E8;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
+                            ✓ <span class="lang" data-en="Confirmation sent to email" data-ru="Подтверждение отправлено на email">Confirmation sent to email</span>
+                        </div>
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
+                            ✓ <span class="lang" data-en="Added to calendar" data-ru="Добавлено в календарь">Added to calendar</span>
+                        </div>
+                        <div style="font-size: 13px; color: #00A878;">
+                            ✓ <span class="lang" data-en="Reminder set for 13:00" data-ru="Напоминание на 13:00">Reminder set for 13:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; text-align: left; width: 100%;">
+                    <h4 class="lang" data-en="📊 Expected Impact on Your Wellness" data-ru="📊 Ожидаемое влияние на ваше здоровье">📊 Expected Impact on Your Wellness</h4>
+                    <p style="font-size: 14px; color: #5A6C7D; margin-top: 8px;">
+                        <span class="lang"
+                            data-en="We'll track your progress automatically. Check back tomorrow morning to see your improvements!"
+                            data-ru="Мы автоматически отслеживаем ваш прогресс. Проверьте завтра утром для просмотра улучшений!">
+                            We'll track your progress automatically. Check back tomorrow morning to see your improvements!
+                        </span>
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" style="margin-top: 32px; width: 100%;" onclick="goToScreen(8)">
+                    <span class="lang" data-en="Back to Dashboard" data-ru="На главную">Back to Dashboard</span>
+                </button>
+                <button class="btn btn-secondary" style="margin-top: 12px; width: 100%;" onclick="goToScreen(1)">
+                    <span class="lang" data-en="Restart Full Demo" data-ru="Начать демо заново">Restart Full Demo</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ============================================ -->
+        <!-- TRACK 2: "TAKE A BREAK" - Complete Flow     -->
+        <!-- ============================================ -->
+
+        <!-- Screen 20: Take A Break - Diagnosis -->
+        <div class="screen" id="screen20">
+            <div class="header">
+                <div class="header-title">🌿 "Take A Break"</div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Week-Long Recovery Needed" data-ru="Необходимо недельное восстановление">Week-Long Recovery Needed</h2>
+                
+                <div class="diagnosis-card">
+                    <div class="diagnosis-header">
+                        <div class="diagnosis-icon">🔍</div>
+                        <div class="diagnosis-title lang" data-en="Extended Burnout Pattern" data-ru="Продолжительное выгорание">Extended Burnout Pattern</div>
+                    </div>
+                    <div class="diagnosis-text lang"
+                        data-en="Your data shows chronic stress accumulation over 2+ weeks. A weekend retreat will help you disconnect, restore, and build sustainable wellness habits."
+                        data-ru="Ваши данные показывают хроническое накопление стресса более 2+ недель. Выходные на ретрите помогут отключиться, восстановиться и выстроить устойчивые здоровые привычки.">
+                        Your data shows chronic stress accumulation over 2+ weeks. A weekend retreat will help you disconnect, restore, and build sustainable wellness habits.
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 24px;" class="lang" data-en="📊 30-Day Trend" data-ru="📊 Тренд за 30 дней">📊 30-Day Trend</h3>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Sleep Avg" data-ru="Средний сон">Sleep Avg</div>
+                        <div class="metric-value">6.2h</div>
+                        <div class="metric-change negative">↓ <span class="lang" data-en="From 7.1h" data-ru="От 7.1ч">From 7.1h</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Stress Days" data-ru="Дни стресса">Stress Days</div>
+                        <div class="metric-value">18/30</div>
+                        <div class="metric-change negative"><span class="lang" data-en="60% elevated" data-ru="60% повышен">60% elevated</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Recovery" data-ru="Восстановление">Recovery</div>
+                        <div class="metric-value">48%</div>
+                        <div class="metric-change negative">↓ <span class="lang" data-en="Declining trend" data-ru="Тренд снижения">Declining trend</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label lang" data-en="Active Days" data-ru="Активные дни">Active Days</div>
+                        <div class="metric-value">12/30</div>
+                        <div class="metric-change negative">↓ <span class="lang" data-en="Below target" data-ru="Ниже цели">Below target</span></div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title">💡 <span class="lang" data-en="What You Need" data-ru="Что вам нужно">What You Need</span></div>
+                    <div class="info-box-text lang"
+                        data-en="A full weekend away from daily stressors will allow your nervous system to reset. Combined with yoga, meditation, and nature, you'll rebuild resilience and energy reserves."
+                        data-ru="Полные выходные вдали от повседневных стрессоров позволят вашей нервной системе перезагрузиться. В комбинации с йогой, медитацией и природой вы восстановите устойчивость и запас энергии.">
+                        A full weekend away from daily stressors will allow your nervous system to reset. Combined with yoga, meditation, and nature, you'll rebuild resilience and energy reserves.
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(21)">
+                    <span class="lang" data-en="Continue: Set Your Preferences" data-ru="Продолжить: Укажите предпочтения">Continue: Set Your Preferences</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 21: Take A Break - User Preferences -->
+        <div class="screen" id="screen21">
+            <div class="header">
+                <div class="header-title">🌿 "Take A Break" - <span class="lang" data-en="Preferences" data-ru="Предпочтения">Preferences</span></div>
+                <div class="header-icon" onclick="goToScreen(20)">←</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Plan Your Weekend Retreat" data-ru="Спланируйте выходные на ретрите">Plan Your Weekend Retreat</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="When can you go?" data-ru="Когда вы можете поехать?">When can you go?</span>
+                    </label>
+                    <select class="form-select">
+                        <option class="lang" data-en="This weekend (Nov 29-Dec 1)" data-ru="Эти выходные (29 нояб-1 дек)">This weekend (Nov 29-Dec 1)</option>
+                        <option class="lang" data-en="Next weekend (Dec 6-8)" data-ru="Следующие выходные (6-8 дек)">Next weekend (Dec 6-8)</option>
+                        <option class="lang" data-en="In 2 weeks (Dec 13-15)" data-ru="Через 2 недели (13-15 дек)">In 2 weeks (Dec 13-15)</option>
+                        <option class="lang" data-en="Flexible (show all options)" data-ru="Гибко (показать все)">Flexible (show all options)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="What type of retreat?" data-ru="Какой тип ретрита?">What type of retreat?</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item selected" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="silent" checked>
+                            <div class="checkbox-label">
+                                🤫 <span class="lang" data-en="Silent/Meditation Retreat" data-ru="Тихий/Медитация ретрит">Silent/Meditation Retreat</span>
+                            </div>
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="yoga">
+                            <div class="checkbox-label">
+                                🧘 <span class="lang" data-en="Yoga & Movement Retreat" data-ru="Йога и движение">Yoga & Movement Retreat</span>
+                            </div>
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="nature">
+                            <div class="checkbox-label">
+                                🌲 <span class="lang" data-en="Nature & Hiking Retreat" data-ru="Природа и походы">Nature & Hiking Retreat</span>
+                            </div>
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="detox">
+                            <div class="checkbox-label">
+                                🥗 <span class="lang" data-en="Digital Detox & Wellness" data-ru="Цифровой детокс">Digital Detox & Wellness</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="Distance preference:" data-ru="Предпочтение по расстоянию:">Distance preference:</span>
+                    </label>
+                    <select class="form-select">
+                        <option class="lang" data-en="Nearby (1-2h from Vienna)" data-ru="Рядом (1-2ч от Вены)">Nearby (1-2h from Vienna)</option>
+                        <option class="lang" data-en="Austria (2-4h drive)" data-ru="Австрия (2-4ч езды)">Austria (2-4h drive)</option>
+                        <option class="lang" data-en="Nearby countries (train/short flight)" data-ru="Соседние страны (поезд/короткий перелет)">Nearby countries (train/short flight)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="Budget for the weekend:" data-ru="Бюджет на выходные:">Budget for the weekend:</span>
+                    </label>
+                    <select class="form-select">
+                        <option>€300-€500</option>
+                        <option>€500-€800</option>
+                        <option>€800-€1,200</option>
+                        <option class="lang" data-en="No limit" data-ru="Без ограничений">No limit</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang" data-en="Additional preferences (optional):" data-ru="Дополнительные предпочтения:">Additional preferences (optional):</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <div class="checkbox-label">
+                                <span class="lang" data-en="Vegetarian/vegan meals only" data-ru="Только вегетарианское питание">Vegetarian/vegan meals only</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <div class="checkbox-label">
+                                <span class="lang" data-en="Private room (no sharing)" data-ru="Отдельная комната">Private room (no sharing)</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <div class="checkbox-label">
+                                <span class="lang" data-en="Small group size (<15 people)" data-ru="Малая группа (<15 человек)">Small group size (<15 people)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(22)">
+                    <span class="lang" data-en="Find My Perfect Retreat →" data-ru="Найти идеальный ретрит →">Find My Perfect Retreat →</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 22: Take A Break - Generating Map -->
+        <div class="screen" id="screen22">
+            <div class="loading-screen">
+                <div class="spinner"></div>
+                <h2 class="lang" data-en="Finding Your Perfect Retreat..." data-ru="Ищем ваш идеальный ретрит...">Finding Your Perfect Retreat...</h2>
+                
+                <div class="loading-steps">
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Analyzing your needs" data-ru="Анализ потребностей">Analyzing your needs</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Checking weekend availability" data-ru="Проверка доступности">Checking weekend availability</span>
+                    </div>
+                    <div class="loading-step complete">
+                        <span class="lang" data-en="Comparing 47 retreats" data-ru="Сравнение 47 ретритов">Comparing 47 retreats</span>
+                    </div>
+                    <div class="loading-step">
+                        <span class="lang" data-en="Selecting top matches..." data-ru="Выбор лучших...">Selecting top matches...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 23: Take A Break - Retreat Options -->
+        <div class="screen" id="screen23">
+            <div class="header">
+                <div class="header-title">🌿 <span class="lang" data-en="Perfect Matches" data-ru="Идеальные совпадения">Perfect Matches</span></div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #00A878; margin-bottom: 8px;">
+                        ✅ <span class="lang" data-en="3 Perfect Retreats Found!" data-ru="Найдено 3 идеальных ретрита!">3 Perfect Retreats Found!</span>
+                    </div>
+                    <div style="font-size: 13px; color: #5A6C7D;">
+                        <span class="lang" 
+                            data-en="All matches include accommodation, meals, and full program"
+                            data-ru="Все варианты включают проживание, питание и полную программу">
+                            All matches include accommodation, meals, and full program
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Option 1: Best Match -->
+                <div style="border: 3px solid #00A878; border-radius: 16px; padding: 20px; margin-bottom: 16px; background: white;">
+                    <div class="match-badge" style="margin-bottom: 12px;">⭐ 96% Best Match</div>
+                    
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="font-size: 48px; margin-right: 16px;">🤫</div>
+                        <div>
+                            <h3 style="margin: 0;" class="lang" data-en="Silent Meditation Retreat" data-ru="Тихий медитационный ретрит">Silent Meditation Retreat</h3>
+                            <div style="font-size: 14px; color: #7F8C8D; margin-top: 4px;">
+                                Lower Austria • <span class="lang" data-en="This Fri-Sun" data-ru="Эти выходные Пт-Вс">This Fri-Sun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="checkmark-list" style="margin: 16px 0;">
+                        <li class="lang" data-en="Complete silence (no phones, no talking)" data-ru="Полная тишина (без телефонов, без разговоров)">Complete silence (no phones, no talking)</li>
+                        <li class="lang" data-en="4x daily guided meditations (1.5h each)" data-ru="4 медитации в день (по 1.5ч)">4x daily guided meditations (1.5h each)</li>
+                        <li class="lang" data-en="Mindful walking in nature" data-ru="Осознанные прогулки на природе">Mindful walking in nature</li>
+                        <li class="lang" data-en="Vegetarian meals (breakfast, lunch, dinner)" data-ru="Вегетарианское питание (завтрак, обед, ужин)">Vegetarian meals (breakfast, lunch, dinner)</li>
+                        <li class="lang" data-en="Private room with forest view" data-ru="Отдельная комната с видом на лес">Private room with forest view</li>
+                    </ul>
+
+                    <div class="booking-price" style="text-align: center; margin: 16px 0;">€450</div>
+                    
+                    <button class="btn btn-primary" onclick="goToScreen(24)">
+                        <span class="lang" data-en="Select This Retreat →" data-ru="Выбрать этот ретрит →">Select This Retreat →</span>
+                    </button>
+                </div>
+
+                <!-- Option 2 -->
+                <div style="border: 2px solid #E8E8E8; border-radius: 16px; padding: 20px; margin-bottom: 16px; background: white;">
+                    <div class="match-badge" style="margin-bottom: 12px; background: #E8E8E8; color: #5A6C7D;">⭐ 92% Match</div>
+                    
+                    <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                        <div style="font-size: 40px; margin-right: 12px;">🧘</div>
+                        <div>
+                            <h4 style="margin: 0;" class="lang" data-en="Yoga & Wellness Weekend" data-ru="Выходные йоги">Yoga & Wellness Weekend</h4>
+                            <div style="font-size: 13px; color: #7F8C8D;">Styria • <span class="lang" data-en="Next weekend" data-ru="След. выходные">Next weekend</span></div>
+                        </div>
+                    </div>
+                    <div class="booking-price">€580</div>
+                    <button class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px;">
+                        <span class="lang" data-en="View Details" data-ru="Подробнее">View Details</span>
+                    </button>
+                </div>
+
+                <!-- Option 3 -->
+                <div style="border: 2px solid #E8E8E8; border-radius: 16px; padding: 20px; margin-bottom: 16px; background: white;">
+                    <div class="match-badge" style="margin-bottom: 12px; background: #E8E8E8; color: #5A6C7D;">⭐ 89% Match</div>
+                    
+                    <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                        <div style="font-size: 40px; margin-right: 12px;">🥗</div>
+                        <div>
+                            <h4 style="margin: 0;" class="lang" data-en="Digital Detox Escape" data-ru="Цифровой детокс">Digital Detox Escape</h4>
+                            <div style="font-size: 13px; color: #7F8C8D;">Salzburg • <span class="lang" data-en="Flexible dates" data-ru="Гибкие даты">Flexible dates</span></div>
+                        </div>
+                    </div>
+                    <div class="booking-price">€520</div>
+                    <button class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px;">
+                        <span class="lang" data-en="View Details" data-ru="Подробнее">View Details</span>
+                    </button>
+                </div>
+
+                <button class="btn btn-secondary" onclick="goToScreen(21)">
+                    <span class="lang" data-en="← Change Preferences" data-ru="← Изменить предпочтения">← Change Preferences</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Screen 24: Take A Break - Booking with Transport -->
+        <div class="screen" id="screen24">
+            <div class="header">
+                <div class="header-title">🤫 <span class="lang" data-en="Book Retreat" data-ru="Забронировать">Book Retreat</span></div>
+                <div class="header-icon" onclick="goToScreen(23)">←</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Silent Meditation Retreat" data-ru="Тихий медитационный ретрит">Silent Meditation Retreat</h2>
+                <p style="font-size: 14px; color: #7F8C8D;">
+                    📅 Fri-Sun, Nov 29-Dec 1 • 📍 Lower Austria (1.5h <span class="lang" data-en="from Vienna" data-ru="от Вены">from Vienna</span>)
+                </p>
+
+                <div class="tab-nav" style="margin-top: 24px;">
+                    <button class="tab-btn active" onclick="switchTab('retreat')" data-tab="retreat">
+                        <span class="lang" data-en="Retreat" data-ru="Ретрит">Retreat</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('transport2')" data-tab="transport2">
+                        <span class="lang" data-en="Transport" data-ru="Транспорт">Transport</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('classes')" data-tab="classes">
+                        <span class="lang" data-en="Classes" data-ru="Классы">Classes</span>
+                    </button>
+                </div>
+
+                <!-- Retreat Tab -->
+                <div class="tab-content active" id="retreatTab">
+                    <div class="detail-section">
+                        <h4>✨ <span class="lang" data-en="What's Included" data-ru="Что входит">What's Included</span></h4>
+                        <ul class="checkmark-list">
+                            <li class="lang" data-en="2 nights accommodation (private room)" data-ru="2 ночи проживания (отдельная комната)">2 nights accommodation (private room)</li>
+                            <li class="lang" data-en="6 vegetarian meals (Fri dinner - Sun lunch)" data-ru="6 вегетарианских приемов пищи">6 vegetarian meals (Fri dinner - Sun lunch)</li>
+                            <li class="lang" data-en="4x daily guided meditations (Sat, Sun)" data-ru="4 медитации в день (Сб, Вс)">4x daily guided meditations (Sat, Sun)</li>
+                            <li class="lang" data-en="Mindful walking sessions" data-ru="Сессии осознанной ходьбы">Mindful walking sessions</li>
+                            <li class="lang" data-en="Closing ceremony (Sun morning)" data-ru="Церемония закрытия (Вс утро)">Closing ceremony (Sun morning)</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-row">
+                            <span class="lang" data-en="Retreat Package" data-ru="Пакет ретрита">Retreat Package</span>
+                            <span>€450</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="lang" data-en="Subtotal:" data-ru="Промежуточный итог:">Subtotal:</span>
+                            <span>€450</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Tab -->
+                <div class="tab-content" id="transport2Tab-content">
+                    <h4>🚆 <span class="lang" data-en="Getting There" data-ru="Как добраться">Getting There</span></h4>
+                    
+                    <div class="transport-option selected">
+                        <div class="transport-header">
+                            <div class="transport-route">🚆 <span class="lang" data-en="Train" data-ru="Поезд">Train</span></div>
+                            <div class="transport-price">€38</div>
+                        </div>
+                        <div class="transport-details">
+                            <strong><span class="lang" data-en="Friday Departure:" data-ru="Отправление в пятницу:">Friday Departure:</span></strong><br>
+                            Vienna Hauptbahnhof → St. Pölten<br>
+                            15:42 - 16:55 (1h 13min)<br><br>
+                            <strong><span class="lang" data-en="Sunday Return:" data-ru="Возвращение в воскресенье:">Sunday Return:</span></strong><br>
+                            St. Pölten → Vienna Hauptbahnhof<br>
+                            15:05 - 16:18 (1h 13min)
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" checked disabled>
+                                    <div class="checkbox-label">
+                                        <span class="lang" data-en="Round-trip ticket included" data-ru="Билет туда-обратно включен">Round-trip ticket included</span>
+                                    </div>
+                                    <div class="checkbox-price">✓</div>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox">
+                                    <div class="checkbox-label">
+                                        <span class="lang" data-en="+ Shuttle from St. Pölten station" data-ru="+ Трансфер от станции">+ Shuttle from St. Pölten station</span>
+                                    </div>
+                                    <div class="checkbox-price">+€15</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transport-option">
+                        <div class="transport-header">
+                            <div class="transport-route">🚗 <span class="lang" data-en="Drive" data-ru="Авто">Drive</span></div>
+                            <div class="transport-price lang" data-en="Free" data-ru="Бесплатно">Free</div>
+                        </div>
+                        <div class="transport-details">
+                            1h 30min drive • Free parking at retreat
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classes Tab -->
+                <div class="tab-content" id="classesTab-content">
+                    <h4>📚 <span class="lang" data-en="Optional Add-Ons" data-ru="Опциональные дополнения">Optional Add-Ons</span></h4>
+                    <p style="font-size: 13px; color: #7F8C8D; margin-bottom: 16px;">
+                        <span class="lang" 
+                            data-en="Register for follow-up classes to maintain your practice"
+                            data-ru="Зарегистрируйтесь на последующие классы для поддержания практики">
+                            Register for follow-up classes to maintain your practice
+                        </span>
+                    </p>
+
+                    <div class="booking-option">
+                        <div class="booking-header">
+                            <div class="booking-icon">🧘</div>
+                            <div>
+                                <div class="booking-name lang" data-en="Weekly Meditation Class" data-ru="Еженедельный класс медитации">Weekly Meditation Class</div>
+                                <div class="booking-details">
+                                    <span class="lang" data-en="Vienna Center • Every Wednesday 19:00" data-ru="Центр Вены • Каждую среду 19:00">Vienna Center • Every Wednesday 19:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="booking-price">€15<span style="font-size: 14px;">/class</span></div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <div class="checkbox-label">
+                                    <span class="lang" data-en="Register for 4-week series (Dec)" data-ru="Записаться на серию 4 недели (дек)">Register for 4-week series (Dec)</span>
+                                </div>
+                                <div class="checkbox-price">€50</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="booking-option">
+                        <div class="booking-header">
+                            <div class="booking-icon">📖</div>
+                            <div>
+                                <div class="booking-name lang" data-en="Mindfulness Workshop" data-ru="Воркшоп по осознанности">Mindfulness Workshop</div>
+                                <div class="booking-details">
+                                    <span class="lang" data-en="Saturday Dec 14 • 10:00-16:00" data-ru="Суббота 14 дек • 10:00-16:00">Saturday Dec 14 • 10:00-16:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="booking-price">€85</div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <div class="checkbox-label">
+                                    <span class="lang" data-en="Register for workshop" data-ru="Записаться на воркшоп">Register for workshop</span>
+                                </div>
+                                <div class="checkbox-price">+€85</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="premiumServicesTrack2"></div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-back" onclick="goToScreen(23)">
+                    <span class="lang" data-en="Back" data-ru="Назад">Back</span>
+                </button>
+                <button class="btn btn-primary btn-next" onclick="goToScreen(25)">
+                    <span class="lang" data-en="Confirm Booking" data-ru="Подтвердить">Confirm Booking</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 25: Take A Break - Confirmation -->
+        <div class="screen" id="screen25">
+            <div class="success-screen">
+                <div class="success-icon">✅</div>
+                <h1 class="lang" data-en="Retreat Booked!" data-ru="Ретрит забронирован!">Retreat Booked!</h1>
+                <p style="margin-top: 16px; font-size: 16px; color: #5A6C7D;">
+                    <span class="lang" data-en="Your weekend of silence and restoration awaits!" data-ru="Ваши выходные тишины и восстановления ждут вас!">Your weekend of silence and restoration awaits!</span> 🧘‍♀️
+                </p>
+                
+                <div style="background: #F8F9FA; border-radius: 16px; padding: 24px; margin-top: 32px; text-align: left; width: 100%;">
+                    <h3>📋 <span class="lang" data-en="Booking Summary" data-ru="Итоговая бронь">Booking Summary</span></h3>
+                    <div style="margin-top: 16px; font-size: 14px; color: #5A6C7D; line-height: 2;">
+                        <div>🤫 <span class="lang" data-en="Silent Meditation Retreat" data-ru="Тихий медитационный ретрит">Silent Meditation Retreat</span></div>
+                        <div>📅 <span class="lang" data-en="Fri-Sun, Nov 29-Dec 1" data-ru="Пт-Вс, 29 нояб-1 дек">Fri-Sun, Nov 29-Dec 1</span></div>
+                        <div>📍 Lower Austria</div>
+                        <div>🚆 <span class="lang" data-en="Train tickets included" data-ru="Билеты на поезд включены">Train tickets included</span></div>
+                        <div>💰 <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span> €488</div>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E8E8E8;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
+                            ✓ <span class="lang" data-en="Confirmation & e-tickets sent" data-ru="Подтверждение и е-билеты отправлены">Confirmation & e-tickets sent</span>
+                        </div>
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
+                            ✓ <span class="lang" data-en="Pre-retreat guide emailed" data-ru="Гид перед ретритом отправлен">Pre-retreat guide emailed</span>
+                        </div>
+                        <div style="font-size: 13px; color: #00A878;">
+                            ✓ <span class="lang" data-en="Added to calendar" data-ru="Добавлено в календарь">Added to calendar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="margin-top: 32px; width: 100%;" onclick="goToScreen(8)">
+                    <span class="lang" data-en="Back to Dashboard" data-ru="На главную">Back to Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ============================================ -->
+        <!-- TRACK 3: "GO ON, YOU DESERVE IT!" - Flow    -->
+        <!-- ============================================ -->
+
+        <!-- Screen 30: Go On - Start (simplified for space) -->
+        <div class="screen" id="screen30">
+            <div class="header">
+                <div class="header-title">🌟 "Go On, You Deserve It!"</div>
+                <div class="header-icon" onclick="goToScreen(8)">✕</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="Deep Transformation Journey" data-ru="Глубокая трансформация">Deep Transformation Journey</h2>
+                
+                <div class="diagnosis-card">
+                    <div class="diagnosis-header">
+                        <div class="diagnosis-icon">🌍</div>
+                        <div class="diagnosis-title lang" data-en="Time for Complete Reset" data-ru="Время для полной перезагрузки">Time for Complete Reset</div>
+                    </div>
+                    <div class="diagnosis-text lang"
+                        data-en="Your patterns show you're ready for a life-changing experience. A 3-week immersion will rebuild your wellness foundation from the ground up."
+                        data-ru="Ваши паттерны показывают, что вы готовы к жизнеменяющему опыту. 3-недельное погружение восстановит основы вашего здоровья с нуля.">
+                        Your patterns show you're ready for a life-changing experience. A 3-week immersion will rebuild your wellness foundation from the ground up.
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title">✨ <span class="lang" data-en="What to Expect" data-ru="Чего ожидать">What to Expect</span></div>
+                    <div class="info-box-text">
+                        • <span class="lang" data-en="Complete immersion in wellness practices" data-ru="Полное погружение в практики здоровья">Complete immersion in wellness practices</span><br>
+                        • <span class="lang" data-en="Daily yoga, meditation, nutrition education" data-ru="Ежедневная йога, медитация, обучение питанию">Daily yoga, meditation, nutrition education</span><br>
+                        • <span class="lang" data-en="Build sustainable lifelong habits" data-ru="Формирование устойчивых привычек">Build sustainable lifelong habits</span><br>
+                        • <span class="lang" data-en="Return home completely transformed" data-ru="Вернуться домой полностью трансформированным">Return home completely transformed</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 24px;">
+                    <label class="form-label"><span class="lang" data-en="When can you go?" data-ru="Когда можете поехать?">When can you go?</span></label>
+                    <select class="form-select">
+                        <option class="lang" data-en="January 2025" data-ru="Январь 2025">January 2025</option>
+                        <option class="lang" data-en="February 2025" data-ru="Февраль 2025">February 2025</option>
+                        <option class="lang" data-en="March 2025" data-ru="Март 2025">March 2025</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><span class="lang" data-en="Duration preference:" data-ru="Предпочтение длительности:">Duration preference:</span></label>
+                    <select class="form-select">
+                        <option class="lang" data-en="14 days (2 weeks)" data-ru="14 дней (2 недели)">14 days (2 weeks)</option>
+                        <option class="lang" data-en="21 days (3 weeks) - Recommended" data-ru="21 день (3 недели) - Рекомендуется">21 days (3 weeks) - Recommended</option>
+                        <option class="lang" data-en="28 days (4 weeks)" data-ru="28 дней (4 недели)">28 days (4 weeks)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToScreen(31)">
+                    <span class="lang" data-en="Find My Transformation Journey →" data-ru="Найти мое путешествие →">Find My Transformation Journey →</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 31: Go On - Options -->
+        <div class="screen" id="screen31">
+            <div class="header">
+                <div class="header-title">🌟 <span class="lang" data-en="Perfect Match" data-ru="Идеальное совпадение">Perfect Match</span></div>
+                <div class="header-icon" onclick="goToScreen(30)">←</div>
+            </div>
+            <div class="content scrollable">
+                <div style="border: 3px solid #00A878; border-radius: 16px; padding: 20px; background: white;">
+                    <div class="match-badge">⭐ 96% Perfect Match</div>
+                    
+                    <div style="display: flex; align-items: center; margin: 16px 0;">
+                        <div style="font-size: 48px; margin-right: 16px;">🌴</div>
+                        <div>
+                            <h3 style="margin: 0;" class="lang" data-en="21-Day Bali Transformation" data-ru="21-дневная трансформация на Бали">21-Day Bali Transformation</h3>
+                            <div style="font-size: 14px; color: #7F8C8D;">
+                                Ubud, Bali • <span class="lang" data-en="Jan 15 - Feb 4" data-ru="15 янв - 4 фев">Jan 15 - Feb 4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="checkmark-list">
+                        <li class="lang" data-en="20 nights luxury villa accommodation" data-ru="20 ночей в люкс вилле">20 nights luxury villa accommodation</li>
+                        <li class="lang" data-en="Daily yoga & meditation (2 sessions)" data-ru="Ежедневная йога и медитация (2 сессии)">Daily yoga & meditation (2 sessions)</li>
+                        <li class="lang" data-en="Nutrition program & healthy cooking classes" data-ru="Программа питания и кулинарные классы">Nutrition program & healthy cooking classes</li>
+                        <li class="lang" data-en="1-on-1 wellness coaching (4 sessions)" data-ru="Личный wellness коучинг (4 сессии)">1-on-1 wellness coaching (4 sessions)</li>
+                        <li class="lang" data-en="Cultural excursions & nature activities" data-ru="Культурные экскурсии и природа">Cultural excursions & nature activities</li>
+                        <li class="lang" data-en="Small group (max 12 people)" data-ru="Малая группа (макс 12 человек)">Small group (max 12 people)</li>
+                    </ul>
+
+                    <div class="booking-price" style="text-align: center; margin: 20px 0;">€2,800</div>
+                    
+                    <button class="btn btn-primary" onclick="goToScreen(32)">
+                        <span class="lang" data-en="Book This Journey →" data-ru="Забронировать →">Book This Journey →</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 32: Go On - Complete Booking with Flights -->
+        <div class="screen" id="screen32">
+            <div class="header">
+                <div class="header-title">🌴 <span class="lang" data-en="Complete Booking" data-ru="Бронирование">Complete Booking</span></div>
+                <div class="header-icon" onclick="goToScreen(31)">←</div>
+            </div>
+            <div class="content scrollable">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab('program')" data-tab="program">
+                        <span class="lang" data-en="Program" data-ru="Программа">Program</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('flights')" data-tab="flights">
+                        <span class="lang" data-en="Flights" data-ru="Авиа">Flights</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('premium3')" data-tab="premium3">
+                        <span class="lang" data-en="Premium" data-ru="Премиум">Premium</span>
+                    </button>
+                </div>
+
+                <!-- Program Tab -->
+                <div class="tab-content active" id="programTab">
+                    <h4>📅 <span class="lang" data-en="Your 21-Day Journey" data-ru="Ваше 21-дневное путешествие">Your 21-Day Journey</span></h4>
+                    
+                    <div class="detail-section">
+                        <h4><span class="lang" data-en="Week 1: Arrival & Detox" data-ru="Неделя 1: Прибытие и детокс">Week 1: Arrival & Detox</span></h4>
+                        <ul class="detail-list">
+                            <li class="lang" data-en="Settle in, orientation, initial assessments" data-ru="Заселение, ориентация, начальные оценки">Settle in, orientation, initial assessments</li>
+                            <li class="lang" data-en="Begin detox protocols & light activities" data-ru="Начало протоколов детокса">Begin detox protocols & light activities</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><span class="lang" data-en="Week 2: Deep Practice" data-ru="Неделя 2: Глубокая практика">Week 2: Deep Practice</span></h4>
+                        <ul class="detail-list">
+                            <li class="lang" data-en="Intensive yoga & meditation daily" data-ru="Интенсивная йога и медитация">Intensive yoga & meditation daily</li>
+                            <li class="lang" data-en="Nutrition education & cooking classes" data-ru="Обучение питанию и кулинарные классы">Nutrition education & cooking classes</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><span class="lang" data-en="Week 3: Integration & Return" data-ru="Неделя 3: Интеграция">Week 3: Integration & Return</span></h4>
+                        <ul class="detail-list">
+                            <li class="lang" data-en="Solidify habits, create sustainable routine" data-ru="Закрепление привычек">Solidify habits, create sustainable routine</li>
+                            <li class="lang" data-en="Final assessments & transition planning" data-ru="Финальные оценки">Final assessments & transition planning</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-row">
+                            <span class="lang" data-en="21-Day Program" data-ru="21-дневная программа">21-Day Program</span>
+                            <span>€2,800</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="lang" data-en="Subtotal:" data-ru="Промежуточный итог:">Subtotal:</span>
+                            <span>€2,800</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flights Tab -->
+                <div class="tab-content" id="flightsTab-content">
+                    <h4>✈️ <span class="lang" data-en="International Flights" data-ru="Международные рейсы">International Flights</span></h4>
+                    
+                    <div class="transport-option selected">
+                        <div class="transport-header">
+                            <div class="transport-route">✈️ <span class="lang" data-en="Economy Class" data-ru="Эконом класс">Economy Class</span></div>
+                            <div class="transport-price">€850</div>
+                        </div>
+                        <div class="transport-details">
+                            <strong><span class="lang" data-en="Outbound:" data-ru="Туда:">Outbound:</span></strong> Jan 14, Vienna → Singapore → Bali<br>
+                            <span class="lang" data-en="Depart 09:30, Arrive 18:45 next day (1 stop)" data-ru="Отправление 09:30, прибытие 18:45 след. день">Depart 09:30, Arrive 18:45 next day (1 stop)</span><br><br>
+                            <strong><span class="lang" data-en="Return:" data-ru="Обратно:">Return:</span></strong> Feb 5, Bali → Singapore → Vienna<br>
+                            <span class="lang" data-en="Depart 23:00, Arrive 15:30 next day" data-ru="Отправление 23:00, прибытие 15:30">Depart 23:00, Arrive 15:30 next day</span>
+                        </div>
+                    </div>
+
+                    <div class="transport-option">
+                        <div class="transport-header">
+                            <div class="transport-route">✈️ <span class="lang" data-en="Business Class" data-ru="Бизнес класс">Business Class</span> 👑</div>
+                            <div class="transport-price">€2,400</div>
+                        </div>
+                        <div class="transport-details">
+                            <span class="lang"
+                                data-en="Same flights • Lie-flat seats • Lounge access • Priority boarding"
+                                data-ru="Те же рейсы • Горизонтальные кресла • Доступ в лаунж • Приоритетная посадка">
+                                Same flights • Lie-flat seats • Lounge access • Priority boarding
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group" style="margin-top: 16px;">
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <div class="checkbox-label">
+                                <span class="lang" data-en="+ Airport transfers (Vienna & Bali)" data-ru="+ Трансферы в аэропорт">+ Airport transfers (Vienna & Bali)</span>
+                            </div>
+                            <div class="checkbox-price">+€120</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Premium Tab -->
+                <div class="tab-content" id="premium3Tab-content">
+                    <div class="premium-services">
+                        <h4>👑 <span class="lang" data-en="Premium Upgrades" data-ru="Премиум апгрейды">Premium Upgrades</span></h4>
+                        <p style="font-size: 13px; color: #7F8C8D; margin-bottom: 16px;">
+                            <span class="lang"
+                                data-en="Enhance your transformation with exclusive services"
+                                data-ru="Усильте вашу трансформацию эксклюзивными услугами">
+                                Enhance your transformation with exclusive services
+                            </span>
+                        </p>
+
+                        <div class="service-item">
+                            <div class="service-icon">🤵</div>
+                            <div class="service-info">
+                                <div class="service-name">
+                                    <span class="lang" data-en="Concierge Service" data-ru="Консьерж сервис">Concierge Service</span>
+                                </div>
+                                <div class="service-desc">
+                                    <span class="lang"
+                                        data-en="24/7 support, custom arrangements, local expertise"
+                                        data-ru="Поддержка 24/7, индивидуальные решения, местная экспертиза">
+                                        24/7 support, custom arrangements, local expertise
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="service-price">
+                                <span class="lang" data-en="Included" data-ru="Включено">Included</span>
+                            </div>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon">🧭</div>
+                            <div class="service-info">
+                                <div class="service-name">
+                                    <span class="lang" data-en="Personal Wellness Guide" data-ru="Личный гид">Personal Wellness Guide</span>
+                                </div>
+                                <div class="service-desc">
+                                    <span class="lang"
+                                        data-en="Dedicated guide for entire stay, personalized attention"
+                                        data-ru="Персональный гид на всё время, индивидуальное внимание">
+                                        Dedicated guide for entire stay, personalized attention
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="service-price">+€600</div>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon">🗣️</div>
+                            <div class="service-info">
+                                <div class="service-name">
+                                    <span class="lang" data-en="Personal Translator" data-ru="Личный переводчик">Personal Translator</span>
+                                </div>
+                                <div class="service-desc">
+                                    <span class="lang"
+                                        data-en="For all sessions & activities (German/English/Indonesian)"
+                                        data-ru="Для всех сессий и активностей">
+                                        For all sessions & activities (German/English/Indonesian)
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="service-price">+€450</div>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon">🚗</div>
+                            <div class="service-info">
+                                <div class="service-name">
+                                    <span class="lang" data-en="Private Driver" data-ru="Личный водитель">Private Driver</span>
+                                </div>
+                                <div class="service-desc">
+                                    <span class="lang"
+                                        data-en="Available for excursions & personal trips"
+                                        data-ru="Доступен для экскурсий и личных поездок">
+                                        Available for excursions & personal trips
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="service-price">+€350</div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="showPremiumConcierge()">
+                            💬 <span class="lang" data-en="Chat with Concierge" data-ru="Чат с консьержем">Chat with Concierge</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-back" onclick="goToScreen(31)">
+                    <span class="lang" data-en="Back" data-ru="Назад">Back</span>
+                </button>
+                <button class="btn btn-primary btn-next" onclick="goToScreen(33)">
+                    <span class="lang" data-en="Confirm Booking" data-ru="Подтвердить">Confirm Booking</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 33: Go On - Final Confirmation -->
+        <div class="screen" id="screen33">
+            <div class="success-screen">
+                <div class="success-icon">🎉</div>
+                <h1 class="lang" data-en="Your Transformation Awaits!" data-ru="Ваша трансформация ждет!">Your Transformation Awaits!</h1>
+                <p style="margin-top: 16px; font-size: 16px; color: #5A6C7D;">
+                    <span class="lang" data-en="21 days in Bali - your life will never be the same" data-ru="21 день на Бали - ваша жизнь никогда не будет прежней">21 days in Bali - your life will never be the same</span> 🌴
+                </p>
+                
+                <div style="background: #F8F9FA; border-radius: 16px; padding: 24px; margin-top: 32px; text-align: left; width: 100%;">
+                    <h3>📋 <span class="lang" data-en="Complete Package" data-ru="Полный пакет">Complete Package</span></h3>
+                    <div style="margin-top: 16px; font-size: 14px; color: #5A6C7D; line-height: 2;">
+                        <div>🌴 21-Day Bali Transformation</div>
+                        <div>📅 <span class="lang" data-en="Jan 15 - Feb 4, 2025" data-ru="15 янв - 4 фев 2025">Jan 15 - Feb 4, 2025</span></div>
+                        <div>✈️ <span class="lang" data-en="Round-trip flights (Economy)" data-ru="Авиабилеты туда-обратно">Round-trip flights (Economy)</span></div>
+                        <div>🚗 <span class="lang" data-en="Airport transfers included" data-ru="Трансферы включены">Airport transfers included</span></div>
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #E8E8E8;">
+                            <strong><span class="lang" data-en="Total Investment:" data-ru="Итоговая инвестиция:">Total Investment:</span> €3,770</strong>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E8E8E8;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
+                            ✓ <span class="lang" data-en="All confirmations sent" data-ru="Все подтверждения отправлены">All confirmations sent</span>
+                        </div>
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
+                            ✓ <span class="lang" data-en="Pre-departure guide (90 days before)" data-ru="Гид перед отъездом">Pre-departure guide (90 days before)</span>
+                        </div>
+                        <div style="font-size: 13px; color: #00A878;">
+                            ✓ <span class="lang" data-en="Concierge available now" data-ru="Консьерж доступен сейчас">Concierge available now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="margin-top: 32px; width: 100%;" onclick="goToScreen(8)">
+                    <span class="lang" data-en="Back to Dashboard" data-ru="На главную">Back to Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Details</div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+
+    <script>
+        let currentLang = 'en';
+        let currentScreen = 1;
+        let connectedDevices = 0;
+        let selectedGoals = 0;
+        let selectedPlan = 'standard';
+
+        function switchLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+            });
+            document.querySelectorAll('.lang').forEach(elem => {
+                const text = elem.getAttribute('data-' + lang);
+                if (text) {
+                    elem.innerHTML = text;
+                }
+            });
+        }
+
+        function goToScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById('screen' + screenNumber);
+            if (screen) {
+                screen.classList.add('active');
+                currentScreen = screenNumber;
+                const scrollable = screen.querySelector('.scrollable');
+                if (scrollable) scrollable.scrollTop = 0;
+
+                // Auto-advance for loading screens
+                if (screenNumber === 4) setTimeout(() => goToScreen(5), 3000);
+                if (screenNumber === 12) setTimeout(() => goToScreen(13), 3000);
+                if (screenNumber === 22) setTimeout(() => goToScreen(23), 3000);
+            }
+        }
+
+        function selectPath(path) {
+            goToScreen(path === 'personal' ? 3 : 6);
+        }
+
+        function selectPlan(plan) {
+            selectedPlan = plan;
+            goToScreen(8);
+            updatePremiumTabs();
+        }
+
+        function toggleDevice(elem) {
+            elem.classList.toggle('connected');
+            const status = elem.querySelector('.device-status');
+            if (elem.classList.contains('connected')) {
+                status.textContent = currentLang === 'en' ? '✓ Connected' : '✓ Подключено';
+                connectedDevices++;
+            } else {
+                status.textContent = currentLang === 'en' ? 'Connect' : 'Подключить';
+                connectedDevices--;
+            }
+            const countElem = document.getElementById('deviceCount');
+            if (countElem) countElem.textContent = connectedDevices;
+            const continueBtn = document.getElementById('continueBtn');
+            if (continueBtn) {
+                continueBtn.disabled = connectedDevices === 0;
+                continueBtn.style.opacity = connectedDevices > 0 ? '1' : '0.5';
+            }
+        }
+
+        function toggleGoal(elem) {
+            if (elem.classList.contains('selected')) {
+                elem.classList.remove('selected');
+                selectedGoals--;
+            } else if (selectedGoals < 3) {
+                elem.classList.add('selected');
+                selectedGoals++;
+            }
+            const countElem = document.getElementById('goalCount');
+            if (countElem) countElem.textContent = selectedGoals;
+            const continueBtn = document.getElementById('goalContinueBtn');
+            if (continueBtn) {
+                continueBtn.disabled = selectedGoals === 0;
+                continueBtn.style.opacity = selectedGoals > 0 ? '1' : '0.5';
+            }
+        }
+
+        function selectRadio(elem, groupName) {
+            document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+                r.closest('.radio-item').classList.remove('selected');
+            });
+            elem.classList.add('selected');
+            elem.querySelector('input[type="radio"]').checked = true;
+        }
+
+        function selectTransport(elem) {
+            elem.closest('.tab-content').querySelectorAll('.transport-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            elem.classList.add('selected');
+        }
+
+        function switchTab(tabName) {
+            const screen = document.querySelector('.screen.active');
+            screen.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            screen.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const targetContent = screen.querySelector('#' + tabName + 'Tab, #' + tabName + 'Tab-content');
+            const targetBtn = screen.querySelector('[data-tab="' + tabName + '"]');
+            
+            if (targetContent) targetContent.classList.add('active');
+            if (targetBtn) targetBtn.classList.add('active');
+        }
+
+        function updateTotal() {
+            // Simple total calculation placeholder
+        }
+
+        function updatePremiumTabs() {
+            const isPremium = selectedPlan === 'premium';
+            
+            // Track 1 Premium content
+            const premiumContent = document.getElementById('premiumTab-content');
+            if (premiumContent) {
+                if (!isPremium) {
+                    premiumContent.innerHTML = `
+                        <div style="text-align: center; padding: 40px 20px;">
+                            <div style="font-size: 60px; margin-bottom: 20px;">👑</div>
+                            <h3 style="margin-bottom: 12px;">${currentLang === 'en' ? 'Premium Services' : 'Премиум услуги'}</h3>
+                            <p style="color: #7F8C8D; margin-bottom: 24px;">
+                                ${currentLang === 'en' 
+                                    ? 'Upgrade to Premium plan to unlock concierge service, VIP booking, and personal services.' 
+                                    : 'Обновитесь до тарифа Премиум для доступа к консьержу, VIP бронированию и персональным услугам.'}
+                            </p>
+                            <button class="btn btn-primary" onclick="goToScreen(7)">
+                                ${currentLang === 'en' ? 'Upgrade to Premium' : 'Обновить до Премиум'}
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    premiumContent.innerHTML = `
+                        <div class="premium-services">
+                            <h4>👑 ${currentLang === 'en' ? 'Premium Services Available' : 'Доступные премиум услуги'}</h4>
+                            <div class="service-item">
+                                <div class="service-icon">🚗</div>
+                                <div class="service-info">
+                                    <div class="service-name">${currentLang === 'en' ? 'Private Driver' : 'Личный водитель'}</div>
+                                    <div class="service-desc">${currentLang === 'en' ? 'Mercedes S-Class, door-to-door' : 'Mercedes S-Class, от двери до двери'}</div>
+                                </div>
+                                <div class="service-price">+€80</div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon">🤵</div>
+                                <div class="service-info">
+                                    <div class="service-name">${currentLang === 'en' ? 'Personal Concierge' : 'Личный консьерж'}</div>
+                                    <div class="service-desc">${currentLang === 'en' ? '24/7 support, custom arrangements' : 'Поддержка 24/7, индивидуальные решения'}</div>
+                                </div>
+                                <div class="service-price">${currentLang === 'en' ? 'Included' : 'Включено'}</div>
+                            </div>
+                            <button class="btn btn-primary" onclick="showConcierge()">
+                                💬 ${currentLang === 'en' ? 'Chat with Concierge' : 'Чат с консьержем'}
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+
+            // Track 2 Premium
+            const track2Premium = document.getElementById('premiumServicesTrack2');
+            if (track2Premium && isPremium) {
+                track2Premium.innerHTML = `
+                    <div class="info-box" style="margin-top: 24px;">
+                        <div class="info-box-title">👑 ${currentLang === 'en' ? 'Premium Add-Ons' : 'Премиум дополнения'}</div>
+                        <div class="info-box-text">
+                            ${currentLang === 'en' 
+                                ? 'As a Premium member, you have access to personal guide services and translator support.' 
+                                : 'Как Премиум участник, у вас есть доступ к услугам личного гида и переводчика.'}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function startTrack(trackName) {
+            // Check which plan is selected
+            if (selectedPlan === 'basic') {
+                // FREE plan: show recommendations screens (NO booking)
+                if (trackName === 'actNow') goToScreen(50);
+                else if (trackName === 'takeBreak') goToScreen(51);
+                else if (trackName === 'goOn') goToScreen(52);
+            } else {
+                // STANDARD/PREMIUM plans: full booking flow
+                if (trackName === 'actNow') goToScreen(10);
+                else if (trackName === 'takeBreak') goToScreen(20);
+                else if (trackName === 'goOn') goToScreen(30);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function showContactForm() {
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            title.textContent = currentLang === 'en' ? '💬 Contact Us' : '💬 Связаться';
+            content.innerHTML = `
+                <form onsubmit="sendEmail(event)">
+                    <div class="form-group">
+                        <label class="form-label">${currentLang === 'en' ? 'Name' : 'Имя'}</label>
+                        <input type="text" class="form-input" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">${currentLang === 'en' ? 'Message' : 'Сообщение'}</label>
+                        <textarea class="form-textarea" id="contactMessage" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">${currentLang === 'en' ? 'Send' : 'Отправить'}</button>
+                </form>
+            `;
+            modal.classList.add('active');
+        }
+
+        function sendEmail(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const msg = document.getElementById('contactMessage').value;
+            window.location.href = `mailto:hello@zennova.app?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg)}`;
+            closeModal();
+            alert(currentLang === 'en' ? '✉️ Email client opened!' : '✉️ Почтовый клиент открыт!');
+        }
+
+        function showConcierge() {
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            title.textContent = currentLang === 'en' ? '👑 Concierge Service' : '👑 Консьерж сервис';
+            content.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 60px; margin-bottom: 20px;">🤵</div>
+                    <h3>${currentLang === 'en' ? 'Your Personal Concierge' : 'Ваш личный консьерж'}</h3>
+                    <p style="color: #7F8C8D; margin: 16px 0;">${currentLang === 'en' ? 'Available 24/7 for all your needs' : 'Доступен 24/7 для всех ваших потребностей'}</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">💬</div>
+                    <div class="service-info">
+                        <div class="service-name">${currentLang === 'en' ? 'Live Chat' : 'Онлайн чат'}</div>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">📞</div>
+                    <div class="service-info">
+                        <div class="service-name">${currentLang === 'en' ? 'Phone' : 'Телефон'}</div>
+                        <div class="service-desc">+43 1 234 5678</div>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">✉️</div>
+                    <div class="service-info">
+                        <div class="service-name">Email</div>
+                        <div class="service-desc">concierge@zennova.app</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="alert('${currentLang === 'en' ? 'Chat starting...' : 'Чат открывается...'}'); closeModal();">
+                    💬 ${currentLang === 'en' ? 'Start Chat' : 'Начать чат'}
+                </button>
+            `;
+            modal.classList.add('active');
+        }
+
+        function showPremiumConcierge() {
+            showConcierge();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            switchLang('en');
+            updatePremiumTabs();
+        });
+    </script>
+</body>
+</html>

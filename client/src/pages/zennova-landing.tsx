@@ -71,13 +71,13 @@ const translations = {
             ]
         },
         features: {
-            label: "Key Features",
+            label: "Your Outcomes",
             title: "Finally! A Universal Solution",
-            subtitle: "The best of wellness apps, social networks, and booking platforms — in one window",
+            subtitle: "Stop tracking. Start navigating. Here's what you'll achieve:",
             cards: [
-                { icon: "🗺️", title: "Smart Routes", text: "From body signals to booking in one flow. AI creates optimal recovery routes: spa, retreat, or wellness journey — with transport and accommodation included.", list: ["Body signal recognition", "Personalized routes", "Complete trip planning"] },
-                { icon: "⚡", title: "1-Click Booking", text: "Hotel, retreat, wellness program + flights and trains — all booked in seconds. No more juggling booking apps.", list: ["Instant booking", "Integrated transport", "Unified checkout"] },
-                { icon: "💚", title: "One Window", text: "Wellness tracking + Social community + Booking platform. Everything you need, unified. No more doing it all separately.", list: ["50+ device integrations", "Community & sharing", "All-in-one platform"] }
+                { icon: "🗺️", title: "Know Exactly What You Need", text: "AI analyzes your body signals and tells you what to do — not just what's wrong. Wake up knowing if you need a spa day, a yoga session, or a weekend retreat.", list: ["Reduce stress by 40%", "Sleep 2h+ longer", "No more guessing"] },
+                { icon: "⚡", title: "Book Everything in 30 Seconds", text: "See the perfect retreat? One tap and you've booked the room, the flights, and the wellness program. Done in 30 seconds.", list: ["5+ hours saved weekly", "Zero app switching", "Instant confirmation"] },
+                { icon: "💚", title: "Replace 8 Apps with 1", text: "Stop juggling wellness trackers, booking sites, and fitness communities. One window does it all. Finally, simplicity.", list: ["8 apps → 1", "€50+/month saved", "All data in one place"] }
             ]
         },
         trust: {
@@ -302,13 +302,13 @@ const translations = {
             ]
         },
         features: {
-            label: "Ключевые функции",
+            label: "Ваши результаты",
             title: "Наконец-то! Универсальное решение",
-            subtitle: "Лучшее из wellness-приложений, соцсетей и сервисов бронирования — в одном окне",
+            subtitle: "Перестаньте отслеживать. Начните действовать. Вот что вы получите:",
             cards: [
-                { icon: "🗺️", title: "Умные маршруты", text: "От сигналов тела до бронирования в одном потоке. AI создаёт оптимальные маршруты восстановления: спа, ретрит или путешествие — с транспортом и проживанием.", list: ["Распознавание сигналов тела", "Персональные маршруты", "Полное планирование поездки"] },
-                { icon: "⚡", title: "Бронирование в 1 клик", text: "Отель, ретрит, wellness-программа + авиа и ж/д билеты — всё за секунды. Больше не нужно переключаться между приложениями.", list: ["Мгновенное бронирование", "Интегрированный транспорт", "Единая оплата"] },
-                { icon: "💚", title: "Одно окно", text: "Wellness-трекинг + Соцсеть + Бронирование. Всё что нужно — объединено. Больше не нужно делать всё по отдельности.", list: ["50+ интеграций устройств", "Сообщество и обмен", "Всё-в-одном платформа"] }
+                { icon: "🗺️", title: "Знайте, что вам нужно", text: "AI анализирует сигналы вашего тела и говорит, что делать — не просто что не так. Просыпайтесь с пониманием: нужен ли вам спа-день, йога или ретрит на выходные.", list: ["Стресс ↓ на 40%", "Сон +2ч", "Без догадок"] },
+                { icon: "⚡", title: "Бронируйте за 30 секунд", text: "Нашли идеальный ретрит? Один тап — и забронированы номер, билеты и wellness-программа. Готово за 30 секунд.", list: ["5+ часов экономии в неделю", "Без переключений между apps", "Мгновенное подтверждение"] },
+                { icon: "💚", title: "Замените 8 приложений одним", text: "Перестаньте жонглировать трекерами, сайтами бронирования и фитнес-сообществами. Одно окно делает всё. Наконец-то, простота.", list: ["8 apps → 1", "€50+/мес экономия", "Все данные в одном месте"] }
             ]
         },
         trust: {

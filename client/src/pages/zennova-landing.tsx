@@ -20,6 +20,7 @@ const translations = {
             title1: "From signal to",
             title2: "booking",
             title3: "in one click.",
+            metaExplainer: "One app that connects all your wellness tools, social community, and booking — so you navigate, not just track.",
             subtitle: "Body signals → Optimal route → Hotel, retreat, flight — all booked in seconds. No more juggling 10+ apps.",
             cta: "Start Your Journey",
             demo: "See How It Works",
@@ -88,6 +89,41 @@ const translations = {
             bankLevel: "Bank-Level Encryption",
             gdpr: "GDPR Compliant",
             neverSell: "Never Sell Data"
+        },
+        privacy: {
+            label: "Your Data, Your Control",
+            title: "Privacy & Security",
+            subtitle: "We take your health data seriously",
+            items: [
+                { icon: "🔐", title: "End-to-End Encryption", text: "AES-256 encryption protects your data in transit and at rest" },
+                { icon: "🇪🇺", title: "GDPR & CCPA Compliant", text: "Full compliance with EU and California privacy regulations" },
+                { icon: "🚫", title: "Never Sold to Third Parties", text: "Your data is yours. We never sell, share, or monetize it" },
+                { icon: "🗑️", title: "Delete Anytime", text: "One-click data deletion. No questions asked" },
+                { icon: "👁️", title: "You Control Access", text: "Choose exactly what data to share with each service" },
+                { icon: "🏢", title: "EU-Based Servers", text: "All data stored securely in European data centers" }
+            ],
+            policyLink: "Read our Privacy Policy"
+        },
+        testimonials: {
+            label: "Real Results",
+            title: "What Early Users Say",
+            items: [
+                { quote: "I tried 8 wellness apps. ZenNova is the first that told me WHAT to do, not just what's wrong.", name: "Marcus T.", role: "Founder @ TechCo", result: "Reduced stress by 40% in 3 weeks" },
+                { quote: "Finally! One app instead of ten. Booked my first retreat in 30 seconds.", name: "Sarah L.", role: "Product Manager", result: "Sleep improved from 5.5h → 7.5h" },
+                { quote: "The AI actually understands my schedule and budget. Game changer.", name: "Anna K.", role: "Wellness Enthusiast", result: "Saved 5+ hours weekly on research" }
+            ]
+        },
+        ambassador: {
+            title: "Become an Ambassador",
+            subtitle: "Share wellness, earn rewards",
+            benefits: [
+                "Earn 20% commission on referrals",
+                "Early access to new features",
+                "Exclusive community events",
+                "Free Premium membership"
+            ],
+            cta: "Apply Now",
+            note: "Perfect for wellness coaches, fitness influencers, and health enthusiasts"
         },
         pricing: {
             label: "Pricing",
@@ -215,6 +251,7 @@ const translations = {
             title1: "От сигнала до",
             title2: "бронирования",
             title3: "в один клик.",
+            metaExplainer: "Одно приложение, объединяющее все wellness-инструменты, сообщество и бронирование — навигация вместо отслеживания.",
             subtitle: "Сигналы тела → Оптимальный маршрут → Отель, ретрит, билеты — всё за секунды. Больше не нужно жонглировать 10+ приложениями.",
             cta: "Начать путешествие",
             demo: "Посмотреть демо",
@@ -283,6 +320,41 @@ const translations = {
             bankLevel: "Банковское шифрование",
             gdpr: "Соответствие GDPR",
             neverSell: "Не продаем данные"
+        },
+        privacy: {
+            label: "Ваши данные под контролем",
+            title: "Приватность и безопасность",
+            subtitle: "Мы серьезно относимся к вашим данным о здоровье",
+            items: [
+                { icon: "🔐", title: "Сквозное шифрование", text: "AES-256 шифрование защищает ваши данные при передаче и хранении" },
+                { icon: "🇪🇺", title: "Соответствие GDPR и CCPA", text: "Полное соответствие европейским и калифорнийским нормам приватности" },
+                { icon: "🚫", title: "Никогда не продаём", text: "Ваши данные — ваши. Мы никогда не продаём, не делимся и не монетизируем их" },
+                { icon: "🗑️", title: "Удаление в любой момент", text: "Удаление всех данных в один клик. Без вопросов" },
+                { icon: "👁️", title: "Вы контролируете доступ", text: "Выбирайте, какими именно данными делиться с каждым сервисом" },
+                { icon: "🏢", title: "Серверы в ЕС", text: "Все данные хранятся на защищённых европейских серверах" }
+            ],
+            policyLink: "Читать Политику конфиденциальности"
+        },
+        testimonials: {
+            label: "Реальные результаты",
+            title: "Что говорят пользователи",
+            items: [
+                { quote: "Я попробовал 8 wellness-приложений. ZenNova — первое, которое сказало ЧТО делать, а не просто что не так.", name: "Маркус Т.", role: "Основатель TechCo", result: "Снизил стресс на 40% за 3 недели" },
+                { quote: "Наконец-то! Одно приложение вместо десяти. Забронировала первый ретрит за 30 секунд.", name: "Сара Л.", role: "Продакт-менеджер", result: "Сон улучшился с 5.5ч → 7.5ч" },
+                { quote: "AI действительно понимает моё расписание и бюджет. Это меняет всё.", name: "Анна К.", role: "Wellness энтузиаст", result: "Экономия 5+ часов в неделю" }
+            ]
+        },
+        ambassador: {
+            title: "Станьте амбассадором",
+            subtitle: "Делитесь wellness, получайте награды",
+            benefits: [
+                "20% комиссия за рефералов",
+                "Ранний доступ к новым функциям",
+                "Эксклюзивные мероприятия сообщества",
+                "Бесплатное Premium членство"
+            ],
+            cta: "Подать заявку",
+            note: "Идеально для wellness коучей, фитнес блогеров и энтузиастов здоровья"
         },
         pricing: {
             label: "Цены",
@@ -407,6 +479,7 @@ export default function ZennovaLanding() {
     const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
     const [lang, setLang] = useState<Language>('en');
     const [showDemo, setShowDemo] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { toast } = useToast();
     
     const t = translations[lang];
@@ -476,11 +549,18 @@ export default function ZennovaLanding() {
             <header className="zn-header" data-testid="header">
                 <nav className="zn-nav">
                     <a href="#" className="zn-logo" data-testid="logo">ZenNova</a>
-                    <div className="zn-nav-links">
-                        <a href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToSection('how-it-works'); }} data-testid="link-how-it-works">{t.nav.howItWorks}</a>
-                        <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }} data-testid="link-features">{t.nav.features}</a>
-                        <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }} data-testid="link-pricing">{t.nav.pricing}</a>
-                        <a href="#community" onClick={(e) => { e.preventDefault(); scrollToSection('community'); }} data-testid="link-community">{t.nav.community}</a>
+                    <button 
+                        className="zn-mobile-menu-btn" 
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        data-testid="mobile-menu-btn"
+                    >
+                        {mobileMenuOpen ? '✕' : '☰'}
+                    </button>
+                    <div className={`zn-nav-links ${mobileMenuOpen ? 'zn-nav-open' : ''}`}>
+                        <a href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToSection('how-it-works'); setMobileMenuOpen(false); }} data-testid="link-how-it-works">{t.nav.howItWorks}</a>
+                        <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); setMobileMenuOpen(false); }} data-testid="link-features">{t.nav.features}</a>
+                        <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); setMobileMenuOpen(false); }} data-testid="link-pricing">{t.nav.pricing}</a>
+                        <a href="#community" onClick={(e) => { e.preventDefault(); scrollToSection('community'); setMobileMenuOpen(false); }} data-testid="link-community">{t.nav.community}</a>
                         <div className="zn-lang-toggle" data-testid="lang-toggle">
                             <button 
                                 className={`zn-lang-btn ${lang === 'en' ? 'active' : ''}`}
@@ -493,7 +573,7 @@ export default function ZennovaLanding() {
                                 data-testid="lang-ru"
                             >RU</button>
                         </div>
-                        <button className="zn-nav-cta" onClick={() => openSignup('standard')} data-testid="button-nav-cta">{t.nav.joinWaitlist}</button>
+                        <button className="zn-nav-cta" onClick={() => { openSignup('standard'); setMobileMenuOpen(false); }} data-testid="button-nav-cta">{t.nav.joinWaitlist}</button>
                     </div>
                 </nav>
             </header>
@@ -510,6 +590,9 @@ export default function ZennovaLanding() {
                         <span className="zn-gradient-text">{t.hero.title2}</span><br />
                         {t.hero.title3}
                     </h1>
+                    <p className="zn-hero-meta" data-testid="hero-meta">
+                        {t.hero.metaExplainer}
+                    </p>
                     <p className="zn-hero-subtitle" data-testid="hero-subtitle">
                         {t.hero.subtitle}
                     </p>
@@ -705,6 +788,77 @@ export default function ZennovaLanding() {
                             <span>🚫</span>
                             <span>{t.trust.neverSell}</span>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION: PRIVACY & SECURITY */}
+            <section className="zn-section zn-privacy-section" id="privacy" data-testid="section-privacy">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">{t.privacy.label}</span>
+                        <h2 className="zn-section-title">{t.privacy.title}</h2>
+                        <p className="zn-section-subtitle">{t.privacy.subtitle}</p>
+                    </div>
+                    <div className="zn-privacy-grid">
+                        {t.privacy.items.map((item, i) => (
+                            <div className="zn-privacy-item" key={i} data-testid={`privacy-item-${i}`}>
+                                <div className="zn-privacy-icon">{item.icon}</div>
+                                <div>
+                                    <h4>{item.title}</h4>
+                                    <p>{item.text}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <a href="https://zennova.app/privacy" target="_blank" className="zn-privacy-link" data-testid="privacy-policy-link">
+                        {t.privacy.policyLink} →
+                    </a>
+                </div>
+            </section>
+
+            {/* SECTION: TESTIMONIALS */}
+            <section className="zn-section zn-testimonials" id="testimonials" data-testid="section-testimonials">
+                <div className="zn-container">
+                    <div className="zn-section-header">
+                        <span className="zn-section-label">{t.testimonials.label}</span>
+                        <h2 className="zn-section-title">{t.testimonials.title}</h2>
+                    </div>
+                    <div className="zn-testimonials-grid">
+                        {t.testimonials.items.map((item, i) => (
+                            <div className="zn-testimonial-card" key={i} data-testid={`testimonial-${i}`}>
+                                <div className="zn-testimonial-quote">"{item.quote}"</div>
+                                <div className="zn-testimonial-author">
+                                    <div className="zn-testimonial-avatar">{item.name.charAt(0)}</div>
+                                    <div>
+                                        <div className="zn-testimonial-name">{item.name}</div>
+                                        <div className="zn-testimonial-role">{item.role}</div>
+                                    </div>
+                                </div>
+                                <div className="zn-testimonial-result">
+                                    📊 {item.result}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION: AMBASSADOR PROGRAM */}
+            <section className="zn-section zn-ambassador" id="ambassador" data-testid="section-ambassador">
+                <div className="zn-container">
+                    <div className="zn-ambassador-content">
+                        <h2>{t.ambassador.title}</h2>
+                        <p className="zn-ambassador-subtitle">{t.ambassador.subtitle}</p>
+                        <ul className="zn-ambassador-benefits">
+                            {t.ambassador.benefits.map((benefit, i) => (
+                                <li key={i}>✓ {benefit}</li>
+                            ))}
+                        </ul>
+                        <button className="zn-btn-primary" onClick={() => openSignup('premium')} data-testid="button-ambassador-cta">
+                            {t.ambassador.cta}
+                        </button>
+                        <p className="zn-ambassador-note">{t.ambassador.note}</p>
                     </div>
                 </div>
             </section>

@@ -16,12 +16,12 @@ const translations = {
             joinWaitlist: "Join Waitlist"
         },
         hero: {
-            badge: "App of Apps • One Window for Wellness",
+            badge: "The Operating System for Wellness",
             title1: "From signal to",
             title2: "booking",
             title3: "in one click.",
-            metaExplainer: "One app that connects all your wellness tools, social community, and booking — so you navigate, not just track.",
-            subtitle: "Body signals → Optimal route → Hotel, retreat, flight — all booked in seconds. No more juggling 10+ apps.",
+            metaExplainer: "Not another tracker. Not another booking site. ZenNova is your wellness OS — one platform that reads your body, decides what you need, and books it for you.",
+            subtitle: "Body signals → Personal route → Hotel, retreat, flight — booked in 30 seconds. Replace 10+ apps with one intelligent hub.",
             cta: "Start Your Journey",
             demo: "See How It Works",
             countries: "47 countries",
@@ -247,12 +247,12 @@ const translations = {
             joinWaitlist: "Присоединиться"
         },
         hero: {
-            badge: "Приложение приложений • Одно окно для здоровья",
+            badge: "Операционная система для Wellness",
             title1: "От сигнала до",
             title2: "бронирования",
             title3: "в один клик.",
-            metaExplainer: "Одно приложение, объединяющее все wellness-инструменты, сообщество и бронирование — навигация вместо отслеживания.",
-            subtitle: "Сигналы тела → Оптимальный маршрут → Отель, ретрит, билеты — всё за секунды. Больше не нужно жонглировать 10+ приложениями.",
+            metaExplainer: "Не очередной трекер. Не очередной сайт бронирования. ZenNova — ваша wellness OS: одна платформа, которая читает тело, решает, что вам нужно, и бронирует за вас.",
+            subtitle: "Сигналы тела → Персональный маршрут → Отель, ретрит, билеты — за 30 секунд. Замените 10+ приложений одним умным хабом.",
             cta: "Начать путешествие",
             demo: "Посмотреть демо",
             countries: "47 стран",

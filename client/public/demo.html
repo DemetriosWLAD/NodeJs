@@ -1333,29 +1333,39 @@
             <div class="hero-video"></div>
             <div class="content scrollable">
                 <div class="logo">ZenNova</div>
-                <h1 class="lang" data-en="Welcome to ZenNova 🌟" data-ru="Добро пожаловать в ZenNova 🌟">Welcome to ZenNova 🌟</h1>
-                <p class="subtitle lang" data-en="Your AI-powered wellness companion" data-ru="Ваш AI-помощник для здоровья">Your AI-powered wellness companion</p>
+                <h1 class="lang" data-en="Your Wellness OS 🌟" data-ru="Ваша Wellness OS 🌟">Your Wellness OS 🌟</h1>
+                <p class="subtitle lang" data-en="One platform. Reads your body. Decides what you need. Books it." data-ru="Одна платформа. Читает тело. Решает что нужно. Бронирует.">One platform. Reads your body. Decides what you need. Books it.</p>
                 
+                <div style="background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(0,200,150,0.1)); border-left: 4px solid #8B5CF6; padding: 12px 16px; border-radius: 12px; margin: 16px 0;">
+                    <p style="font-size: 14px; color: #2C3E50; margin: 0;">
+                        <span class="lang" 
+                            data-en="Not another tracker. Not another booking site. ZenNova replaces 10+ apps with one intelligent hub."
+                            data-ru="Не очередной трекер. Не очередной сайт. ZenNova заменяет 10+ приложений одним умным хабом.">
+                            Not another tracker. Not another booking site. ZenNova replaces 10+ apps with one intelligent hub.
+                        </span>
+                    </p>
+                </div>
+
                 <div class="features">
                     <div class="feature">
                         <div class="feature-icon">🧬</div>
                         <div class="feature-text">
-                            <strong class="lang" data-en="Smart recommendations" data-ru="Умные рекомендации">Smart recommendations</strong>
-                            <span class="lang" data-en=" based on YOUR data" data-ru=" на основе ВАШИХ данных"> based on YOUR data</span>
+                            <strong class="lang" data-en="AI reads your signals" data-ru="AI читает сигналы">AI reads your signals</strong>
+                            <span class="lang" data-en=" → tells you WHAT to do" data-ru=" → говорит ЧТО делать"> → tells you WHAT to do</span>
                         </div>
                     </div>
                     <div class="feature">
                         <div class="feature-icon">🗺️</div>
                         <div class="feature-text">
-                            <strong class="lang" data-en="Ready-to-book" data-ru="Готовые к бронированию">Ready-to-book</strong>
-                            <span class="lang" data-en=" wellness experiences" data-ru=" wellness-программы"> wellness experiences</span>
+                            <strong class="lang" data-en="3 focused routes" data-ru="3 точных маршрута">3 focused routes</strong>
+                            <span class="lang" data-en=" — not 100+ listings" data-ru=" — не 100+ вариантов"> — not 100+ listings</span>
                         </div>
                     </div>
                     <div class="feature">
                         <div class="feature-icon">⚡</div>
                         <div class="feature-text">
-                            <strong class="lang" data-en="From quick resets" data-ru="От быстрых перезагрузок">From quick resets</strong>
-                            <span class="lang" data-en=" to life-changing retreats" data-ru=" до трансформационных ретритов"> to life-changing retreats</span>
+                            <strong class="lang" data-en="Book in 30 seconds" data-ru="Бронь за 30 секунд">Book in 30 seconds</strong>
+                            <span class="lang" data-en=" — retreat + flights + hotel" data-ru=" — ретрит + билеты + отель"> — retreat + flights + hotel</span>
                         </div>
                     </div>
                 </div>
@@ -1374,35 +1384,84 @@
             </div>
         </div>
 
-        <!-- Screen 2: Choose Path -->
+        <!-- Screen 2: Quick Diagnostic -->
         <div class="screen" id="screen2">
             <div class="header">
-                <div class="header-title lang" data-en="Choose Your Path" data-ru="Выберите путь">Choose Your Path</div>
+                <div class="header-title lang" data-en="Quick Check-In" data-ru="Быстрая диагностика">Quick Check-In</div>
             </div>
             <div class="content scrollable">
-                <h2 class="lang" data-en="How would you like to use ZenNova?" data-ru="Как вы хотите использовать ZenNova?">How would you like to use ZenNova?</h2>
+                <h2 class="lang" data-en="Let's find your perfect route" data-ru="Найдем ваш идеальный маршрут">Let's find your perfect route</h2>
+                <p class="subtitle lang" data-en="Answer 2 quick questions — we'll show you 3 focused options, not 100+ listings" data-ru="Ответьте на 2 вопроса — покажем 3 точных варианта, а не 100+ списков">Answer 2 quick questions — we'll show you 3 focused options, not 100+ listings</p>
+                
+                <div style="margin: 24px 0;">
+                    <h4 style="margin-bottom: 16px;" class="lang" data-en="How are you feeling right now?" data-ru="Как вы себя чувствуете?">How are you feeling right now?</h4>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="path-card" onclick="selectMood('exhausted')" style="padding: 16px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="font-size: 28px;">😫</span>
+                                <div>
+                                    <div style="font-weight: 600;" class="lang" data-en="Exhausted / Burned Out" data-ru="Истощен / Выгорел">Exhausted / Burned Out</div>
+                                    <div style="font-size: 13px; color: #7F8C8D;" class="lang" data-en="I need recovery NOW" data-ru="Мне нужно восстановление СЕЙЧАС">I need recovery NOW</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="path-card" onclick="selectMood('stressed')" style="padding: 16px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="font-size: 28px;">😰</span>
+                                <div>
+                                    <div style="font-weight: 600;" class="lang" data-en="Stressed / Tense" data-ru="Напряжен / В стрессе">Stressed / Tense</div>
+                                    <div style="font-size: 13px; color: #7F8C8D;" class="lang" data-en="Need to decompress this week" data-ru="Нужно расслабиться на этой неделе">Need to decompress this week</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="path-card" onclick="selectMood('curious')" style="padding: 16px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="font-size: 28px;">🤔</span>
+                                <div>
+                                    <div style="font-weight: 600;" class="lang" data-en="Curious / Exploring" data-ru="Любопытный / Изучаю">Curious / Exploring</div>
+                                    <div style="font-size: 13px; color: #7F8C8D;" class="lang" data-en="Looking for my next wellness adventure" data-ru="Ищу следующее wellness-приключение">Looking for my next wellness adventure</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-top: 20px;">
+                    <p style="font-size: 13px; color: #00C896; font-weight: 600; margin: 0;">
+                        🎯 <span class="lang" data-en="Based on your answer, we'll show you exactly 3 routes — not a catalog, but a decision." data-ru="На основе ответа покажем ровно 3 маршрута — не каталог, а решение.">Based on your answer, we'll show you exactly 3 routes — not a catalog, but a decision.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2b: Choose Path (after diagnostic) -->
+        <div class="screen" id="screen2b">
+            <div class="header">
+                <div class="header-title lang" data-en="Personalization Level" data-ru="Уровень персонализации">Personalization Level</div>
+            </div>
+            <div class="content scrollable">
+                <h2 class="lang" data-en="How deep should we personalize?" data-ru="Насколько глубокой должна быть персонализация?">How deep should we personalize?</h2>
                 
                 <div class="path-cards">
                     <div class="path-card" onclick="selectPath('personal')">
                         <div class="path-card-header">
                             <div class="path-icon">🧬</div>
                             <div>
-                                <div class="path-title lang" data-en="My Personal Path" data-ru="Мой личный путь">My Personal Path</div>
-                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Personalized journey" data-ru="Персональный маршрут">Personalized journey</div>
+                                <div class="path-title lang" data-en="Deep Personalization" data-ru="Глубокая персонализация">Deep Personalization</div>
+                                <div style="font-size: 12px; color: #00C896; font-weight: 600;">✨ <span class="lang" data-en="RECOMMENDED" data-ru="РЕКОМЕНДУЕМ">RECOMMENDED</span></div>
                             </div>
                         </div>
                         
                         <p style="font-size: 14px; margin: 12px 0;" class="lang" 
-                            data-en="Connect your wearables → Get your Personal Wellness ID → Receive smart recommendations" 
-                            data-ru="Подключите устройства → Получите ID → Получайте умные рекомендации">
-                            Connect your wearables → Get your Personal Wellness ID → Receive smart recommendations
+                            data-en="Connect wearables → AI reads your body → Get 3 perfect-match routes" 
+                            data-ru="Подключите устройства → AI читает тело → Получите 3 идеальных маршрута">
+                            Connect wearables → AI reads your body → Get 3 perfect-match routes
                         </p>
                         
                         <ul class="checkmark-list">
-                            <li class="lang" data-en="Personal Wellness ID" data-ru="Персональный Wellness ID">Personal Wellness ID</li>
-                            <li class="lang" data-en="Auto-updating data" data-ru="Автообновление данных">Auto-updating data</li>
-                            <li class="lang" data-en="Smart wellness maps" data-ru="Умные карты здоровья">Smart wellness maps</li>
-                            <li class="lang" data-en="5 focused options" data-ru="5 точных опций">5 focused options</li>
+                            <li class="lang" data-en="AI explains WHY each route fits you" data-ru="AI объясняет ПОЧЕМУ каждый маршрут вам подходит">AI explains WHY each route fits you</li>
+                            <li class="lang" data-en="3-5 focused options, not 100+ listings" data-ru="3-5 точных вариантов, не 100+ списков">3-5 focused options, not 100+ listings</li>
+                            <li class="lang" data-en="Decision made easy — just pick and book" data-ru="Решение упрощено — выберите и забронируйте">Decision made easy — just pick and book</li>
                         </ul>
                     </div>
 
@@ -1410,21 +1469,20 @@
                         <div class="path-card-header">
                             <div class="path-icon">📋</div>
                             <div>
-                                <div class="path-title lang" data-en="Standard Path" data-ru="Стандартный путь">Standard Path</div>
-                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="General wellness" data-ru="Общий wellness">General wellness</div>
+                                <div class="path-title lang" data-en="Browse Myself" data-ru="Смотрю сам">Browse Myself</div>
+                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Traditional catalog" data-ru="Традиционный каталог">Traditional catalog</div>
                             </div>
                         </div>
                         
                         <p style="font-size: 14px; margin: 12px 0;" class="lang" 
-                            data-en="Simple profile → Browse 100+ options yourself" 
-                            data-ru="Простой профиль → Просматривайте 100+ вариантов">
-                            Simple profile → Browse 100+ options yourself
+                            data-en="Browse 100+ options, apply filters, compare yourself" 
+                            data-ru="Просматривайте 100+ вариантов, применяйте фильтры, сравнивайте сами">
+                            Browse 100+ options, apply filters, compare yourself
                         </p>
                         
                         <ul class="checkmark-list">
-                            <li class="lang" data-en="No data sharing" data-ru="Без обмена данными">No data sharing</li>
-                            <li class="lang" data-en="Simple setup" data-ru="Простая настройка">Simple setup</li>
-                            <li class="lang" data-en="Wide selection" data-ru="Широкий выбор">Wide selection</li>
+                            <li class="lang" data-en="No data sharing required" data-ru="Без передачи данных">No data sharing required</li>
+                            <li class="lang" data-en="Manual selection process" data-ru="Ручной процесс выбора">Manual selection process</li>
                         </ul>
                     </div>
                 </div>
@@ -3585,12 +3643,12 @@
             });
         }
 
-        function goToScreen(screenNumber) {
+        function goToScreen(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const screen = document.getElementById('screen' + screenNumber);
+            const screen = document.getElementById('screen' + screenId);
             if (screen) {
                 screen.classList.add('active');
-                currentScreen = screenNumber;
+                currentScreen = screenId;
                 const scrollable = screen.querySelector('.scrollable');
                 if (scrollable) scrollable.scrollTop = 0;
 
@@ -3599,6 +3657,12 @@
                 if (screenNumber === 12) setTimeout(() => goToScreen(13), 3000);
                 if (screenNumber === 22) setTimeout(() => goToScreen(23), 3000);
             }
+        }
+
+        function selectMood(mood) {
+            // Store mood for personalization (future use)
+            window.selectedMood = mood;
+            goToScreen('2b');
         }
 
         function selectPath(path) {

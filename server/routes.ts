@@ -17,9 +17,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const planNames: Record<string, string> = {
+        'none': 'Waitlist Only',
         'basic': 'Basic (Free)',
-        'standard': 'Standard (€5/month - Early Bird)',
-        'premium': 'Premium (€35/month)'
+        'standard': 'Standard (€5/month for first year)',
+        'premium': 'Premium (€17.50/month for first 6 months - 50% off)'
       };
 
       // Send email via Resend SDK
@@ -85,8 +86,10 @@ function generateWelcomeEmail(name: string, plan: string, planNames: Record<stri
                 <p>Thank you for joining our Early Access waitlist! You're now part of an exclusive community of wellness explorers who are ready to transform how they approach health and travel.</p>
                 
                 <div class="highlight">
-                    <strong>📋 Your Selected Plan: ${planNames[plan] || 'Standard'}</strong><br>
-                    ${plan === 'standard' ? '🎁 <strong>Early Bird Special:</strong> €5/month locked forever (50% OFF)' : ''}
+                    <strong>📋 Your Selected Plan: ${planNames[plan] || 'Waitlist Only'}</strong><br>
+                    ${plan === 'standard' ? '🎁 <strong>Early Bird Special:</strong> €5/month locked for your first year!' : ''}
+                    ${plan === 'premium' ? '🎁 <strong>Ambassador Special:</strong> 50% off Premium (€17.50/month) for your first 6 months!' : ''}
+                    ${plan === 'none' ? '✓ You\'re on the waitlist with no commitment. You can always upgrade later!' : ''}
                 </div>
                 
                 <h3 style="color: #1A2332; margin-top: 32px;">What happens next?</h3>
@@ -101,7 +104,8 @@ function generateWelcomeEmail(name: string, plan: string, planNames: Record<stri
                 
                 <ul style="line-height: 2;">
                     <li>✓ First access to beta version</li>
-                    <li>✓ Lifetime Early Bird pricing (if you choose Standard)</li>
+                    ${plan === 'standard' ? '<li>✓ €5/month Early Bird pricing for first year</li>' : ''}
+                    ${plan === 'premium' ? '<li>✓ 50% off Premium (€17.50/month) for first 6 months</li>' : ''}
                     <li>✓ Direct feedback channel to founders</li>
                     <li>✓ Exclusive community access</li>
                     <li>✓ Premium features during beta</li>

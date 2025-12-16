@@ -144,18 +144,20 @@ const translations = {
                 oldPrice: "€10",
                 price: "€5",
                 period: "per month",
-                earlyBird: "🎁 Early Bird: €5/month locked forever!",
+                earlyBird: "🎁 Early Bird: €5/month for first year!",
                 features: ["Everything in Basic", "Unlimited AI consultations", "Personal route planning", "One-click booking", "Live journey support", "Share stories & photos", "Priority support 24/7"],
-                cta: "Get 50% OFF Forever",
+                cta: "Get €5/month First Year",
                 note: "First 1,000 users only"
             },
             premium: {
                 name: "Premium",
                 desc: "For wellness warriors",
-                price: "€35",
+                price: "€17.50",
+                oldPrice: "€35",
                 period: "per month",
+                earlyBird: "🎁 50% OFF for first 6 months!",
                 features: ["Everything in Standard", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
-                cta: "Choose Premium"
+                cta: "Get 50% OFF for 6 months"
             },
             launch: "🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025"
         },
@@ -203,7 +205,7 @@ const translations = {
             title: "Ready to Navigate Your Wellness?",
             subtitle: "early adopters. Get exclusive beta access and Early Bird pricing.",
             cta: "Start Your Journey",
-            note1: "🎁 First 1,000 users: €5/month forever (instead of €10)",
+            note1: "🎁 First 1,000 users: €5/month for first year (instead of €10)",
             note2: "No credit card required now."
         },
         footer: {
@@ -229,7 +231,7 @@ const translations = {
             submit: "Join Waitlist",
             submitting: "Joining...",
             noCard: "✓ No credit card required",
-            priceLocked: "✓ Early Bird price locked forever",
+            priceLocked: "✓ Early Bird pricing available",
             successTitle: "Welcome to ZenNova!",
             successText: "Check your email — we've sent you a welcome message."
         },
@@ -375,18 +377,20 @@ const translations = {
                 oldPrice: "€10",
                 price: "€5",
                 period: "в месяц",
-                earlyBird: "🎁 Early Bird: €5/месяц навсегда!",
+                earlyBird: "🎁 Early Bird: €5/месяц первый год!",
                 features: ["Все из Базового", "Безлимитные AI консультации", "Персональное планирование", "Бронирование в 1 клик", "Поддержка во время путешествия", "Делитесь историями и фото", "Приоритетная поддержка 24/7"],
-                cta: "Получить 50% скидку навсегда",
+                cta: "€5/месяц первый год",
                 note: "Только для первых 1,000 пользователей"
             },
             premium: {
                 name: "Премиум",
                 desc: "Для wellness воинов",
-                price: "€35",
+                price: "€17.50",
+                oldPrice: "€35",
                 period: "в месяц",
+                earlyBird: "🎁 Скидка 50% первые 6 месяцев!",
                 features: ["Все из Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
-                cta: "Выбрать Премиум"
+                cta: "Скидка 50% на 6 месяцев"
             },
             launch: "🚀 Запуск: Весна 2026 • 🎁 Ранний доступ: Зима 2025"
         },
@@ -434,7 +438,7 @@ const translations = {
             title: "Готовы управлять своим здоровьем?",
             subtitle: "ранних пользователей. Получите эксклюзивный бета-доступ и Early Bird цены.",
             cta: "Начать путешествие",
-            note1: "🎁 Первые 1,000 пользователей: €5/месяц навсегда (вместо €10)",
+            note1: "🎁 Первые 1,000 пользователей: €5/месяц первый год (вместо €10)",
             note2: "Карта не требуется сейчас."
         },
         footer: {
@@ -460,7 +464,7 @@ const translations = {
             submit: "Присоединиться",
             submitting: "Присоединяемся...",
             noCard: "✓ Карта не требуется",
-            priceLocked: "✓ Early Bird цена зафиксирована навсегда",
+            priceLocked: "✓ Early Bird цены доступны",
             successTitle: "Добро пожаловать в ZenNova!",
             successText: "Проверьте вашу почту — мы отправили приветственное сообщение."
         },
@@ -493,9 +497,9 @@ export default function ZennovaLanding() {
 
     const planDetails = {
         'none': lang === 'en' ? 'Free — no commitment' : 'Бесплатно — без обязательств',
-        'basic': 'Free forever',
-        'standard': '€5/month forever (Early Bird)',
-        'premium': '€35/month'
+        'basic': lang === 'en' ? 'Free' : 'Бесплатно',
+        'standard': lang === 'en' ? '€5/month for first year' : '€5/мес первый год',
+        'premium': lang === 'en' ? '€17.50/month for first 6 months (50% off)' : '€17.50/мес первые 6 месяцев (скидка 50%)'
     };
 
     const openSignup = (plan: PlanType) => {
@@ -1123,12 +1127,12 @@ export default function ZennovaLanding() {
                                             <label className={`zn-plan-option ${selectedPlan === 'standard' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'standard'} onChange={() => setSelectedPlan('standard')} />
                                                 <span className="zn-plan-option-name">Standard</span>
-                                                <span className="zn-plan-option-price">€5/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#00C896' }}>{lang === 'en' ? 'forever' : 'навсегда'}</span></span>
+                                                <span className="zn-plan-option-price">€5/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#00C896' }}>{lang === 'en' ? 'first year' : 'первый год'}</span></span>
                                             </label>
                                             <label className={`zn-plan-option ${selectedPlan === 'premium' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'premium'} onChange={() => setSelectedPlan('premium')} />
                                                 <span className="zn-plan-option-name">Premium</span>
-                                                <span className="zn-plan-option-price">€17.50/{lang === 'en' ? 'mo' : 'мес'} <span style={{ textDecoration: 'line-through', opacity: 0.6 }}>€35</span></span>
+                                                <span className="zn-plan-option-price">€17.50/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#8B5CF6' }}>{lang === 'en' ? '50% off 6 mo' : 'скидка 50% 6 мес'}</span></span>
                                             </label>
                                         </div>
                                     </div>

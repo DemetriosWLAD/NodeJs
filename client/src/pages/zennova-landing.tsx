@@ -3,7 +3,7 @@ import '@/styles/zennova.css';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 
-type PlanType = 'basic' | 'standard' | 'premium';
+type PlanType = 'none' | 'basic' | 'standard' | 'premium';
 type Language = 'en' | 'ru';
 
 const translations = {
@@ -473,7 +473,7 @@ const translations = {
 
 export default function ZennovaLanding() {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedPlan, setSelectedPlan] = useState<PlanType>('standard');
+    const [selectedPlan, setSelectedPlan] = useState<PlanType>('none');
     const [waitlistCount, setWaitlistCount] = useState(1247);
     const [formState, setFormState] = useState<'idle' | 'loading' | 'success'>('idle');
     const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -485,12 +485,14 @@ export default function ZennovaLanding() {
     const t = translations[lang];
 
     const planNames = {
+        'none': lang === 'en' ? 'Waitlist Only' : 'Только лист ожидания',
         'basic': 'Basic',
         'standard': 'Standard',
         'premium': 'Premium'
     };
 
     const planDetails = {
+        'none': lang === 'en' ? 'Free — no commitment' : 'Бесплатно — без обязательств',
         'basic': 'Free forever',
         'standard': '€5/month forever (Early Bird)',
         'premium': '€35/month'
@@ -573,7 +575,7 @@ export default function ZennovaLanding() {
                                 data-testid="lang-ru"
                             >RU</button>
                         </div>
-                        <button className="zn-nav-cta" onClick={() => { openSignup('standard'); setMobileMenuOpen(false); }} data-testid="button-nav-cta">{t.nav.joinWaitlist}</button>
+                        <button className="zn-nav-cta" onClick={() => { openSignup('none'); setMobileMenuOpen(false); }} data-testid="button-nav-cta">{t.nav.joinWaitlist}</button>
                     </div>
                 </nav>
             </header>
@@ -597,7 +599,7 @@ export default function ZennovaLanding() {
                         {t.hero.subtitle}
                     </p>
                     <div className="zn-hero-ctas">
-                        <button className="zn-btn-primary" onClick={() => openSignup('standard')} data-testid="button-hero-cta">
+                        <button className="zn-btn-primary" onClick={() => openSignup('none')} data-testid="button-hero-cta">
                             {t.hero.cta}
                         </button>
                         <button className="zn-btn-secondary" onClick={() => setShowDemo(true)} data-testid="button-hero-demo">
@@ -855,9 +857,14 @@ export default function ZennovaLanding() {
                                 <li key={i}>✓ {benefit}</li>
                             ))}
                         </ul>
-                        <button className="zn-btn-primary" onClick={() => openSignup('premium')} data-testid="button-ambassador-cta">
-                            {t.ambassador.cta}
-                        </button>
+                        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                            <button className="zn-btn-primary" onClick={() => openSignup('premium')} data-testid="button-ambassador-cta">
+                                {lang === 'en' ? 'Apply with Premium (50% off)' : 'Подать заявку с Premium (скидка 50%)'}
+                            </button>
+                            <button className="zn-btn-secondary" onClick={() => openSignup('none')} data-testid="button-ambassador-free">
+                                {lang === 'en' ? 'Apply for Free' : 'Подать бесплатную заявку'}
+                            </button>
+                        </div>
                         <p className="zn-ambassador-note">{t.ambassador.note}</p>
                     </div>
                 </div>
@@ -889,7 +896,7 @@ export default function ZennovaLanding() {
                             </div>
                         ))}
                     </div>
-                    <button className="zn-btn-primary" onClick={() => openSignup('standard')} data-testid="button-community-cta">
+                    <button className="zn-btn-primary" onClick={() => openSignup('none')} data-testid="button-community-cta">
                         {t.community.cta}
                     </button>
                 </div>
@@ -921,7 +928,7 @@ export default function ZennovaLanding() {
                             </div>
                         ))}
                     </div>
-                    <button className="zn-btn-secondary" onClick={() => openSignup('standard')} data-testid="button-feed-more">
+                    <button className="zn-btn-secondary" onClick={() => openSignup('none')} data-testid="button-feed-more">
                         {t.feed.viewMore}
                     </button>
                 </div>
@@ -1023,7 +1030,7 @@ export default function ZennovaLanding() {
                     <div className="zn-cta-content">
                         <h2>{t.finalCta.title}</h2>
                         <p>{lang === 'en' ? 'Join' : 'Присоединяйтесь к'} {waitlistCount.toLocaleString()}+ {t.finalCta.subtitle}</p>
-                        <button className="zn-cta-button" onClick={() => openSignup('standard')} data-testid="button-final-cta">
+                        <button className="zn-cta-button" onClick={() => openSignup('none')} data-testid="button-final-cta">
                             {t.finalCta.cta}
                         </button>
                         <p className="zn-cta-note">
@@ -1103,11 +1110,27 @@ export default function ZennovaLanding() {
                                         />
                                     </div>
                                     
-                                    <div className="zn-plan-info">
-                                        <div className="zn-plan-name">
-                                            {t.modal.selectedPlan} <strong>{planNames[selectedPlan]}</strong>
+                                    <div className="zn-plan-selector">
+                                        <p style={{ fontSize: '14px', color: '#5A6C7D', marginBottom: '12px' }}>
+                                            {lang === 'en' ? 'Optional: Lock in an Early Bird plan' : 'Опционально: Зафиксировать Early Bird план'}
+                                        </p>
+                                        <div className="zn-plan-options">
+                                            <label className={`zn-plan-option ${selectedPlan === 'none' ? 'selected' : ''}`}>
+                                                <input type="radio" name="plan" checked={selectedPlan === 'none'} onChange={() => setSelectedPlan('none')} />
+                                                <span className="zn-plan-option-name">{lang === 'en' ? 'Just Waitlist' : 'Только лист ожидания'}</span>
+                                                <span className="zn-plan-option-price">{lang === 'en' ? 'Free' : 'Бесплатно'}</span>
+                                            </label>
+                                            <label className={`zn-plan-option ${selectedPlan === 'standard' ? 'selected' : ''}`}>
+                                                <input type="radio" name="plan" checked={selectedPlan === 'standard'} onChange={() => setSelectedPlan('standard')} />
+                                                <span className="zn-plan-option-name">Standard</span>
+                                                <span className="zn-plan-option-price">€5/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#00C896' }}>{lang === 'en' ? 'forever' : 'навсегда'}</span></span>
+                                            </label>
+                                            <label className={`zn-plan-option ${selectedPlan === 'premium' ? 'selected' : ''}`}>
+                                                <input type="radio" name="plan" checked={selectedPlan === 'premium'} onChange={() => setSelectedPlan('premium')} />
+                                                <span className="zn-plan-option-name">Premium</span>
+                                                <span className="zn-plan-option-price">€17.50/{lang === 'en' ? 'mo' : 'мес'} <span style={{ textDecoration: 'line-through', opacity: 0.6 }}>€35</span></span>
+                                            </label>
                                         </div>
-                                        <div className="zn-plan-price">{planDetails[selectedPlan]}</div>
                                     </div>
                                     
                                     <button 

@@ -3653,9 +3653,9 @@
                 if (scrollable) scrollable.scrollTop = 0;
 
                 // Auto-advance for loading screens
-                if (screenNumber === 4) setTimeout(() => goToScreen(5), 3000);
-                if (screenNumber === 12) setTimeout(() => goToScreen(13), 3000);
-                if (screenNumber === 22) setTimeout(() => goToScreen(23), 3000);
+                if (screenId == 4) setTimeout(() => goToScreen(5), 3000);
+                if (screenId == 12) setTimeout(() => goToScreen(13), 3000);
+                if (screenId == 22) setTimeout(() => goToScreen(23), 3000);
             }
         }
 

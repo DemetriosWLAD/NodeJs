@@ -1272,6 +1272,55 @@ html {
     font-size: 0.95rem;
 }
 
+.zn-plan-selector {
+    background: #FAFAFA;
+    border-radius: var(--zn-radius);
+    padding: 16px;
+}
+
+.zn-plan-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.zn-plan-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid var(--zn-border);
+    border-radius: var(--zn-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.zn-plan-option:hover {
+    border-color: var(--zn-primary);
+}
+
+.zn-plan-option.selected {
+    border-color: var(--zn-primary);
+    background: var(--zn-bg-light-green);
+}
+
+.zn-plan-option input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: var(--zn-primary);
+}
+
+.zn-plan-option-name {
+    font-weight: 600;
+    flex: 1;
+}
+
+.zn-plan-option-price {
+    font-size: 0.9rem;
+    color: var(--zn-text-gray);
+}
+
 .zn-modal-note {
     text-align: center;
     color: var(--zn-text-gray);

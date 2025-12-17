@@ -25,7 +25,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Send email via Resend SDK
       const { data, error } = await resend.emails.send({
-        from: 'ZenNova <onboarding@resend.dev>',
+        from: 'ZenNova <hello@zennova.app>',
         to: [email],
         subject: `Welcome to ZenNova, ${name || 'Friend'}! 🌟`,
         html: generateWelcomeEmail(name || 'Friend', plan, planNames)

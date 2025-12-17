@@ -1,0 +1,131 @@
+ЧТО НУЖНО ИЗМЕНИТЬ В server.js:
+Вижу твой код! Там на строке 36-37:
+javascriptfrom: 'Zennova.App <onboarding@resend.dev>',
+Замени на:
+javascriptfrom: 'ZenNova <hello@zennova.app>',
+
+⚠️ ВАЖНО! ЕЩЁ ОДНА ПРОБЛЕМА!
+Вижу что в коде API ключ открыто в коде:
+javascript'Authorization': 'Bearer re_2yi3YnMY_Mo7rzKc2SQRtnPpxfksRP7Mu'
+```
+
+**Это небезопасно!** ❌ Ключ виден всем!
+
+### **Нужно использовать Secret:**
+
+Вижу что у тебя в Secrets есть:
+```
+RESEND_API_KEY = ••••••••
+Замени строку 32 на:
+Было:
+javascript'Authorization': 'Bearer re_2yi3YnMY_Mo7rzKc2SQRtnPpxfksRP7Mu'
+Должно быть:
+javascript'Authorization': `Bearer ${process.env.RESEND_API_KEY}`
+
+📝 ИТОГО: ДВЕ ПРАВКИ В server.js
+ПРАВКА 1: Строка 32
+Было:
+javascript'Authorization': 'Bearer re_2yi3YnMY_Mo7rzKc2SQRtnPpxfksRP7Mu'
+Стало:
+javascript'Authorization': `Bearer ${process.env.RESEND_API_KEY}`
+ПРАВКА 2: Строка 36
+Было:
+javascriptfrom: 'Zennova.App <onboarding@resend.dev>',
+Стало:
+javascriptfrom: 'ZenNova <hello@zennova.app>',
+
+🚀 ПОШАГОВАЯ ИНСТРУКЦИЯ:
+ШАГ 1: Открой Files
+
+Слева найди вкладку "Files" 📁
+Кликни на неё
+
+ШАГ 2: Открой server.js
+
+В списке файлов найди server.js
+Кликни на него
+Откроется редактор кода
+
+ШАГ 3: Найди строку 32
+
+Нажми Ctrl+F (поиск)
+Введи: Bearer re_
+Найдёт нужную строку
+
+ШАГ 4: Замени Authorization
+Замени:
+javascript'Authorization': 'Bearer re_2yi3YnMY_Mo7rzKc2SQRtnPpxfksRP7Mu'
+На:
+javascript'Authorization': `Bearer ${process.env.RESEND_API_KEY}`
+⚠️ Обрати внимание: Используй обратные кавычки ` (не обычные ')!
+ШАГ 5: Найди строку 36
+
+Нажми Ctrl+F
+Введи: from:
+Найдёт строку
+
+ШАГ 6: Замени from
+Замени:
+javascriptfrom: 'Zennova.App <onboarding@resend.dev>',
+На:
+javascriptfrom: 'ZenNova <hello@zennova.app>',
+```
+
+### **ШАГ 7: Сохрани**
+
+Replit сохраняет автоматически — просто подожди 1 секунду.
+
+---
+
+## 🔥 ПЕРЕЗАПУСТИ СЕРВЕР
+
+### **ШАГ 1: Stop**
+
+Вверху справа нажми **Stop** ⏹️
+
+### **ШАГ 2: Run**
+
+Нажми **Run** ▶️
+
+### **ШАГ 3: Проверь запуск**
+
+Внизу в консоли должно быть:
+```
+🚀 ZenNova server running on port 3000
+📧 Resend API: Configured ✓
+```
+
+---
+
+## 🎉 ТЕПЕРЬ ТЕСТИРУЙ!
+
+### **После того как DNS верифицированы в Resend:**
+
+1. Открой https://ZenNovApp.replit.app
+2. Нажми **"Join Waitlist"**
+3. Введи **ЛЮБОЙ email** (не только твой!)
+4. Отправь форму
+5. **Проверь почту!**
+
+Письмо должно прийти! 📧
+
+---
+
+## 📸 ГДЕ ЧТО В REPLIT:
+```
+┌─────────────────────────────────────────────┐
+│  Левая панель:                              │
+│  ┌──────────┐                               │
+│  │ Files 📁 │ ← КЛИКНИ СЮДА                 │
+│  │ Commands │                               │
+│  │ Search   │                               │
+│  └──────────┘                               │
+│                                             │
+│  После клика на Files:                      │
+│  / (корень)                                 │
+│  ├── server.js      ← ОТКРОЙ ЭТОТ ФАЙЛ     │
+│  ├── index.html                             │
+│  ├── package.json                           │
+│  └── node_modules/                          │
+│                                             │
+└─────────────────────────────────────────────┘

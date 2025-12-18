@@ -5,6 +5,30 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Security: Sanitize user input to prevent injection attacks
+function sanitizeForEmail(input: string): string {
+  if (!input) return '';
+  // Remove newlines/carriage returns to prevent header injection
+  // Escape HTML entities to prevent HTML injection
+  return input
+    .replace(/[\r\n]/g, ' ')  // Remove line breaks (header injection prevention)
+    .replace(/</g, '&lt;')     // Escape HTML
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .trim();
+}
+
+function sanitizeForSubject(input: string): string {
+  if (!input) return '';
+  // For email subjects: remove all control characters and limit length
+  return input
+    .replace(/[\r\n\t]/g, ' ')  // Remove line breaks and tabs
+    .replace(/[^\x20-\x7E\u00A0-\uFFFF]/g, '') // Keep only printable chars
+    .substring(0, 100)
+    .trim();
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Email signup endpoint
   app.post('/api/signup', async (req, res) => {
@@ -15,6 +39,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!email || !email.includes('@')) {
         return res.status(400).json({ error: 'Invalid email' });
       }
+
+      // Sanitize user input to prevent injection
+      const safeName = sanitizeForEmail(name) || 'Friend';
+      const safeNameForSubject = sanitizeForSubject(name) || 'Friend';
 
       const planNames: Record<string, string> = {
         'none': 'Waitlist Only',
@@ -27,8 +55,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { data, error } = await resend.emails.send({
         from: 'ZenNova <hello@zennova.app>',
         to: [email],
-        subject: `Welcome to ZenNova, ${name || 'Friend'}! 🌟`,
-        html: generateWelcomeEmail(name || 'Friend', plan, planNames)
+        subject: `Welcome to ZenNova, ${safeNameForSubject}! 🌟`,
+        html: generateWelcomeEmail(safeName, plan, planNames)
       });
 
       if (error) {
@@ -57,19 +85,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Please share more of your story (at least 10 characters)' });
       }
 
+      // Sanitize user input to prevent injection attacks
+      const safeName = sanitizeForEmail(name) || 'Anonymous';
+      const safeMessage = sanitizeForEmail(message);
+      const safeSubjectPreview = sanitizeForSubject(message.substring(0, 50));
+
       // Send story to hello@zennova.app
       const { data, error } = await resend.emails.send({
         from: 'ZenNova Stories <hello@zennova.app>',
         to: ['hello@zennova.app'],
         replyTo: email,
-        subject: `New Story from ${name || 'Anonymous'}: ${message.substring(0, 50)}...`,
+        subject: `New Story from ${sanitizeForSubject(name) || 'Anonymous'}: ${safeSubjectPreview}...`,
         html: `
           <h2>New Wellness Story Submission</h2>
-          <p><strong>From:</strong> ${name || 'Anonymous'}</p>
-          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>From:</strong> ${safeName}</p>
+          <p><strong>Email:</strong> ${sanitizeForEmail(email)}</p>
           <hr>
           <h3>Their Story:</h3>
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${safeMessage}</p>
         `
       });
 

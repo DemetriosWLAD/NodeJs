@@ -133,8 +133,8 @@ const translations = {
             basic: {
                 name: "Basic",
                 desc: "For curious explorers",
-                price: "€0",
-                period: "forever free",
+                price: "Free",
+                period: "",
                 features: ["Connect fitness trackers", "5 AI questions/month", "Basic wellness tips", "Community access"],
                 cta: "Start Free"
             },
@@ -143,24 +143,25 @@ const translations = {
                 badge: "⭐ MOST POPULAR",
                 desc: "For serious enthusiasts",
                 oldPrice: "$10",
-                price: "$5",
+                price: "$10",
                 period: "per month",
-                earlyBird: "🎁 $5 a month for the first 6 months",
-                features: ["Everything in Basic", "Unlimited AI consultations", "Personal route planning", "One-click booking", "Live journey support", "Share stories & photos", "Priority support 24/7"],
-                cta: "Get $5/month for 6 Months",
-                note: "First 1,000 users only"
+                earlyBird: "🎁 $5 a month for the first 12 months with Early Bird Plan",
+                features: ["All Basic Package features", "Personal route planning", "One-click booking", "Live journey support", "Share stories & photos", "Support 24/7"],
+                cta: "Get Early Bird Plan",
+                note: "Early Bird Plan available for the first 1,000 users only"
             },
             premium: {
                 name: "Premium",
                 desc: "For wellness warriors",
-                price: "$17.50",
-                oldPrice: "$35",
+                price: "$35.00",
+                oldPrice: "",
                 period: "per month",
-                earlyBird: "🎁 $17.50 with Early Bird Plan",
-                features: ["Everything in Standard", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
-                cta: "Get 50% OFF for 6 months"
+                earlyBird: "🎁 $17.50 per month with Early Bird Plan",
+                features: ["All Standard Package features", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
+                cta: "Get Early Bird Plan",
+                note: "Early Bird Plan available for the first 1,000 users only"
             },
-            launch: "🚀 Launch: Spring 2026 • 🎁 Early Access: Winter 2025"
+            launch: "🚀 Launch: August 1, 2026"
         },
         community: {
             label: "Community",
@@ -240,6 +241,18 @@ const translations = {
         demo: {
             tryDemo: "Try Interactive Demo",
             tapToStart: "Tap to start"
+        },
+        disclaimer: {
+            title: "Demo Model",
+            text: "This is a demonstration model to showcase the future app capabilities and study user preferences. No real user data is collected or transmitted.",
+            earlyBird: "Early Bird subscriptions are valid and will be provided to registered users once the app is fully operational (expected: August 1, 2026). We will keep our subscribers informed about project progress."
+        },
+        countdown: {
+            label: "Days Until ZenNovation Launch",
+            days: "days",
+            hours: "hours",
+            minutes: "minutes",
+            seconds: "seconds"
         }
     },
     ru: {
@@ -367,8 +380,8 @@ const translations = {
             basic: {
                 name: "Базовый",
                 desc: "Для любопытных исследователей",
-                price: "€0",
-                period: "навсегда бесплатно",
+                price: "Бесплатно",
+                period: "",
                 features: ["Подключение фитнес-трекеров", "5 AI вопросов/месяц", "Базовые wellness советы", "Доступ к сообществу"],
                 cta: "Начать бесплатно"
             },
@@ -377,24 +390,25 @@ const translations = {
                 badge: "⭐ САМЫЙ ПОПУЛЯРНЫЙ",
                 desc: "Для серьезных энтузиастов",
                 oldPrice: "$10",
-                price: "$5",
+                price: "$10",
                 period: "в месяц",
-                earlyBird: "🎁 $5 в месяц первые 6 месяцев",
-                features: ["Все из Базового", "Безлимитные AI консультации", "Персональное планирование", "Бронирование в 1 клик", "Поддержка во время путешествия", "Делитесь историями и фото", "Приоритетная поддержка 24/7"],
-                cta: "$5/месяц на 6 месяцев",
-                note: "Только для первых 1,000 пользователей"
+                earlyBird: "🎁 $5 в месяц первые 12 месяцев с Early Bird планом",
+                features: ["Все функции Базового", "Персональное планирование", "Бронирование в 1 клик", "Поддержка во время путешествия", "Делитесь историями и фото", "Поддержка 24/7"],
+                cta: "Получить Early Bird план",
+                note: "Early Bird план доступен только для первых 1,000 пользователей"
             },
             premium: {
                 name: "Премиум",
                 desc: "Для wellness воинов",
-                price: "$17.50",
-                oldPrice: "$35",
+                price: "$35.00",
+                oldPrice: "",
                 period: "в месяц",
-                earlyBird: "🎁 $17.50 с Early Bird планом",
-                features: ["Все из Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
-                cta: "Скидка 50% на 6 месяцев"
+                earlyBird: "🎁 $17.50 в месяц с Early Bird планом",
+                features: ["Все функции Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
+                cta: "Получить Early Bird план",
+                note: "Early Bird план доступен только для первых 1,000 пользователей"
             },
-            launch: "🚀 Запуск: Весна 2026 • 🎁 Ранний доступ: Зима 2025"
+            launch: "🚀 Запуск: 1 августа 2026"
         },
         community: {
             label: "Сообщество",
@@ -474,6 +488,18 @@ const translations = {
         demo: {
             tryDemo: "Попробуйте интерактивное демо",
             tapToStart: "Нажмите для начала"
+        },
+        disclaimer: {
+            title: "Демо-модель",
+            text: "Это демонстрационная модель для показа возможностей будущего приложения и изучения предпочтений пользователей. Никакие реальные данные пользователей не собираются и никуда не передаются.",
+            earlyBird: "Подписки Early Bird действительны и будут предоставлены зарегистрированным пользователям, как только приложение будет введено в полную операционную эксплуатацию (ожидаемый срок — 1 августа 2026 г.). Мы будем информировать наших подписчиков о ходе проекта."
+        },
+        countdown: {
+            label: "До запуска ZenNovation",
+            days: "дней",
+            hours: "часов",
+            minutes: "минут",
+            seconds: "секунд"
         }
     }
 };
@@ -513,9 +539,33 @@ export default function ZennovaLanding() {
     const [lang, setLang] = useState<Language>('en');
     const [showDemo, setShowDemo] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
     const { toast } = useToast();
     
     const t = translations[lang];
+
+    // Countdown timer to August 1, 2026
+    useEffect(() => {
+        const targetDate = new Date('2026-08-01T00:00:00').getTime();
+        
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            if (distance > 0) {
+                setCountdown({
+                    days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+                    hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+                    minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+                    seconds: Math.floor((distance % (1000 * 60)) / 1000)
+                });
+            }
+        };
+        
+        updateCountdown();
+        const interval = setInterval(updateCountdown, 1000);
+        return () => clearInterval(interval);
+    }, []);
 
     const planNames = {
         'none': lang === 'en' ? 'Waitlist Only' : 'Только лист ожидания',
@@ -612,6 +662,48 @@ export default function ZennovaLanding() {
                     </div>
                 </nav>
             </header>
+
+            {/* DISCLAIMER BANNER */}
+            <div className="zn-disclaimer-banner" data-testid="disclaimer-banner">
+                <div className="zn-container">
+                    <div className="zn-disclaimer-content">
+                        <div className="zn-disclaimer-icon">ℹ️</div>
+                        <div>
+                            <strong>{t.disclaimer.title}:</strong> {t.disclaimer.text}
+                            <br />
+                            <span style={{ color: 'var(--zn-primary)' }}>{t.disclaimer.earlyBird}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* COUNTDOWN TIMER */}
+            <div className="zn-countdown-section" data-testid="countdown-section">
+                <div className="zn-container">
+                    <h3 className="zn-countdown-label">{t.countdown.label}</h3>
+                    <div className="zn-countdown-timer">
+                        <div className="zn-countdown-item">
+                            <span className="zn-countdown-value">{countdown.days}</span>
+                            <span className="zn-countdown-unit">{t.countdown.days}</span>
+                        </div>
+                        <div className="zn-countdown-separator">:</div>
+                        <div className="zn-countdown-item">
+                            <span className="zn-countdown-value">{countdown.hours.toString().padStart(2, '0')}</span>
+                            <span className="zn-countdown-unit">{t.countdown.hours}</span>
+                        </div>
+                        <div className="zn-countdown-separator">:</div>
+                        <div className="zn-countdown-item">
+                            <span className="zn-countdown-value">{countdown.minutes.toString().padStart(2, '0')}</span>
+                            <span className="zn-countdown-unit">{t.countdown.minutes}</span>
+                        </div>
+                        <div className="zn-countdown-separator">:</div>
+                        <div className="zn-countdown-item">
+                            <span className="zn-countdown-value">{countdown.seconds.toString().padStart(2, '0')}</span>
+                            <span className="zn-countdown-unit">{t.countdown.seconds}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             {/* SECTION 1: HERO */}
             <section className="zn-hero" id="hero" data-testid="section-hero">
@@ -1038,12 +1130,14 @@ export default function ZennovaLanding() {
                                 <span className="zn-price">{t.pricing.premium.price}</span>
                                 <span className="zn-price-period">{t.pricing.premium.period}</span>
                             </div>
+                            <div className="zn-early-bird">{t.pricing.premium.earlyBird}</div>
                             <ul className="zn-pricing-features">
                                 {t.pricing.premium.features.map((f, i) => <li key={i}>{i === 0 ? <strong>{f}</strong> : f}</li>)}
                             </ul>
                             <button className="zn-pricing-btn" onClick={() => openSignup('premium')} data-testid="button-premium">
                                 {t.pricing.premium.cta}
                             </button>
+                            <p className="zn-pricing-note">{t.pricing.premium.note}</p>
                         </div>
                     </div>
                     <p className="zn-launch-info">{t.pricing.launch}</p>

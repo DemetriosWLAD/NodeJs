@@ -1138,7 +1138,7 @@ html {
    FOOTER
 ========================================== */
 .zn-footer {
-    background: var(--zn-text-dark);
+    background: #1A2332;
     color: white;
     padding: 64px 24px 32px;
 }

@@ -191,9 +191,13 @@ const translations = {
             storyModal: {
                 title: "Share Your Story",
                 subtitle: "Share your story and we'll explain how ZenNova.App can help!",
-                email: "hello@zennova.app",
-                cta: "Send Email",
-                close: "Close"
+                namePlaceholder: "Your name",
+                emailPlaceholder: "your@email.com",
+                messagePlaceholder: "Tell us about your wellness journey, challenges, or goals...",
+                cta: "Send Story",
+                sending: "Sending...",
+                successTitle: "Thank you!",
+                successText: "We've received your story and will get back to you soon."
             }
         },
         faq: {
@@ -442,9 +446,13 @@ const translations = {
             storyModal: {
                 title: "Поделитесь своей историей",
                 subtitle: "Расскажите свою историю и мы объясним, как ZenNova.App может помочь!",
-                email: "hello@zennova.app",
-                cta: "Отправить письмо",
-                close: "Закрыть"
+                namePlaceholder: "Ваше имя",
+                emailPlaceholder: "ваш@email.com",
+                messagePlaceholder: "Расскажите о вашем пути к здоровью, задачах или целях...",
+                cta: "Отправить историю",
+                sending: "Отправляем...",
+                successTitle: "Спасибо!",
+                successText: "Мы получили вашу историю и скоро свяжемся с вами."
             }
         },
         faq: {
@@ -549,6 +557,7 @@ export default function ZennovaLanding() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
     const [showStoryModal, setShowStoryModal] = useState(false);
+    const [storyFormState, setStoryFormState] = useState<'idle' | 'loading' | 'success'>('idle');
     const { toast } = useToast();
     
     const t = translations[lang];
@@ -1336,26 +1345,81 @@ export default function ZennovaLanding() {
 
             {/* STORY MODAL */}
             {showStoryModal && (
-                <div className="zn-modal-overlay" onClick={() => setShowStoryModal(false)} data-testid="story-modal-overlay">
+                <div className="zn-modal-overlay" onClick={() => { setShowStoryModal(false); setStoryFormState('idle'); }} data-testid="story-modal-overlay">
                     <div className="zn-modal zn-story-modal" onClick={(e) => e.stopPropagation()}>
-                        <button className="zn-modal-close" onClick={() => setShowStoryModal(false)} data-testid="button-close-story">×</button>
-                        <div className="zn-story-content">
-                            <div className="zn-story-icon">📧</div>
-                            <h2>{t.feed.storyModal.title}</h2>
-                            <p className="zn-story-subtitle">{t.feed.storyModal.subtitle}</p>
-                            <div className="zn-story-email">
-                                <span className="zn-story-email-label">{lang === 'en' ? 'Email us at:' : 'Напишите нам:'}</span>
-                                <a href={`mailto:${t.feed.storyModal.email}?subject=${encodeURIComponent(lang === 'en' ? 'My Wellness Story' : 'Моя история')}&body=${encodeURIComponent(t.feed.storyModal.subtitle)}`} className="zn-story-email-link">
-                                    {t.feed.storyModal.email}
-                                </a>
+                        <button className="zn-modal-close" onClick={() => { setShowStoryModal(false); setStoryFormState('idle'); }} data-testid="button-close-story">×</button>
+                        {storyFormState !== 'success' ? (
+                            <div className="zn-story-content">
+                                <div className="zn-story-icon">📝</div>
+                                <h2>{t.feed.storyModal.title}</h2>
+                                <p className="zn-story-subtitle">{t.feed.storyModal.subtitle}</p>
+                                <form onSubmit={async (e) => {
+                                    e.preventDefault();
+                                    setStoryFormState('loading');
+                                    const formData = new FormData(e.currentTarget);
+                                    try {
+                                        const res = await fetch('/api/story', {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({
+                                                name: formData.get('name'),
+                                                email: formData.get('email'),
+                                                message: formData.get('message')
+                                            })
+                                        });
+                                        const data = await res.json();
+                                        if (res.ok) {
+                                            setStoryFormState('success');
+                                        } else {
+                                            toast({ title: lang === 'en' ? 'Error' : 'Ошибка', description: data.error, variant: 'destructive' });
+                                            setStoryFormState('idle');
+                                        }
+                                    } catch (err) {
+                                        toast({ title: lang === 'en' ? 'Error' : 'Ошибка', description: lang === 'en' ? 'Failed to send' : 'Ошибка отправки', variant: 'destructive' });
+                                        setStoryFormState('idle');
+                                    }
+                                }} className="zn-story-form">
+                                    <input 
+                                        type="text" 
+                                        name="name" 
+                                        placeholder={t.feed.storyModal.namePlaceholder}
+                                        className="zn-input"
+                                        required
+                                        data-testid="input-story-name"
+                                    />
+                                    <input 
+                                        type="email" 
+                                        name="email" 
+                                        placeholder={t.feed.storyModal.emailPlaceholder}
+                                        className="zn-input"
+                                        required
+                                        data-testid="input-story-email"
+                                    />
+                                    <textarea 
+                                        name="message" 
+                                        placeholder={t.feed.storyModal.messagePlaceholder}
+                                        className="zn-textarea"
+                                        rows={5}
+                                        required
+                                        data-testid="input-story-message"
+                                    />
+                                    <button 
+                                        type="submit" 
+                                        className="zn-btn-primary zn-story-submit"
+                                        disabled={storyFormState === 'loading'}
+                                        data-testid="button-story-submit"
+                                    >
+                                        {storyFormState === 'loading' ? t.feed.storyModal.sending : t.feed.storyModal.cta}
+                                    </button>
+                                </form>
                             </div>
-                            <a 
-                                href={`mailto:${t.feed.storyModal.email}?subject=${encodeURIComponent(lang === 'en' ? 'My Wellness Story' : 'Моя история')}&body=${encodeURIComponent(t.feed.storyModal.subtitle)}`}
-                                className="zn-btn-primary zn-story-cta"
-                            >
-                                {t.feed.storyModal.cta}
-                            </a>
-                        </div>
+                        ) : (
+                            <div className="zn-story-content zn-story-success">
+                                <div className="zn-story-icon">🎉</div>
+                                <h2>{t.feed.storyModal.successTitle}</h2>
+                                <p>{t.feed.storyModal.successText}</p>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}

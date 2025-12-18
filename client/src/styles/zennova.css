@@ -2250,9 +2250,45 @@ html {
     text-decoration: underline;
 }
 
-.zn-story-cta {
-    display: inline-block;
-    padding: 16px 40px;
+.zn-story-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.zn-input, .zn-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--zn-border);
+    border-radius: var(--zn-radius);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: white;
+}
+
+.zn-input:focus, .zn-textarea:focus {
+    outline: none;
+    border-color: var(--zn-primary);
+}
+
+.zn-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.zn-story-submit {
+    width: 100%;
+    padding: 16px;
     font-size: 1.1rem;
-    text-decoration: none;
+    margin-top: 8px;
+}
+
+.zn-story-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.zn-story-success {
+    padding: 40px 20px;
 }

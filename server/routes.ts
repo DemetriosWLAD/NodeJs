@@ -44,6 +44,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Story submission endpoint - sends email to hello@zennova.app
+  app.post('/api/story', async (req, res) => {
+    try {
+      const { email, name, message } = req.body;
+      
+      // Validation
+      if (!email || !email.includes('@')) {
+        return res.status(400).json({ error: 'Invalid email' });
+      }
+      if (!message || message.trim().length < 10) {
+        return res.status(400).json({ error: 'Please share more of your story (at least 10 characters)' });
+      }
+
+      // Send story to hello@zennova.app
+      const { data, error } = await resend.emails.send({
+        from: 'ZenNova Stories <hello@zennova.app>',
+        to: ['hello@zennova.app'],
+        replyTo: email,
+        subject: `New Story from ${name || 'Anonymous'}: ${message.substring(0, 50)}...`,
+        html: `
+          <h2>New Wellness Story Submission</h2>
+          <p><strong>From:</strong> ${name || 'Anonymous'}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <hr>
+          <h3>Their Story:</h3>
+          <p style="white-space: pre-wrap;">${message}</p>
+        `
+      });
+
+      if (error) {
+        console.error('Resend API error:', error);
+        return res.status(400).json({ error: error.message || 'Failed to send story' });
+      }
+
+      console.log(`✅ Story received from ${email} - ID: ${data?.id}`);
+      res.json({ success: true, message: 'Story sent successfully!' });
+    } catch (error: any) {
+      console.error('Server error:', error);
+      res.status(500).json({ error: 'Server error: ' + error.message });
+    }
+  });
+
   // Health check
   app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'Zennova.App API is running!' });

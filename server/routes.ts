@@ -2,8 +2,22 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { Resend } from "resend";
+import { z } from "zod";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+// Zod validation schemas for input validation
+const signupSchema = z.object({
+  email: z.string().email("Invalid email format"),
+  name: z.string().max(100).optional(),
+  plan: z.enum(['none', 'basic', 'standard', 'premium']).optional().default('none'),
+});
+
+const storySchema = z.object({
+  email: z.string().email("Invalid email format"),
+  name: z.string().max(100).optional(),
+  message: z.string().min(10, "Message must be at least 10 characters").max(5000, "Message too long"),
+});
 
 // Security: Sanitize user input to prevent injection attacks
 function sanitizeForEmail(input: string): string {
@@ -33,16 +47,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Email signup endpoint
   app.post('/api/signup', async (req, res) => {
     try {
-      const { email, name, plan } = req.body;
-      
-      // Validation
-      if (!email || !email.includes('@')) {
-        return res.status(400).json({ error: 'Invalid email' });
+      // Zod validation
+      const parseResult = signupSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ 
+          error: parseResult.error.errors[0]?.message || 'Invalid input' 
+        });
       }
+      
+      const { email, name, plan } = parseResult.data;
 
       // Sanitize user input to prevent injection
-      const safeName = sanitizeForEmail(name) || 'Friend';
-      const safeNameForSubject = sanitizeForSubject(name) || 'Friend';
+      const safeName = sanitizeForEmail(name || '') || 'Friend';
+      const safeNameForSubject = sanitizeForSubject(name || '') || 'Friend';
 
       const planNames: Record<string, string> = {
         'none': 'Waitlist Only',
@@ -75,18 +92,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Story submission endpoint - sends email to hello@zennova.app
   app.post('/api/story', async (req, res) => {
     try {
-      const { email, name, message } = req.body;
+      // Zod validation
+      const parseResult = storySchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ 
+          error: parseResult.error.errors[0]?.message || 'Invalid input' 
+        });
+      }
       
-      // Validation
-      if (!email || !email.includes('@')) {
-        return res.status(400).json({ error: 'Invalid email' });
-      }
-      if (!message || message.trim().length < 10) {
-        return res.status(400).json({ error: 'Please share more of your story (at least 10 characters)' });
-      }
+      const { email, name, message } = parseResult.data;
 
       // Sanitize user input to prevent injection attacks
-      const safeName = sanitizeForEmail(name) || 'Anonymous';
+      const safeName = sanitizeForEmail(name || '') || 'Anonymous';
       const safeMessage = sanitizeForEmail(message);
       const safeSubjectPreview = sanitizeForSubject(message.substring(0, 50));
 
@@ -95,7 +112,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         from: 'ZenNova Stories <hello@zennova.app>',
         to: ['hello@zennova.app'],
         replyTo: email,
-        subject: `New Story from ${sanitizeForSubject(name) || 'Anonymous'}: ${safeSubjectPreview}...`,
+        subject: `New Story from ${sanitizeForSubject(name || '') || 'Anonymous'}: ${safeSubjectPreview}...`,
         html: `
           <h2>New Wellness Story Submission</h2>
           <p><strong>From:</strong> ${safeName}</p>

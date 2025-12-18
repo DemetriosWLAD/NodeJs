@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import '@/styles/zennova.css';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
+import { motion, useInView } from 'framer-motion';
 
 type PlanType = 'none' | 'basic' | 'standard' | 'premium';
 type Language = 'en' | 'ru';
@@ -216,6 +217,7 @@ const translations = {
             contact: "Contact",
             privacy: "Privacy Policy",
             terms: "Terms of Service",
+            compliance: "GDPR & EU AI Act",
             madeWith: "Made with 💚 in Vienna",
             copyright: "© 2025 ZenNova.App • All rights reserved"
         },
@@ -449,6 +451,7 @@ const translations = {
             contact: "Контакты",
             privacy: "Политика конфиденциальности",
             terms: "Условия использования",
+            compliance: "GDPR и EU AI Act",
             madeWith: "Сделано с 💚 в Вене",
             copyright: "© 2025 ZenNova.App • Все права защищены"
         },
@@ -473,6 +476,31 @@ const translations = {
             tapToStart: "Нажмите для начала"
         }
     }
+};
+
+const AnimatedSection = ({ children, className, id, delay = 0, ...props }: { 
+    children: React.ReactNode; 
+    className?: string; 
+    id?: string;
+    delay?: number;
+    [key: string]: any;
+}) => {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, margin: "-100px" });
+    
+    return (
+        <motion.section
+            ref={ref}
+            className={className}
+            id={id}
+            initial={{ opacity: 0, y: 50 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+            transition={{ duration: 0.6, delay, ease: "easeOut" }}
+            {...props}
+        >
+            {children}
+        </motion.section>
+    );
 };
 
 export default function ZennovaLanding() {
@@ -639,7 +667,7 @@ export default function ZennovaLanding() {
             </section>
 
             {/* SECTION 2: THE PROBLEM */}
-            <section className="zn-section zn-problem" id="problem" data-testid="section-problem">
+            <AnimatedSection className="zn-section zn-problem" id="problem" data-testid="section-problem">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.problem.label}</span>
@@ -656,10 +684,10 @@ export default function ZennovaLanding() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 3: THE SOLUTION (AI) */}
-            <section className="zn-section zn-solution" id="how-it-works" data-testid="section-solution">
+            <AnimatedSection className="zn-section zn-solution" id="how-it-works" data-testid="section-solution">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.solution.label}</span>
@@ -685,10 +713,10 @@ export default function ZennovaLanding() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 4: CUSTOMER JOURNEY STORY */}
-            <section className="zn-section zn-story" id="story" data-testid="section-story">
+            <AnimatedSection className="zn-section zn-story" id="story" data-testid="section-story">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.story.label}</span>
@@ -724,10 +752,10 @@ export default function ZennovaLanding() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 5: KEY FEATURES */}
-            <section className="zn-section zn-features" id="features" data-testid="section-features">
+            <AnimatedSection className="zn-section zn-features" id="features" data-testid="section-features">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.features.label}</span>
@@ -747,10 +775,10 @@ export default function ZennovaLanding() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 6: SOCIAL PROOF & TRUST */}
-            <section className="zn-section zn-trust" id="trust" data-testid="section-trust">
+            <AnimatedSection className="zn-section zn-trust" id="trust" data-testid="section-trust">
                 <div className="zn-container">
                     <div className="zn-stats-grid">
                         <div className="zn-stat-card" data-testid="stat-1">
@@ -796,10 +824,10 @@ export default function ZennovaLanding() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION: PRIVACY & SECURITY */}
-            <section className="zn-section zn-privacy-section" id="privacy" data-testid="section-privacy">
+            <AnimatedSection className="zn-section zn-privacy-section" id="privacy" data-testid="section-privacy">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.privacy.label}</span>
@@ -821,10 +849,10 @@ export default function ZennovaLanding() {
                         {t.privacy.policyLink} →
                     </a>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION: TESTIMONIALS */}
-            <section className="zn-section zn-testimonials" id="testimonials" data-testid="section-testimonials">
+            <AnimatedSection className="zn-section zn-testimonials" id="testimonials" data-testid="section-testimonials">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.testimonials.label}</span>
@@ -848,10 +876,10 @@ export default function ZennovaLanding() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION: AMBASSADOR PROGRAM */}
-            <section className="zn-section zn-ambassador" id="ambassador" data-testid="section-ambassador">
+            <AnimatedSection className="zn-section zn-ambassador" id="ambassador" data-testid="section-ambassador">
                 <div className="zn-container">
                     <div className="zn-ambassador-content">
                         <h2>{t.ambassador.title}</h2>
@@ -872,10 +900,10 @@ export default function ZennovaLanding() {
                         <p className="zn-ambassador-note">{t.ambassador.note}</p>
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 6.5: COMMUNITY */}
-            <section className="zn-section zn-community" id="community" data-testid="section-community">
+            <AnimatedSection className="zn-section zn-community" id="community" data-testid="section-community">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.community.label}</span>
@@ -904,10 +932,10 @@ export default function ZennovaLanding() {
                         {t.community.cta}
                     </button>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 6.6: FEED */}
-            <section className="zn-section zn-feed" id="feed" data-testid="section-feed">
+            <AnimatedSection className="zn-section zn-feed" id="feed" data-testid="section-feed">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.feed.label}</span>
@@ -936,10 +964,10 @@ export default function ZennovaLanding() {
                         {t.feed.viewMore}
                     </button>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 7: PRICING */}
-            <section className="zn-section zn-pricing" id="pricing" data-testid="section-pricing">
+            <AnimatedSection className="zn-section zn-pricing" id="pricing" data-testid="section-pricing">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.pricing.label}</span>
@@ -998,10 +1026,10 @@ export default function ZennovaLanding() {
                     </div>
                     <p className="zn-launch-info">{t.pricing.launch}</p>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 8: FAQ */}
-            <section className="zn-section zn-faq" id="faq" data-testid="section-faq">
+            <AnimatedSection className="zn-section zn-faq" id="faq" data-testid="section-faq">
                 <div className="zn-container">
                     <div className="zn-section-header">
                         <span className="zn-section-label">{t.faq.label}</span>
@@ -1026,10 +1054,10 @@ export default function ZennovaLanding() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 9: FINAL CTA */}
-            <section className="zn-section zn-final-cta" id="final-cta" data-testid="section-final-cta">
+            <AnimatedSection className="zn-section zn-final-cta" id="final-cta" data-testid="section-final-cta">
                 <div className="zn-container">
                     <div className="zn-cta-content">
                         <h2>{t.finalCta.title}</h2>
@@ -1043,7 +1071,7 @@ export default function ZennovaLanding() {
                         </p>
                     </div>
                 </div>
-            </section>
+            </AnimatedSection>
 
             {/* SECTION 10: FOOTER */}
             <footer className="zn-footer" data-testid="footer">
@@ -1052,6 +1080,9 @@ export default function ZennovaLanding() {
                         <div className="zn-footer-brand">
                             <span className="zn-footer-logo">ZenNova</span>
                             <p>{t.footer.tagline}</p>
+                            <p style={{ marginTop: '12px', fontSize: '14px' }}>
+                                <a href="mailto:hello@zennova.app" style={{ color: 'var(--zn-primary)' }}>hello@zennova.app</a>
+                            </p>
                         </div>
                         <div className="zn-footer-links">
                             <div className="zn-footer-col">
@@ -1063,8 +1094,9 @@ export default function ZennovaLanding() {
                             <div className="zn-footer-col">
                                 <h4>{t.footer.company}</h4>
                                 <a href="mailto:hello@zennova.app">{t.footer.contact}</a>
-                                <a href="#">{t.footer.privacy}</a>
-                                <a href="#">{t.footer.terms}</a>
+                                <a href="/privacy">{t.footer.privacy}</a>
+                                <a href="/terms">{t.footer.terms}</a>
+                                <a href="/compliance">{t.footer.compliance}</a>
                             </div>
                             <div className="zn-footer-col">
                                 <h4>{t.footer.connect}</h4>

@@ -425,7 +425,7 @@ html {
     background: var(--zn-bg-beige);
     padding: 32px;
     border-radius: var(--zn-radius-lg);
-    border-left: 4px solid #DC2626;
+    border-left: 4px solid var(--zn-accent);
     transition: all 0.3s;
 }
 
@@ -905,7 +905,7 @@ html {
 
 .zn-price-old {
     font-size: 1.5rem;
-    color: #DC2626;
+    color: var(--zn-text-gray);
     text-decoration: line-through;
     margin-right: 8px;
 }
@@ -1273,7 +1273,7 @@ html {
 }
 
 .zn-plan-selector {
-    background: #FAFAFA;
+    background: var(--zn-bg-beige);
     border-radius: var(--zn-radius);
     padding: 16px;
 }

@@ -425,7 +425,6 @@ html {
     background: var(--zn-bg-beige);
     padding: 32px;
     border-radius: var(--zn-radius-lg);
-    border-left: 4px solid var(--zn-accent);
     transition: all 0.3s;
 }
 
@@ -610,7 +609,6 @@ html {
     background: var(--zn-bg-white);
     padding: 20px;
     border-radius: var(--zn-radius);
-    border-left: 4px solid var(--zn-accent);
     color: var(--zn-text-gray);
     font-style: italic;
     margin-bottom: 24px;
@@ -1858,7 +1856,6 @@ html {
     padding: 12px 20px;
     background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(0, 200, 150, 0.1));
     border-radius: var(--zn-radius);
-    border-left: 4px solid var(--zn-accent);
 }
 
 /* ==========================================

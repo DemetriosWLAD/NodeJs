@@ -916,14 +916,16 @@ html {
 }
 
 .zn-early-bird {
-    background: var(--zn-bg-light-green);
+    background: linear-gradient(135deg, rgba(0, 200, 150, 0.15), rgba(0, 200, 150, 0.25));
     border: 2px solid var(--zn-primary);
-    padding: 16px;
+    padding: 20px;
     border-radius: var(--zn-radius);
     text-align: center;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 1.15rem;
     color: var(--zn-primary);
     margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 200, 150, 0.2);
 }
 
 .zn-pricing-features {

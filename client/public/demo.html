@@ -1248,6 +1248,39 @@
             cursor: pointer;
         }
 
+        .checkbox-group {
+            margin: 16px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            border-color: #00C896;
+        }
+
+        .checkbox-item.selected {
+            border-color: #00C896;
+            background: #F0FFF8;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #00C896;
+        }
+
         .diagnosis-card {
             background: #FAF8F5;
             border-left: 4px solid #00C896;
@@ -1750,7 +1783,7 @@
                             <div class="popular-badge">⭐</div>
                         </div>
                         <div class="pricing-price"><span class="lang" data-en="$10" data-ru="$10">$10</span><span style="font-size: 16px;" class="lang" data-en="/mo" data-ru="/мес">/mo</span></div>
-                        <div style="font-size: 14px; color: #00C896; margin-bottom: 16px; font-weight: 600;">
+                        <div style="font-size: 16px; color: #00C896; margin-bottom: 16px; font-weight: 700;">
                             <span class="lang" data-en="🎁 $5/mo for first 12 months with Early Bird" data-ru="🎁 $5/мес первые 12 месяцев с Early Bird">🎁 $5/mo for first 12 months with Early Bird</span>
                         </div>
                         <ul class="checkmark-list">
@@ -1773,9 +1806,9 @@
                             <div class="pricing-name lang" data-en="Premium" data-ru="Премиум">Premium</div>
                             <div class="popular-badge">👑</div>
                         </div>
-                        <div class="pricing-price"><span class="lang" data-en="$35" data-ru="$35">$35</span><span style="font-size: 16px;" class="lang" data-en="/mo" data-ru="/мес">/mo</span></div>
-                        <div style="font-size: 14px; color: #00C896; margin-bottom: 16px; font-weight: 600;">
-                            <span class="lang" data-en="🎁 $17.50/mo with Early Bird Plan" data-ru="🎁 $17.50/мес с Early Bird планом">🎁 $17.50/mo with Early Bird Plan</span>
+                        <div class="pricing-price"><span class="lang" data-en="$20" data-ru="$20">$20</span><span style="font-size: 16px;" class="lang" data-en="/mo" data-ru="/мес">/mo</span></div>
+                        <div style="font-size: 16px; color: #00C896; margin-bottom: 16px; font-weight: 700;">
+                            <span class="lang" data-en="🎁 $10/mo with Early Bird Plan" data-ru="🎁 $10/мес с Early Bird планом">🎁 $10/mo with Early Bird Plan</span>
                         </div>
                         <ul class="checkmark-list">
                             <li class="lang" data-en="All Standard features" data-ru="Все функции Стандартного">All Standard features</li>
@@ -2369,29 +2402,29 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="lang" data-en="What appeals to you most?" data-ru="Что вам больше всего нравится?">What appeals to you most?</span>
+                        <span class="lang" data-en="What appeals to you most? (select all that apply)" data-ru="Что вам больше всего нравится? (выберите все подходящие)">What appeals to you most? (select all that apply)</span>
                     </label>
-                    <div class="radio-group">
-                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
-                            <input type="radio" name="actNowType" value="spa">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
+                            <input type="checkbox" name="actNowType" value="spa">
                             <div class="checkbox-label">
                                 🏨 <span class="lang" data-en="Spa & Thermal Baths" data-ru="Спа и термальные ванны">Spa & Thermal Baths</span>
                             </div>
                         </div>
-                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
-                            <input type="radio" name="actNowType" value="nature">
+                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
+                            <input type="checkbox" name="actNowType" value="nature">
                             <div class="checkbox-label">
                                 🌲 <span class="lang" data-en="Nature Walk & Forest" data-ru="Прогулка на природе">Nature Walk & Forest</span>
                             </div>
                         </div>
-                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
-                            <input type="radio" name="actNowType" value="meditation">
+                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
+                            <input type="checkbox" name="actNowType" value="meditation">
                             <div class="checkbox-label">
                                 🧘 <span class="lang" data-en="Meditation & Yoga" data-ru="Медитация и йога">Meditation & Yoga</span>
                             </div>
                         </div>
-                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
-                            <input type="radio" name="actNowType" value="massage">
+                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
+                            <input type="checkbox" name="actNowType" value="massage">
                             <div class="checkbox-label">
                                 💆 <span class="lang" data-en="Massage & Body Work" data-ru="Массаж и телесные практики">Massage & Body Work</span>
                             </div>
@@ -2404,6 +2437,7 @@
                         <span class="lang" data-en="Budget for today:" data-ru="Бюджет на сегодня:">Budget for today:</span>
                     </label>
                     <select class="form-select" id="actNowBudget">
+                        <option class="lang" data-en="€0-€40" data-ru="₽0-₽4000">€0-€40</option>
                         <option class="lang" data-en="€40-€80" data-ru="₽4000-₽8000">€40-€80</option>
                         <option class="lang" data-en="€80-€150" data-ru="₽8000-₽15000">€80-€150</option>
                         <option class="lang" data-en="€150-€300" data-ru="₽15000-₽30000">€150-€300</option>
@@ -3722,6 +3756,24 @@
             });
             elem.classList.add('selected');
             elem.querySelector('input[type="radio"]').checked = true;
+        }
+
+        function toggleCheckbox(elem, event) {
+            const checkbox = elem.querySelector('input[type="checkbox"]');
+            if (event && event.target === checkbox) {
+                if (checkbox.checked) {
+                    elem.classList.add('selected');
+                } else {
+                    elem.classList.remove('selected');
+                }
+            } else {
+                checkbox.checked = !checkbox.checked;
+                if (checkbox.checked) {
+                    elem.classList.add('selected');
+                } else {
+                    elem.classList.remove('selected');
+                }
+            }
         }
 
         function selectTransport(elem) {

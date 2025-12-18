@@ -142,7 +142,6 @@ const translations = {
                 name: "Standard",
                 badge: "⭐ MOST POPULAR",
                 desc: "For serious enthusiasts",
-                oldPrice: "$10",
                 price: "$10",
                 period: "per month",
                 earlyBird: "🎁 $5 a month for the first 12 months with Early Bird Plan",
@@ -153,10 +152,9 @@ const translations = {
             premium: {
                 name: "Premium",
                 desc: "For wellness warriors",
-                price: "$35.00",
-                oldPrice: "",
+                price: "$20",
                 period: "per month",
-                earlyBird: "🎁 $17.50 per month with Early Bird Plan",
+                earlyBird: "🎁 $10 per month with Early Bird Plan",
                 features: ["All Standard Package features", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
                 cta: "Get Early Bird Plan",
                 note: "Early Bird Plan available for the first 1,000 users only"
@@ -389,7 +387,6 @@ const translations = {
                 name: "Стандартный",
                 badge: "⭐ САМЫЙ ПОПУЛЯРНЫЙ",
                 desc: "Для серьезных энтузиастов",
-                oldPrice: "$10",
                 price: "$10",
                 period: "в месяц",
                 earlyBird: "🎁 $5 в месяц первые 12 месяцев с Early Bird планом",
@@ -400,10 +397,9 @@ const translations = {
             premium: {
                 name: "Премиум",
                 desc: "Для wellness воинов",
-                price: "$35.00",
-                oldPrice: "",
+                price: "$20",
                 period: "в месяц",
-                earlyBird: "🎁 $17.50 в месяц с Early Bird планом",
+                earlyBird: "🎁 $10 в месяц с Early Bird планом",
                 features: ["Все функции Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
                 cta: "Получить Early Bird план",
                 note: "Early Bird план доступен только для первых 1,000 пользователей"
@@ -1109,7 +1105,6 @@ export default function ZennovaLanding() {
                             <h3 className="zn-pricing-name">{t.pricing.standard.name}</h3>
                             <p className="zn-pricing-desc">{t.pricing.standard.desc}</p>
                             <div className="zn-pricing-amount">
-                                <span className="zn-price-old">{t.pricing.standard.oldPrice}</span>
                                 <span className="zn-price zn-price-green">{t.pricing.standard.price}</span>
                                 <span className="zn-price-period">{t.pricing.standard.period}</span>
                             </div>

@@ -187,7 +187,14 @@ const translations = {
                 { name: "Marco D.", location: "Vienna, Austria", time: "5h ago", text: "HRV up 23% after following AI recommendations for 3 weeks. This app actually works! 💪", likes: 189, comments: 32 },
                 { name: "Sarah L.", location: "Barcelona, Spain", time: "1d ago", text: "Booked a yoga retreat in 30 seconds. No more endless research. This is the future! 🌟", likes: 312, comments: 67 }
             ],
-            viewMore: "Tell Us Your Story"
+            viewMore: "Tell Us Your Story",
+            storyModal: {
+                title: "Share Your Story",
+                subtitle: "Share your story and we'll explain how ZenNova.App can help!",
+                email: "hello@zennova.app",
+                cta: "Send Email",
+                close: "Close"
+            }
         },
         faq: {
             label: "FAQ",
@@ -205,8 +212,7 @@ const translations = {
             title: "Ready to Navigate Your Wellness?",
             subtitle: "early adopters. Get exclusive beta access and Early Bird pricing.",
             cta: "Start Your Journey",
-            note1: "🎁 First 1,000 users: €5/month for the first 6 months (instead of €10)",
-            note2: "No credit card required now."
+            note1: "🎁 First 1,000 users: $5/month for the first 12 months (instead of $10)"
         },
         footer: {
             tagline: "Don't track life — navigate it.",
@@ -432,7 +438,14 @@ const translations = {
                 { name: "Марко Д.", location: "Вена, Австрия", time: "5ч назад", text: "HRV вырос на 23% после 3 недель следования AI рекомендациям. Это приложение реально работает! 💪", likes: 189, comments: 32 },
                 { name: "Сара Л.", location: "Барселона, Испания", time: "1д назад", text: "Забронировала йога ретрит за 30 секунд. Больше никаких бесконечных исследований. Это будущее! 🌟", likes: 312, comments: 67 }
             ],
-            viewMore: "Расскажите свою историю"
+            viewMore: "Расскажите свою историю",
+            storyModal: {
+                title: "Поделитесь своей историей",
+                subtitle: "Расскажите свою историю и мы объясним, как ZenNova.App может помочь!",
+                email: "hello@zennova.app",
+                cta: "Отправить письмо",
+                close: "Закрыть"
+            }
         },
         faq: {
             label: "Вопросы",
@@ -450,8 +463,7 @@ const translations = {
             title: "Готовы управлять своим здоровьем?",
             subtitle: "ранних пользователей. Получите эксклюзивный бета-доступ и Early Bird цены.",
             cta: "Начать путешествие",
-            note1: "🎁 Первые 1,000 пользователей: €5/месяц первые 6 месяцев (вместо €10)",
-            note2: "Карта не требуется сейчас."
+            note1: "🎁 Первые 1,000 пользователей: $5/месяц первые 12 месяцев (вместо $10)"
         },
         footer: {
             tagline: "Не отслеживай жизнь — управляй ей.",
@@ -536,6 +548,7 @@ export default function ZennovaLanding() {
     const [showDemo, setShowDemo] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+    const [showStoryModal, setShowStoryModal] = useState(false);
     const { toast } = useToast();
     
     const t = translations[lang];
@@ -1065,14 +1078,13 @@ export default function ZennovaLanding() {
                             </div>
                         ))}
                     </div>
-                    <a 
-                        href="mailto:hello@zennova.app?subject=My%20Wellness%20Story&body=Share%20your%20story%20and%20we'll%20explain%20how%20ZenNova.App%20can%20help!" 
+                    <button 
                         className="zn-btn-secondary" 
                         data-testid="button-feed-more"
-                        style={{ display: 'inline-block', textDecoration: 'none' }}
+                        onClick={() => setShowStoryModal(true)}
                     >
                         {t.feed.viewMore}
-                    </a>
+                    </button>
                 </div>
             </AnimatedSection>
 
@@ -1177,8 +1189,7 @@ export default function ZennovaLanding() {
                             {t.finalCta.cta}
                         </button>
                         <p className="zn-cta-note">
-                            {t.finalCta.note1}<br />
-                            {t.finalCta.note2}
+                            {t.finalCta.note1}
                         </p>
                     </div>
                 </div>
@@ -1318,6 +1329,32 @@ export default function ZennovaLanding() {
                                 title="ZenNova Interactive Demo"
                                 data-testid="demo-iframe"
                             />
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* STORY MODAL */}
+            {showStoryModal && (
+                <div className="zn-modal-overlay" onClick={() => setShowStoryModal(false)} data-testid="story-modal-overlay">
+                    <div className="zn-modal zn-story-modal" onClick={(e) => e.stopPropagation()}>
+                        <button className="zn-modal-close" onClick={() => setShowStoryModal(false)} data-testid="button-close-story">×</button>
+                        <div className="zn-story-content">
+                            <div className="zn-story-icon">📧</div>
+                            <h2>{t.feed.storyModal.title}</h2>
+                            <p className="zn-story-subtitle">{t.feed.storyModal.subtitle}</p>
+                            <div className="zn-story-email">
+                                <span className="zn-story-email-label">{lang === 'en' ? 'Email us at:' : 'Напишите нам:'}</span>
+                                <a href={`mailto:${t.feed.storyModal.email}?subject=${encodeURIComponent(lang === 'en' ? 'My Wellness Story' : 'Моя история')}&body=${encodeURIComponent(t.feed.storyModal.subtitle)}`} className="zn-story-email-link">
+                                    {t.feed.storyModal.email}
+                                </a>
+                            </div>
+                            <a 
+                                href={`mailto:${t.feed.storyModal.email}?subject=${encodeURIComponent(lang === 'en' ? 'My Wellness Story' : 'Моя история')}&body=${encodeURIComponent(t.feed.storyModal.subtitle)}`}
+                                className="zn-btn-primary zn-story-cta"
+                            >
+                                {t.feed.storyModal.cta}
+                            </a>
                         </div>
                     </div>
                 </div>

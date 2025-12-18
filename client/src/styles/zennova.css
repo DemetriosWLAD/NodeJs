@@ -2194,3 +2194,65 @@ html {
         margin: 0 auto;
     }
 }
+
+/* ==========================================
+   STORY MODAL
+========================================== */
+.zn-story-modal {
+    max-width: 480px;
+    text-align: center;
+}
+
+.zn-story-content {
+    padding: 20px 0;
+}
+
+.zn-story-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.zn-story-modal h2 {
+    font-size: 1.75rem;
+    margin-bottom: 16px;
+    color: var(--zn-text-dark);
+}
+
+.zn-story-subtitle {
+    font-size: 1.1rem;
+    color: var(--zn-text-gray);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.zn-story-email {
+    background: var(--zn-bg-light-green);
+    padding: 20px;
+    border-radius: var(--zn-radius);
+    margin-bottom: 24px;
+}
+
+.zn-story-email-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--zn-text-gray);
+    margin-bottom: 8px;
+}
+
+.zn-story-email-link {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--zn-primary);
+    text-decoration: none;
+}
+
+.zn-story-email-link:hover {
+    text-decoration: underline;
+}
+
+.zn-story-cta {
+    display: inline-block;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    text-decoration: none;
+}

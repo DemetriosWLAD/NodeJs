@@ -96,12 +96,12 @@ const translations = {
             title: "Privacy & Security",
             subtitle: "We take your health data seriously",
             items: [
-                { icon: "🔐", title: "End-to-End Encryption", text: "AES-256 encryption protects your data in transit and at rest" },
-                { icon: "🇪🇺", title: "GDPR & CCPA Compliant", text: "Full compliance with EU and California privacy regulations" },
-                { icon: "🚫", title: "Never Sold to Third Parties", text: "Your data is yours. We never sell, share, or monetize it" },
-                { icon: "🗑️", title: "Delete Anytime", text: "One-click data deletion. No questions asked" },
-                { icon: "👁️", title: "You Control Access", text: "Choose exactly what data to share with each service" },
-                { icon: "🏢", title: "EU-Based Servers", text: "All data stored securely in European data centers" }
+                { icon: "🔐", title: "End-to-End Encryption", text: "AES-256 encryption protects your data in transit and at rest", detail: "All your wellness data is encrypted using AES-256, the same standard used by banks and governments. Data is encrypted both during transmission (TLS 1.3) and when stored on our servers. Even our own team cannot access your unencrypted data." },
+                { icon: "🇪🇺", title: "GDPR & CCPA Compliant", text: "Full compliance with EU and California privacy regulations", detail: "We adhere to the strictest privacy regulations worldwide. This includes the EU General Data Protection Regulation (GDPR) and California Consumer Privacy Act (CCPA). You have full rights to access, correct, delete, and export your data." },
+                { icon: "🚫", title: "Never Sold to Third Parties", text: "Your data is yours. We never sell, share, or monetize it", detail: "Unlike many free apps, we don't sell your health data to advertisers, insurance companies, or data brokers. Your wellness journey is private. Our business model is based on subscriptions, not data exploitation." },
+                { icon: "🗑️", title: "Delete Anytime", text: "One-click data deletion. No questions asked", detail: "Request complete data deletion from your account settings. We'll permanently erase all your data within 30 days, including backups. No retention, no hidden copies, no questions asked." },
+                { icon: "👁️", title: "You Control Access", text: "Choose exactly what data to share with each service", detail: "Granular permission controls let you decide what data each connected service can access. Share your sleep data with one integration but not another. Revoke access anytime with a single tap." },
+                { icon: "🏢", title: "EU-Based Servers", text: "All data stored securely in European data centers", detail: "Your data never leaves the European Union. We use ISO 27001 certified data centers in Austria and Germany, ensuring the highest security standards and full GDPR compliance." }
             ],
             policyLink: "Read our Privacy Policy"
         },
@@ -142,21 +142,21 @@ const translations = {
                 name: "Standard",
                 badge: "⭐ MOST POPULAR",
                 desc: "For serious enthusiasts",
-                oldPrice: "€10",
-                price: "€5",
+                oldPrice: "$10",
+                price: "$5",
                 period: "per month",
-                earlyBird: "🎁 Early Bird: €5/month for first year!",
+                earlyBird: "🎁 $5 a month for the first 6 months",
                 features: ["Everything in Basic", "Unlimited AI consultations", "Personal route planning", "One-click booking", "Live journey support", "Share stories & photos", "Priority support 24/7"],
-                cta: "Get €5/month First Year",
+                cta: "Get $5/month for 6 Months",
                 note: "First 1,000 users only"
             },
             premium: {
                 name: "Premium",
                 desc: "For wellness warriors",
-                price: "€17.50",
-                oldPrice: "€35",
+                price: "$17.50",
+                oldPrice: "$35",
                 period: "per month",
-                earlyBird: "🎁 50% OFF for first 6 months!",
+                earlyBird: "🎁 $17.50 with Early Bird Plan",
                 features: ["Everything in Standard", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
                 cta: "Get 50% OFF for 6 months"
             },
@@ -164,7 +164,7 @@ const translations = {
         },
         community: {
             label: "Community",
-            title: "Join the Movement",
+            title: "Join the ZenNovation",
             subtitle: "Connect with wellness warriors worldwide",
             stats: [
                 { icon: "🌍", value: "47+", label: "Countries" },
@@ -188,7 +188,7 @@ const translations = {
                 { name: "Marco D.", location: "Vienna, Austria", time: "5h ago", text: "HRV up 23% after following AI recommendations for 3 weeks. This app actually works! 💪", likes: 189, comments: 32 },
                 { name: "Sarah L.", location: "Barcelona, Spain", time: "1d ago", text: "Booked a yoga retreat in 30 seconds. No more endless research. This is the future! 🌟", likes: 312, comments: 67 }
             ],
-            viewMore: "View More Stories"
+            viewMore: "Tell Us Your Story"
         },
         faq: {
             label: "FAQ",
@@ -206,7 +206,7 @@ const translations = {
             title: "Ready to Navigate Your Wellness?",
             subtitle: "early adopters. Get exclusive beta access and Early Bird pricing.",
             cta: "Start Your Journey",
-            note1: "🎁 First 1,000 users: €5/month for first year (instead of €10)",
+            note1: "🎁 First 1,000 users: €5/month for the first 6 months (instead of €10)",
             note2: "No credit card required now."
         },
         footer: {
@@ -330,12 +330,12 @@ const translations = {
             title: "Приватность и безопасность",
             subtitle: "Мы серьезно относимся к вашим данным о здоровье",
             items: [
-                { icon: "🔐", title: "Сквозное шифрование", text: "AES-256 шифрование защищает ваши данные при передаче и хранении" },
-                { icon: "🇪🇺", title: "Соответствие GDPR и CCPA", text: "Полное соответствие европейским и калифорнийским нормам приватности" },
-                { icon: "🚫", title: "Никогда не продаём", text: "Ваши данные — ваши. Мы никогда не продаём, не делимся и не монетизируем их" },
-                { icon: "🗑️", title: "Удаление в любой момент", text: "Удаление всех данных в один клик. Без вопросов" },
-                { icon: "👁️", title: "Вы контролируете доступ", text: "Выбирайте, какими именно данными делиться с каждым сервисом" },
-                { icon: "🏢", title: "Серверы в ЕС", text: "Все данные хранятся на защищённых европейских серверах" }
+                { icon: "🔐", title: "Сквозное шифрование", text: "AES-256 шифрование защищает ваши данные при передаче и хранении", detail: "Все ваши wellness данные зашифрованы с помощью AES-256 — того же стандарта, который используют банки и правительства. Данные шифруются как при передаче (TLS 1.3), так и при хранении на серверах. Даже наша команда не может получить доступ к вашим расшифрованным данным." },
+                { icon: "🇪🇺", title: "Соответствие GDPR и CCPA", text: "Полное соответствие европейским и калифорнийским нормам приватности", detail: "Мы соблюдаем самые строгие правила конфиденциальности в мире, включая GDPR (ЕС) и CCPA (Калифорния). У вас есть полные права на доступ, исправление, удаление и экспорт ваших данных." },
+                { icon: "🚫", title: "Никогда не продаём", text: "Ваши данные — ваши. Мы никогда не продаём, не делимся и не монетизируем их", detail: "В отличие от многих бесплатных приложений, мы не продаём ваши данные о здоровье рекламодателям, страховым компаниям или брокерам данных. Ваш wellness путь конфиденциален. Наша бизнес-модель основана на подписках, а не на эксплуатации данных." },
+                { icon: "🗑️", title: "Удаление в любой момент", text: "Удаление всех данных в один клик. Без вопросов", detail: "Запросите полное удаление данных в настройках аккаунта. Мы навсегда удалим все ваши данные в течение 30 дней, включая резервные копии. Никакого хранения, никаких скрытых копий, никаких вопросов." },
+                { icon: "👁️", title: "Вы контролируете доступ", text: "Выбирайте, какими именно данными делиться с каждым сервисом", detail: "Детальные настройки разрешений позволяют вам решать, какие данные может получить каждый подключённый сервис. Делитесь данными сна с одной интеграцией, но не с другой. Отзывайте доступ в любой момент одним нажатием." },
+                { icon: "🏢", title: "Серверы в ЕС", text: "Все данные хранятся на защищённых европейских серверах", detail: "Ваши данные никогда не покидают Европейский Союз. Мы используем сертифицированные по ISO 27001 дата-центры в Австрии и Германии, обеспечивая высочайшие стандарты безопасности и полное соответствие GDPR." }
             ],
             policyLink: "Читать Политику конфиденциальности"
         },
@@ -376,21 +376,21 @@ const translations = {
                 name: "Стандартный",
                 badge: "⭐ САМЫЙ ПОПУЛЯРНЫЙ",
                 desc: "Для серьезных энтузиастов",
-                oldPrice: "€10",
-                price: "€5",
+                oldPrice: "$10",
+                price: "$5",
                 period: "в месяц",
-                earlyBird: "🎁 Early Bird: €5/месяц первый год!",
+                earlyBird: "🎁 $5 в месяц первые 6 месяцев",
                 features: ["Все из Базового", "Безлимитные AI консультации", "Персональное планирование", "Бронирование в 1 клик", "Поддержка во время путешествия", "Делитесь историями и фото", "Приоритетная поддержка 24/7"],
-                cta: "€5/месяц первый год",
+                cta: "$5/месяц на 6 месяцев",
                 note: "Только для первых 1,000 пользователей"
             },
             premium: {
                 name: "Премиум",
                 desc: "Для wellness воинов",
-                price: "€17.50",
-                oldPrice: "€35",
+                price: "$17.50",
+                oldPrice: "$35",
                 period: "в месяц",
-                earlyBird: "🎁 Скидка 50% первые 6 месяцев!",
+                earlyBird: "🎁 $17.50 с Early Bird планом",
                 features: ["Все из Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
                 cta: "Скидка 50% на 6 месяцев"
             },
@@ -398,7 +398,7 @@ const translations = {
         },
         community: {
             label: "Сообщество",
-            title: "Присоединяйтесь к движению",
+            title: "Присоединяйтесь к ZenNovation",
             subtitle: "Общайтесь с wellness энтузиастами по всему миру",
             stats: [
                 { icon: "🌍", value: "47+", label: "Стран" },
@@ -422,7 +422,7 @@ const translations = {
                 { name: "Марко Д.", location: "Вена, Австрия", time: "5ч назад", text: "HRV вырос на 23% после 3 недель следования AI рекомендациям. Это приложение реально работает! 💪", likes: 189, comments: 32 },
                 { name: "Сара Л.", location: "Барселона, Испания", time: "1д назад", text: "Забронировала йога ретрит за 30 секунд. Больше никаких бесконечных исследований. Это будущее! 🌟", likes: 312, comments: 67 }
             ],
-            viewMore: "Смотреть больше историй"
+            viewMore: "Расскажите свою историю"
         },
         faq: {
             label: "Вопросы",
@@ -440,7 +440,7 @@ const translations = {
             title: "Готовы управлять своим здоровьем?",
             subtitle: "ранних пользователей. Получите эксклюзивный бета-доступ и Early Bird цены.",
             cta: "Начать путешествие",
-            note1: "🎁 Первые 1,000 пользователей: €5/месяц первый год (вместо €10)",
+            note1: "🎁 Первые 1,000 пользователей: €5/месяц первые 6 месяцев (вместо €10)",
             note2: "Карта не требуется сейчас."
         },
         footer: {
@@ -509,6 +509,7 @@ export default function ZennovaLanding() {
     const [waitlistCount, setWaitlistCount] = useState(1247);
     const [formState, setFormState] = useState<'idle' | 'loading' | 'success'>('idle');
     const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
+    const [expandedPrivacy, setExpandedPrivacy] = useState<number | null>(null);
     const [lang, setLang] = useState<Language>('en');
     const [showDemo, setShowDemo] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -631,11 +632,11 @@ export default function ZennovaLanding() {
                         {t.hero.subtitle}
                     </p>
                     <div className="zn-hero-ctas">
-                        <button className="zn-btn-primary" onClick={() => openSignup('none')} data-testid="button-hero-cta">
-                            {t.hero.cta}
-                        </button>
                         <button className="zn-btn-secondary" onClick={() => setShowDemo(true)} data-testid="button-hero-demo">
                             {t.hero.demo}
+                        </button>
+                        <button className="zn-btn-primary" onClick={() => scrollToSection('pricing')} data-testid="button-hero-cta">
+                            {t.hero.cta}
                         </button>
                     </div>
                     <div className="zn-trust-bar" data-testid="trust-bar">
@@ -836,16 +837,32 @@ export default function ZennovaLanding() {
                     </div>
                     <div className="zn-privacy-grid">
                         {t.privacy.items.map((item, i) => (
-                            <div className="zn-privacy-item" key={i} data-testid={`privacy-item-${i}`}>
+                            <div 
+                                className={`zn-privacy-item ${expandedPrivacy === i ? 'zn-privacy-expanded' : ''}`} 
+                                key={i} 
+                                data-testid={`privacy-item-${i}`}
+                                onClick={() => setExpandedPrivacy(expandedPrivacy === i ? null : i)}
+                                style={{ cursor: 'pointer' }}
+                            >
                                 <div className="zn-privacy-icon">{item.icon}</div>
                                 <div>
-                                    <h4>{item.title}</h4>
+                                    <h4 style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                                        {item.title}
+                                        <span style={{ marginLeft: '8px', fontSize: '0.9rem', color: 'var(--zn-primary)' }}>
+                                            {expandedPrivacy === i ? '−' : '+'}
+                                        </span>
+                                    </h4>
                                     <p>{item.text}</p>
+                                    {expandedPrivacy === i && (
+                                        <p style={{ marginTop: '12px', fontSize: '0.9rem', color: 'var(--zn-text-gray)', lineHeight: '1.6', borderTop: '1px solid var(--zn-border)', paddingTop: '12px' }}>
+                                            {item.detail}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         ))}
                     </div>
-                    <a href="https://zennova.app/privacy" target="_blank" className="zn-privacy-link" data-testid="privacy-policy-link">
+                    <a href="/privacy" className="zn-privacy-link" data-testid="privacy-policy-link">
                         {t.privacy.policyLink} →
                     </a>
                 </div>
@@ -960,9 +977,14 @@ export default function ZennovaLanding() {
                             </div>
                         ))}
                     </div>
-                    <button className="zn-btn-secondary" onClick={() => openSignup('none')} data-testid="button-feed-more">
+                    <a 
+                        href="mailto:hello@zennova.app?subject=My%20Wellness%20Story&body=Share%20your%20story%20and%20we'll%20explain%20how%20ZenNova.App%20can%20help!" 
+                        className="zn-btn-secondary" 
+                        data-testid="button-feed-more"
+                        style={{ display: 'inline-block', textDecoration: 'none' }}
+                    >
                         {t.feed.viewMore}
-                    </button>
+                    </a>
                 </div>
             </AnimatedSection>
 

@@ -15,7 +15,7 @@ export default function Compliance() {
                 <div className="zn-container">
                     <article style={{ maxWidth: '800px', margin: '0 auto' }}>
                         <h1 style={{ fontSize: '2.5rem', marginBottom: '16px', color: 'var(--zn-text-dark)' }}>GDPR & EU AI Act Compliance</h1>
-                        <p style={{ color: 'var(--zn-text-gray)', marginBottom: '40px' }}>Last updated: December 2024</p>
+                        <p style={{ color: 'var(--zn-text-gray)', marginBottom: '40px' }}>Last updated: December 2025</p>
 
                         <section style={{ marginBottom: '48px' }}>
                             <h2 style={{ fontSize: '1.8rem', marginBottom: '24px', color: 'var(--zn-primary)' }}>GDPR Compliance</h2>

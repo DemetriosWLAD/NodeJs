@@ -232,7 +232,18 @@ export default function ZennovaLanding() {
             </div>
 
             {/* SECTION 1: HERO */}
-            <section className="zn-hero" id="hero" data-testid="section-hero">
+            <section 
+                className="zn-hero" 
+                id="hero" 
+                data-testid="section-hero"
+                style={{
+                    height: '70vh',
+                    maxHeight: '70vh',
+                    minHeight: '500px',
+                    flexGrow: 0,
+                    flexShrink: 0
+                }}
+            >
                 <div className="zn-hero-content">
                     <div className="zn-hero-badge" data-testid="hero-badge">
                         <span className="zn-pulse"></span>

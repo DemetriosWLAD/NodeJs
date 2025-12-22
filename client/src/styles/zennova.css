@@ -130,17 +130,16 @@ html {
    HERO SECTION
 ========================================== */
 .zn-hero {
-    min-height: 100vh;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    gap: 48px;
     align-items: center;
-    padding: 120px 48px 80px;
+    padding: clamp(80px, 6vw, 100px) clamp(24px, 4vw, 48px) clamp(48px, 4vw, 64px);
     max-width: 1400px;
     margin: 0 auto;
     background: var(--zn-bg-dark);
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .zn-hero::before {
@@ -1389,7 +1388,7 @@ html {
     .zn-hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding: 120px 24px 80px;
+        padding: 80px 24px 48px;
     }
 
     .zn-hero-content {

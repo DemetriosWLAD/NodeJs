@@ -28,6 +28,7 @@ app.use(helmet({
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https:", "blob:"],
       scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+      scriptSrcAttr: ["'unsafe-inline'"],
       connectSrc: ["'self'", "https:", "wss:"],
       frameSrc: ["'self'"],
       frameAncestors: ["'self'"],

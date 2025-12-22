@@ -6,7 +6,13 @@ ZenNova is an AI-powered wellness navigation platform designed to replace multip
 
 The project follows a monorepo structure with a React/Vite frontend, Express.js backend, and PostgreSQL database using Drizzle ORM for schema management.
 
-## Recent Changes (December 15, 2025)
+## Recent Changes (December 22, 2025)
+
+- **CSP Fix**: Fixed Content-Security-Policy to allow inline onclick handlers in demo.html by adding `script-src-attr 'unsafe-inline'` directive
+- **Demo Restoration**: Restored working demo from commit cdc512d with EN/RU language switching, screen navigation, and pricing plans
+- **Language Support**: Reduced to 2 languages only (EN/RU) - removed DE/FR
+
+## Changes (December 15, 2025)
 
 - **Bilingual Support**: Added EN/RU language toggle in header with full translation system
 - **Interactive Demo**: Integrated full interactive demo from uploaded HTML file, accessible via phone mockup click

@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #8B5CF6 0%, #8B5CF6 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -76,7 +76,7 @@
         }
 
         .lang-btn.active {
-            background: #00C896;
+            background: #00A878;
             color: white;
         }
 
@@ -125,7 +125,7 @@
         .hero-video {
             width: 100%;
             height: 300px;
-            background: linear-gradient(135deg, #00C896 0%, #00C896 100%);
+            background: linear-gradient(135deg, #00A878 0%, #4ECDC4 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -147,7 +147,7 @@
         .logo {
             font-size: 32px;
             font-weight: 800;
-            color: #00C896;
+            color: #00A878;
             text-align: center;
             margin-bottom: 16px;
         }
@@ -233,7 +233,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #00C896 0%, #00C896 100%);
+            background: linear-gradient(135deg, #00A878 0%, #4ECDC4 100%);
             color: white;
         }
 
@@ -244,8 +244,8 @@
 
         .btn-secondary {
             background: white;
-            color: #00C896;
-            border: 2px solid #00C896;
+            color: #00A878;
+            border: 2px solid #00A878;
         }
 
         .btn-small {
@@ -278,7 +278,7 @@
         }
 
         .path-card:hover {
-            border-color: #00C896;
+            border-color: #00A878;
             box-shadow: 0 8px 24px rgba(0,168,120,0.15);
             transform: translateY(-4px);
         }
@@ -317,7 +317,7 @@
             content: "✓";
             position: absolute;
             left: 0;
-            color: #00C896;
+            color: #00A878;
             font-weight: bold;
         }
 
@@ -339,11 +339,11 @@
         }
 
         .device-btn:hover {
-            border-color: #00C896;
+            border-color: #00A878;
         }
 
         .device-btn.connected {
-            border-color: #00C896;
+            border-color: #00A878;
             background: #F0FFF8;
         }
 
@@ -361,12 +361,12 @@
 
         .device-status {
             font-size: 11px;
-            color: #00C896;
+            color: #00A878;
             font-weight: 600;
         }
 
         .wellness-card {
-            background: linear-gradient(135deg, #8B5CF6 0%, #8B5CF6 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 20px;
             padding: 24px;
             color: white;
@@ -473,7 +473,7 @@
         }
 
         .goal-card:hover, .goal-card.selected {
-            border-color: #00C896;
+            border-color: #00A878;
             background: #F0FFF8;
             transform: translateY(-4px);
         }
@@ -505,7 +505,7 @@
         }
 
         .pricing-card.popular {
-            border-color: #00C896;
+            border-color: #FFD700;
             box-shadow: 0 8px 24px rgba(255,215,0,0.2);
         }
 
@@ -523,7 +523,7 @@
         }
 
         .popular-badge {
-            background: #00C896;
+            background: #FFD700;
             color: #2C3E50;
             font-size: 11px;
             font-weight: 600;
@@ -534,7 +534,7 @@
         .pricing-price {
             font-size: 32px;
             font-weight: 800;
-            color: #00C896;
+            color: #00A878;
             margin-bottom: 8px;
         }
 
@@ -553,9 +553,9 @@
             transform: translateY(-2px);
         }
 
-        .zmap-card.today {
-            border-color: #8B5CF6;
-            background: #F0FFF8;
+        .zmap-card.urgent {
+            border-color: #FF6B6B;
+            background: #FFF5F5;
         }
 
         .zmap-header {
@@ -577,7 +577,7 @@
         }
 
         .priority-badge {
-            background: #8B5CF6;
+            background: #FF6B6B;
             color: white;
             font-size: 11px;
             font-weight: 600;
@@ -618,13 +618,13 @@
         .booking-price {
             font-size: 18px;
             font-weight: 700;
-            color: #00C896;
+            color: #00A878;
             margin: 8px 0;
         }
 
         .match-badge {
             display: inline-block;
-            background: #00C896;
+            background: #FFD700;
             color: #2C3E50;
             font-size: 11px;
             font-weight: 600;
@@ -634,11 +634,12 @@
         }
 
         .alert-box {
-            background: #F0FFF8;
-            border: 2px solid #00C896;
+            background: #FFF5F5;
+            border: 2px solid #FF6B6B;
             border-radius: 16px;
             padding: 20px;
             margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
         }
 
         .alert-header {
@@ -655,7 +656,7 @@
         .alert-title {
             font-size: 18px;
             font-weight: 700;
-            color: #8B5CF6;
+            color: #FF6B6B;
         }
 
         .alert-text {
@@ -679,7 +680,7 @@
             width: 60px;
             height: 60px;
             border: 4px solid #E8E8E8;
-            border-top-color: #00C896;
+            border-top-color: #00A878;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-bottom: 24px;
@@ -699,7 +700,7 @@
         }
 
         .loading-step.complete {
-            color: #00C896;
+            color: #00A878;
         }
 
         .loading-step::before {
@@ -710,7 +711,7 @@
 
         .loading-step.complete::before {
             content: "✓";
-            color: #00C896;
+            color: #00A878;
         }
 
         .nav-buttons {
@@ -750,13 +751,13 @@
 
         .header-icon {
             font-size: 24px;
-            color: #00C896;
+            color: #00A878;
             cursor: pointer;
         }
 
         .info-box {
             background: #F0F8FF;
-            border-left: 4px solid #00C896;
+            border-left: 4px solid #00A878;
             padding: 16px;
             margin: 16px 0;
             border-radius: 8px;
@@ -860,8 +861,8 @@
         }
 
         .upgrade-box {
-            background: #FAF8F5;
-            border: 2px solid #00C896;
+            background: #FFF9E6;
+            border: 2px solid #FFD700;
             border-radius: 16px;
             padding: 24px;
             margin: 20px 0;
@@ -929,13 +930,13 @@
 
         .venue-rating {
             font-size: 12px;
-            color: #00C896;
+            color: #FFD700;
         }
 
         .venue-price {
             font-size: 20px;
             font-weight: 700;
-            color: #00C896;
+            color: #00A878;
             text-align: right;
         }
 
@@ -948,7 +949,7 @@
 
         .tag {
             background: #F0F8FF;
-            color: #00C896;
+            color: #00A878;
             font-size: 11px;
             padding: 4px 8px;
             border-radius: 4px;
@@ -957,7 +958,7 @@
         .external-link {
             display: inline-flex;
             align-items: center;
-            color: #00C896;
+            color: #00A878;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
@@ -1005,7 +1006,7 @@
         .service-price {
             font-size: 16px;
             font-weight: 700;
-            color: #00C896;
+            color: #00A878;
         }
 
         .form-group {
@@ -1032,7 +1033,7 @@
 
         .form-input:focus, .form-textarea:focus, .form-select:focus {
             outline: none;
-            border-color: #00C896;
+            border-color: #00A878;
         }
 
         .form-textarea {
@@ -1084,11 +1085,11 @@
         }
 
         .transport-option:hover {
-            border-color: #00C896;
+            border-color: #00A878;
         }
 
         .transport-option.selected {
-            border-color: #00C896;
+            border-color: #00A878;
             background: #F0FFF8;
         }
 
@@ -1108,7 +1109,7 @@
         .transport-price {
             font-size: 18px;
             font-weight: 700;
-            color: #00C896;
+            color: #00A878;
         }
 
         .transport-details {
@@ -1137,7 +1138,7 @@
         }
 
         .tab-btn.active {
-            color: #00C896;
+            color: #00A878;
         }
 
         .tab-btn.active::after {
@@ -1147,7 +1148,7 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: #00C896;
+            background: #00A878;
         }
 
         .tab-content {
@@ -1213,7 +1214,7 @@
         .checkbox-price {
             font-size: 14px;
             font-weight: 600;
-            color: #00C896;
+            color: #00A878;
         }
 
         .radio-group {
@@ -1233,11 +1234,11 @@
         }
 
         .radio-item:hover {
-            border-color: #00C896;
+            border-color: #00A878;
         }
 
         .radio-item.selected {
-            border-color: #00C896;
+            border-color: #00A878;
             background: #F0FFF8;
         }
 
@@ -1248,42 +1249,9 @@
             cursor: pointer;
         }
 
-        .checkbox-group {
-            margin: 16px 0;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            padding: 12px;
-            background: white;
-            border: 2px solid #E8E8E8;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .checkbox-item:hover {
-            border-color: #00C896;
-        }
-
-        .checkbox-item.selected {
-            border-color: #00C896;
-            background: #F0FFF8;
-        }
-
-        .checkbox-item input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            margin-right: 12px;
-            cursor: pointer;
-            accent-color: #00C896;
-        }
-
         .diagnosis-card {
-            background: #FAF8F5;
-            border-left: 4px solid #00C896;
+            background: #FFF9E6;
+            border-left: 4px solid #FFD700;
             border-radius: 12px;
             padding: 20px;
             margin: 20px 0;
@@ -1345,11 +1313,11 @@
         }
 
         .metric-change.negative {
-            color: #8B5CF6;
+            color: #FF6B6B;
         }
 
         .metric-change.positive {
-            color: #00C896;
+            color: #00A878;
         }
     </style>
 </head>
@@ -1366,39 +1334,29 @@
             <div class="hero-video"></div>
             <div class="content scrollable">
                 <div class="logo">ZenNova</div>
-                <h1 class="lang" data-en="Your Wellness OS 🌟" data-ru="Ваша Wellness OS 🌟">Your Wellness OS 🌟</h1>
-                <p class="subtitle lang" data-en="One platform. Reads your body. Decides what you need. Books it." data-ru="Одна платформа. Читает тело. Решает что нужно. Бронирует.">One platform. Reads your body. Decides what you need. Books it.</p>
+                <h1 class="lang" data-en="Welcome to ZenNova 🌟" data-ru="Добро пожаловать в ZenNova 🌟">Welcome to ZenNova 🌟</h1>
+                <p class="subtitle lang" data-en="Your AI-powered wellness companion" data-ru="Ваш AI-помощник для здоровья">Your AI-powered wellness companion</p>
                 
-                <div style="background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(0,200,150,0.1)); border-left: 4px solid #8B5CF6; padding: 12px 16px; border-radius: 12px; margin: 16px 0;">
-                    <p style="font-size: 14px; color: #2C3E50; margin: 0;">
-                        <span class="lang" 
-                            data-en="Not another tracker. Not another booking site. ZenNova replaces 10+ apps with one intelligent hub."
-                            data-ru="Не очередной трекер. Не очередной сайт. ZenNova заменяет 10+ приложений одним умным хабом.">
-                            Not another tracker. Not another booking site. ZenNova replaces 10+ apps with one intelligent hub.
-                        </span>
-                    </p>
-                </div>
-
                 <div class="features">
                     <div class="feature">
                         <div class="feature-icon">🧬</div>
                         <div class="feature-text">
-                            <strong class="lang" data-en="AI reads your signals" data-ru="AI читает сигналы">AI reads your signals</strong>
-                            <span class="lang" data-en=" → tells you WHAT to do" data-ru=" → говорит ЧТО делать"> → tells you WHAT to do</span>
+                            <strong class="lang" data-en="Smart recommendations" data-ru="Умные рекомендации">Smart recommendations</strong>
+                            <span class="lang" data-en=" based on YOUR data" data-ru=" на основе ВАШИХ данных"> based on YOUR data</span>
                         </div>
                     </div>
                     <div class="feature">
                         <div class="feature-icon">🗺️</div>
                         <div class="feature-text">
-                            <strong class="lang" data-en="3 focused routes" data-ru="3 точных маршрута">3 focused routes</strong>
-                            <span class="lang" data-en=" — not 100+ listings" data-ru=" — не 100+ вариантов"> — not 100+ listings</span>
+                            <strong class="lang" data-en="Ready-to-book" data-ru="Готовые к бронированию">Ready-to-book</strong>
+                            <span class="lang" data-en=" wellness experiences" data-ru=" wellness-программы"> wellness experiences</span>
                         </div>
                     </div>
                     <div class="feature">
                         <div class="feature-icon">⚡</div>
                         <div class="feature-text">
-                            <strong class="lang" data-en="Book in 30 seconds" data-ru="Бронь за 30 секунд">Book in 30 seconds</strong>
-                            <span class="lang" data-en=" — retreat + flights + hotel" data-ru=" — ретрит + билеты + отель"> — retreat + flights + hotel</span>
+                            <strong class="lang" data-en="From quick resets" data-ru="От быстрых перезагрузок">From quick resets</strong>
+                            <span class="lang" data-en=" to life-changing retreats" data-ru=" до трансформационных ретритов"> to life-changing retreats</span>
                         </div>
                     </div>
                 </div>
@@ -1417,84 +1375,35 @@
             </div>
         </div>
 
-        <!-- Screen 2: Quick Diagnostic -->
+        <!-- Screen 2: Choose Path -->
         <div class="screen" id="screen2">
             <div class="header">
-                <div class="header-title lang" data-en="Quick Check-In" data-ru="Быстрая диагностика">Quick Check-In</div>
+                <div class="header-title lang" data-en="Choose Your Path" data-ru="Выберите путь">Choose Your Path</div>
             </div>
             <div class="content scrollable">
-                <h2 class="lang" data-en="Let's find your perfect route" data-ru="Найдем ваш идеальный маршрут">Let's find your perfect route</h2>
-                <p class="subtitle lang" data-en="Answer 2 quick questions — we'll show you 3 focused options, not 100+ listings" data-ru="Ответьте на 2 вопроса — покажем 3 точных варианта, а не 100+ списков">Answer 2 quick questions — we'll show you 3 focused options, not 100+ listings</p>
-                
-                <div style="margin: 24px 0;">
-                    <h4 style="margin-bottom: 16px;" class="lang" data-en="What's your timeline?" data-ru="Какой у вас тайминг?">What's your timeline?</h4>
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <div class="path-card" onclick="selectMood('actnow')" style="padding: 16px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="font-size: 28px;">⚡</span>
-                                <div>
-                                    <div style="font-weight: 600;" class="lang" data-en="Act Now!" data-ru="Прямо сейчас!">Act Now!</div>
-                                    <div style="font-size: 13px; color: #7F8C8D;" class="lang" data-en="I need a solution today or this week" data-ru="Мне нужно решение сегодня или на этой неделе">I need a solution today or this week</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="path-card" onclick="selectMood('takeabreak')" style="padding: 16px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="font-size: 28px;">🌿</span>
-                                <div>
-                                    <div style="font-weight: 600;" class="lang" data-en="Take a Break" data-ru="Сделай паузу">Take a Break</div>
-                                    <div style="font-size: 13px; color: #7F8C8D;" class="lang" data-en="Planning for the next 2-4 weeks" data-ru="Планирую на ближайшие 2-4 недели">Planning for the next 2-4 weeks</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="path-card" onclick="selectMood('goforit')" style="padding: 16px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="font-size: 28px;">✨</span>
-                                <div>
-                                    <div style="font-weight: 600;" class="lang" data-en="Go for it, you deserve it!" data-ru="Давай, ты этого заслуживаешь!">Go for it, you deserve it!</div>
-                                    <div style="font-size: 13px; color: #7F8C8D;" class="lang" data-en="Looking for a bigger journey ahead" data-ru="Ищу большое путешествие впереди">Looking for a bigger journey ahead</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-top: 20px;">
-                    <p style="font-size: 13px; color: #00C896; font-weight: 600; margin: 0;">
-                        🎯 <span class="lang" data-en="Based on your answer, we'll show you exactly 3 routes — not a catalog, but a decision." data-ru="На основе ответа покажем ровно 3 маршрута — не каталог, а решение.">Based on your answer, we'll show you exactly 3 routes — not a catalog, but a decision.</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Screen 2b: Choose Path (after diagnostic) -->
-        <div class="screen" id="screen2b">
-            <div class="header">
-                <div class="header-title lang" data-en="Personalization Level" data-ru="Уровень персонализации">Personalization Level</div>
-            </div>
-            <div class="content scrollable">
-                <h2 class="lang" data-en="How deep should we personalize?" data-ru="Насколько глубокой должна быть персонализация?">How deep should we personalize?</h2>
+                <h2 class="lang" data-en="How would you like to use ZenNova?" data-ru="Как вы хотите использовать ZenNova?">How would you like to use ZenNova?</h2>
                 
                 <div class="path-cards">
                     <div class="path-card" onclick="selectPath('personal')">
                         <div class="path-card-header">
                             <div class="path-icon">🧬</div>
                             <div>
-                                <div class="path-title lang" data-en="Deep Personalization" data-ru="Глубокая персонализация">Deep Personalization</div>
-                                <div style="font-size: 12px; color: #00C896; font-weight: 600;">✨ <span class="lang" data-en="RECOMMENDED" data-ru="РЕКОМЕНДУЕМ">RECOMMENDED</span></div>
+                                <div class="path-title lang" data-en="My Personal Path" data-ru="Мой личный путь">My Personal Path</div>
+                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Personalized journey" data-ru="Персональный маршрут">Personalized journey</div>
                             </div>
                         </div>
                         
                         <p style="font-size: 14px; margin: 12px 0;" class="lang" 
-                            data-en="Connect wearables → AI reads your body → Get 3 perfect-match routes" 
-                            data-ru="Подключите устройства → AI читает тело → Получите 3 идеальных маршрута">
-                            Connect wearables → AI reads your body → Get 3 perfect-match routes
+                            data-en="Connect your wearables → Get your Personal Wellness ID → Receive smart recommendations" 
+                            data-ru="Подключите устройства → Получите ID → Получайте умные рекомендации">
+                            Connect your wearables → Get your Personal Wellness ID → Receive smart recommendations
                         </p>
                         
                         <ul class="checkmark-list">
-                            <li class="lang" data-en="AI explains WHY each route fits you" data-ru="AI объясняет ПОЧЕМУ каждый маршрут вам подходит">AI explains WHY each route fits you</li>
-                            <li class="lang" data-en="3-5 focused options, not 100+ listings" data-ru="3-5 точных вариантов, не 100+ списков">3-5 focused options, not 100+ listings</li>
-                            <li class="lang" data-en="Decision made easy — just pick and book" data-ru="Решение упрощено — выберите и забронируйте">Decision made easy — just pick and book</li>
+                            <li class="lang" data-en="Personal Wellness ID" data-ru="Персональный Wellness ID">Personal Wellness ID</li>
+                            <li class="lang" data-en="Auto-updating data" data-ru="Автообновление данных">Auto-updating data</li>
+                            <li class="lang" data-en="Smart wellness maps" data-ru="Умные карты здоровья">Smart wellness maps</li>
+                            <li class="lang" data-en="5 focused options" data-ru="5 точных опций">5 focused options</li>
                         </ul>
                     </div>
 
@@ -1502,20 +1411,21 @@
                         <div class="path-card-header">
                             <div class="path-icon">📋</div>
                             <div>
-                                <div class="path-title lang" data-en="Browse Myself" data-ru="Смотрю сам">Browse Myself</div>
-                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Traditional catalog" data-ru="Традиционный каталог">Traditional catalog</div>
+                                <div class="path-title lang" data-en="Standard Path" data-ru="Стандартный путь">Standard Path</div>
+                                <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="General wellness" data-ru="Общий wellness">General wellness</div>
                             </div>
                         </div>
                         
                         <p style="font-size: 14px; margin: 12px 0;" class="lang" 
-                            data-en="Browse 100+ options, apply filters, compare yourself" 
-                            data-ru="Просматривайте 100+ вариантов, применяйте фильтры, сравнивайте сами">
-                            Browse 100+ options, apply filters, compare yourself
+                            data-en="Simple profile → Browse 100+ options yourself" 
+                            data-ru="Простой профиль → Просматривайте 100+ вариантов">
+                            Simple profile → Browse 100+ options yourself
                         </p>
                         
                         <ul class="checkmark-list">
-                            <li class="lang" data-en="No data sharing required" data-ru="Без передачи данных">No data sharing required</li>
-                            <li class="lang" data-en="Manual selection process" data-ru="Ручной процесс выбора">Manual selection process</li>
+                            <li class="lang" data-en="No data sharing" data-ru="Без обмена данными">No data sharing</li>
+                            <li class="lang" data-en="Simple setup" data-ru="Простая настройка">Simple setup</li>
+                            <li class="lang" data-en="Wide selection" data-ru="Широкий выбор">Wide selection</li>
                         </ul>
                     </div>
                 </div>
@@ -1569,22 +1479,12 @@
                     </div>
                 </div>
 
-                <div class="info-box" style="margin-top: 24px; border: 2px solid #00C896; background: #F0FFF8;">
-                    <div class="info-box-title lang" data-en="🔒 Your Data, Your Control" data-ru="🔒 Ваши данные под вашим контролем">🔒 Your Data, Your Control</div>
-                    <div class="info-box-text" style="margin-bottom: 12px;">
-                        <span class="lang" 
-                            data-en="We only read wellness metrics (sleep, activity, heart rate) to personalize your recommendations. We never access messages, contacts, or location." 
-                            data-ru="Мы читаем только wellness-метрики (сон, активность, пульс) для персонализации рекомендаций. Мы никогда не получаем доступ к сообщениям, контактам или геолокации.">
-                            We only read wellness metrics (sleep, activity, heart rate) to personalize your recommendations. We never access messages, contacts, or location.
-                        </span>
-                    </div>
+                <div class="info-box" style="margin-top: 24px;">
+                    <div class="info-box-title lang" data-en="🔒 Your Privacy" data-ru="🔒 Ваша приватность">🔒 Your Privacy</div>
                     <div class="info-box-text lang" 
-                        data-en="✓ End-to-end encrypted<br>✓ GDPR & CCPA compliant<br>✓ You control what we see<br>✓ Delete all data anytime<br>✓ Never sold to third parties" 
-                        data-ru="✓ Сквозное шифрование<br>✓ Соответствие GDPR и CCPA<br>✓ Вы контролируете доступ<br>✓ Удалить все данные в любой момент<br>✓ Никогда не продаём третьим лицам">
-                        ✓ End-to-end encrypted<br>✓ GDPR & CCPA compliant<br>✓ You control what we see<br>✓ Delete all data anytime<br>✓ Never sold to third parties
-                    </div>
-                    <div style="margin-top: 12px; font-size: 12px; color: #8B5CF6;">
-                        <a href="https://zennova.app/privacy" target="_blank" style="color: #8B5CF6; text-decoration: underline;" class="lang" data-en="Read our Privacy Policy →" data-ru="Читать Политику конфиденциальности →">Read our Privacy Policy →</a>
+                        data-en="• End-to-end encrypted<br>• GDPR compliant<br>• You control access<br>• Delete anytime" 
+                        data-ru="• Сквозное шифрование<br>• Соответствие GDPR<br>• Вы контролируете доступ<br>• Удалить в любой момент">
+                        • End-to-end encrypted<br>• GDPR compliant<br>• You control access<br>• Delete anytime
                     </div>
                 </div>
 
@@ -1636,16 +1536,6 @@
                     <h1 class="lang" data-en="Your Personal Wellness ID is Ready!" data-ru="Ваш Wellness ID готов!">Your Personal Wellness ID is Ready!</h1>
                 </div>
 
-                <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-bottom: 20px; border-left: 4px solid #00C896;">
-                    <div style="font-size: 14px; color: #5A6C7D; line-height: 1.5;">
-                        <span class="lang" 
-                            data-en="Your Wellness ID is a unified profile that combines data from all your connected devices to give you personalized wellness recommendations in one place." 
-                            data-ru="Ваш Wellness ID — это единый профиль, объединяющий данные со всех подключённых устройств для персонализированных рекомендаций в одном месте.">
-                            Your Wellness ID is a unified profile that combines data from all your connected devices to give you personalized wellness recommendations in one place.
-                        </span>
-                    </div>
-                </div>
-
                 <div class="wellness-card">
                     <div class="wellness-header">
                         <div class="wellness-title lang" data-en="PERSONAL WELLNESS ID" data-ru="ПЕРСОНАЛЬНЫЙ WELLNESS ID">PERSONAL WELLNESS ID</div>
@@ -1692,7 +1582,7 @@
                             <span class="lang" data-en="Your Wellness Type:" data-ru="Ваш тип:">Your Wellness Type:</span>
                         </div>
                         <div style="font-size: 16px; font-weight: 700;">
-                            🔥 <span class="lang" data-en="Active Professional — Active Lifestyle" data-ru="Активный профессионал — Активный образ жизни">Active Professional — Active Lifestyle</span>
+                            🔥 <span class="lang" data-en="Active Professional — Burnout Risk" data-ru="Активный профессионал — Риск выгорания">Active Professional — Burnout Risk</span>
                         </div>
                     </div>
                 </div>
@@ -1709,8 +1599,8 @@
                 <div class="header-title lang" data-en="Your Goals" data-ru="Ваши цели">Your Goals</div>
             </div>
             <div class="content scrollable">
-                <h2 class="lang" data-en="Choose Your Goals" data-ru="Выберите ваши цели">Choose Your Goals</h2>
-                <p class="lang" data-en="You can select one, several, or all that resonate with you" data-ru="Выберите одну, несколько или все, которые вам подходят">You can select one, several, or all that resonate with you</p>
+                <h2 class="lang" data-en="What Are Your Goals?" data-ru="Каковы ваши цели?">What Are Your Goals?</h2>
+                <p class="lang" data-en="Select 1-3 priorities" data-ru="Выберите 1-3 приоритета">Select 1-3 priorities</p>
                 
                 <div class="goal-grid">
                     <div class="goal-card" onclick="toggleGoal(this)">
@@ -1719,7 +1609,7 @@
                     </div>
                     <div class="goal-card" onclick="toggleGoal(this)">
                         <div class="goal-emoji">🔥</div>
-                        <div class="goal-title lang" data-en="Recharge Energy" data-ru="Восполнить энергию">Recharge Energy</div>
+                        <div class="goal-title lang" data-en="Overcome Burnout" data-ru="Преодолеть выгорание">Overcome Burnout</div>
                     </div>
                     <div class="goal-card" onclick="toggleGoal(this)">
                         <div class="goal-emoji">💪</div>
@@ -1740,7 +1630,8 @@
                 </div>
 
                 <div style="margin: 24px 0; text-align: center; font-size: 14px; color: #7F8C8D;">
-                    <span class="lang" data-en="Selected:" data-ru="Выбрано:">Selected:</span> <strong id="goalCount">0</strong>
+                    <span class="lang" data-en="Selected:" data-ru="Выбрано:">Selected:</span> <strong id="goalCount">0</strong> 
+                    <span class="lang" data-en="of 3" data-ru="из 3">of 3</span>
                 </div>
             </div>
             <div class="nav-buttons">
@@ -1769,7 +1660,7 @@
                             <li class="lang" data-en="Browse experiences" data-ru="Просмотр программ">Browse experiences</li>
                             <li class="lang" data-en="Get recommendations" data-ru="Рекомендации">Get recommendations</li>
                         </ul>
-                        <p style="font-size: 12px; color: #8B5CF6; margin-top: 12px;">
+                        <p style="font-size: 12px; color: #FF6B6B; margin-top: 12px;">
                             <span class="lang" data-en="✗ No booking" data-ru="✗ Без бронирования">✗ No booking</span>
                         </p>
                         <button class="btn btn-secondary" onclick="selectPlan('basic')">
@@ -1782,22 +1673,17 @@
                             <div class="pricing-name lang" data-en="Standard" data-ru="Стандартный">Standard</div>
                             <div class="popular-badge">⭐</div>
                         </div>
-                        <div class="pricing-price"><span class="lang" data-en="$10" data-ru="$10">$10</span><span style="font-size: 16px;" class="lang" data-en="/mo" data-ru="/мес">/mo</span></div>
-                        <div style="font-size: 16px; color: #00C896; margin-bottom: 16px; font-weight: 700;">
-                            <span class="lang" data-en="🎁 $5/mo for first 12 months with Early Bird" data-ru="🎁 $5/мес первые 12 месяцев с Early Bird">🎁 $5/mo for first 12 months with Early Bird</span>
+                        <div class="pricing-price">€9.90<span style="font-size: 16px;">/mo</span></div>
+                        <div style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
+                            <span class="lang" data-en="First 14 days FREE" data-ru="Первые 14 дней БЕСПЛАТНО">First 14 days FREE</span>
                         </div>
                         <ul class="checkmark-list">
-                            <li class="lang" data-en="All Basic features" data-ru="Все функции Базового">All Basic features</li>
-                            <li class="lang" data-en="Personal route planning" data-ru="Персональное планирование">Personal route planning</li>
-                            <li class="lang" data-en="One-click booking" data-ru="Бронирование в 1 клик">One-click booking</li>
-                            <li class="lang" data-en="Live journey support" data-ru="Поддержка в путешествии">Live journey support</li>
-                            <li class="lang" data-en="Support 24/7" data-ru="Поддержка 24/7">Support 24/7</li>
+                            <li class="lang" data-en="Full booking integration" data-ru="Полное бронирование">Full booking integration</li>
+                            <li class="lang" data-en="Hotels & retreats" data-ru="Отели и ретриты">Hotels & retreats</li>
+                            <li class="lang" data-en="Flights & trains" data-ru="Авиа и ж/д билеты">Flights & trains</li>
                         </ul>
-                        <p style="font-size: 11px; color: #8B5CF6; margin-top: 8px;">
-                            <span class="lang" data-en="Early Bird for first 1,000 users only" data-ru="Early Bird только для первых 1,000">Early Bird for first 1,000 users only</span>
-                        </p>
                         <button class="btn btn-primary" onclick="selectPlan('standard')">
-                            <span class="lang" data-en="Get Early Bird" data-ru="Получить Early Bird">Get Early Bird</span>
+                            <span class="lang" data-en="Start Trial" data-ru="Начать пробный период">Start Trial</span>
                         </button>
                     </div>
 
@@ -1806,22 +1692,19 @@
                             <div class="pricing-name lang" data-en="Premium" data-ru="Премиум">Premium</div>
                             <div class="popular-badge">👑</div>
                         </div>
-                        <div class="pricing-price"><span class="lang" data-en="$20" data-ru="$20">$20</span><span style="font-size: 16px;" class="lang" data-en="/mo" data-ru="/мес">/mo</span></div>
-                        <div style="font-size: 16px; color: #00C896; margin-bottom: 16px; font-weight: 700;">
-                            <span class="lang" data-en="🎁 $10/mo with Early Bird Plan" data-ru="🎁 $10/мес с Early Bird планом">🎁 $10/mo with Early Bird Plan</span>
+                        <div class="pricing-price">€29.90<span style="font-size: 16px;">/mo</span></div>
+                        <div style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
+                            <span class="lang" data-en="First 14 days FREE" data-ru="Первые 14 дней БЕСПЛАТНО">First 14 days FREE</span>
                         </div>
                         <ul class="checkmark-list">
-                            <li class="lang" data-en="All Standard features" data-ru="Все функции Стандартного">All Standard features</li>
-                            <li class="lang" data-en="AI concierge 24/7" data-ru="AI консьерж 24/7">AI concierge 24/7</li>
-                            <li class="lang" data-en="VIP partner access" data-ru="VIP доступ к партнерам">VIP partner access</li>
-                            <li class="lang" data-en="Personal wellness manager" data-ru="Персональный менеджер">Personal wellness manager</li>
-                            <li class="lang" data-en="Exclusive retreats" data-ru="Эксклюзивные ретриты">Exclusive retreats</li>
+                            <li class="lang" data-en="Everything in Standard" data-ru="Всё из Стандартного">Everything in Standard</li>
+                            <li class="lang" data-en="Concierge service" data-ru="Услуги консьержа">Concierge service</li>
+                            <li class="lang" data-en="VIP booking" data-ru="VIP бронирование">VIP booking</li>
+                            <li class="lang" data-en="Personal guides & sherpas" data-ru="Личные гиды и шерпы">Personal guides & sherpas</li>
+                            <li class="lang" data-en="Priority support" data-ru="Приоритетная поддержка">Priority support</li>
                         </ul>
-                        <p style="font-size: 11px; color: #8B5CF6; margin-top: 8px;">
-                            <span class="lang" data-en="Early Bird for first 1,000 users only" data-ru="Early Bird только для первых 1,000">Early Bird for first 1,000 users only</span>
-                        </p>
                         <button class="btn btn-primary" onclick="selectPlan('premium')">
-                            <span class="lang" data-en="Get Early Bird" data-ru="Получить Early Bird">Get Early Bird</span>
+                            <span class="lang" data-en="Start Trial" data-ru="Начать пробный период">Start Trial</span>
                         </button>
                     </div>
                 </div>
@@ -1849,14 +1732,14 @@
             <div class="content scrollable">
                 <div class="alert-box">
                     <div class="alert-header">
-                        <div class="alert-icon">🗺️</div>
-                        <div class="alert-title lang" data-en="Your Wellness Routes" data-ru="Ваши маршруты здоровья">Your Wellness Routes</div>
+                        <div class="alert-icon">🚨</div>
+                        <div class="alert-title lang" data-en="Smart Alert" data-ru="Умное уведомление">Smart Alert</div>
                     </div>
                     <div class="alert-text">
                         <span class="lang" 
-                            data-en="Based on your wellness data, we've created personalized recovery routes tailored to your goals and schedule."
-                            data-ru="На основе ваших данных мы создали персональные маршруты восстановления, адаптированные к вашим целям и расписанию.">
-                            Based on your wellness data, we've created personalized recovery routes tailored to your goals and schedule.
+                            data-en="Your data shows signs of burnout: Sleep deficit (12h), Stress elevated (7 days), Recovery critical"
+                            data-ru="Ваши данные показывают признаки выгорания: Дефицит сна (12ч), Стресс повышен (7 дней), Восстановление критично">
+                            Your data shows signs of burnout: Sleep deficit (12h), Stress elevated (7 days), Recovery critical
                         </span>
                     </div>
                     <div style="margin-top: 12px; font-weight: 600; color: #2C3E50;">
@@ -1872,12 +1755,12 @@
                 </p>
 
                 <!-- Track 1: Act Now! -->
-                <div class="zmap-card today" onclick="startTrack('actNow')">
+                <div class="zmap-card urgent" onclick="startTrack('actNow')">
                     <div class="zmap-header">
                         <div class="zmap-icon">⚡</div>
                         <div class="zmap-title">"Act Now!"</div>
                         <div class="priority-badge">
-                            <span class="lang" data-en="TODAY" data-ru="СЕГОДНЯ">TODAY</span>
+                            <span class="lang" data-en="URGENT" data-ru="СРОЧНО">URGENT</span>
                         </div>
                     </div>
                     <div style="font-size: 13px; color: #7F8C8D; margin-bottom: 12px;">
@@ -1888,12 +1771,12 @@
                         <div class="match-badge">⭐ 98% Match</div>
                         <div class="booking-header">
                             <div class="booking-icon">🏨</div>
-                            <div class="booking-name"><span class="lang" data-en="Therme Wien Spa" data-ru="Краснодарские термы">Therme Wien Spa</span></div>
+                            <div class="booking-name">Therme Wien Spa</div>
                         </div>
                         <div class="booking-details">
                             📍 30 min • ⏰ <span class="lang" data-en="TODAY" data-ru="СЕГОДНЯ">TODAY</span> 14:00
                         </div>
-                        <div class="booking-price"><span class="lang" data-en="€45" data-ru="₽4500">€45</span></div>
+                        <div class="booking-price">€45</div>
                     </div>
                     
                     <button class="btn btn-primary btn-small" style="width: 100%;">
@@ -1906,7 +1789,7 @@
                     <div class="zmap-header">
                         <div class="zmap-icon">🌿</div>
                         <div class="zmap-title">"Take A Break"</div>
-                        <div class="priority-badge" style="background: #00C896; color: #2C3E50;">
+                        <div class="priority-badge" style="background: #FFD700; color: #2C3E50;">
                             <span class="lang" data-en="HIGH" data-ru="ВЫСОКИЙ">HIGH</span>
                         </div>
                     </div>
@@ -1923,9 +1806,9 @@
                             </div>
                         </div>
                         <div class="booking-details">
-                            📍 <span class="lang" data-en="Lower Austria" data-ru="Подмосковье">Lower Austria</span> • 📅 <span class="lang" data-en="Fri-Sun" data-ru="Пт-Вс">Fri-Sun</span>
+                            📍 Lower Austria • 📅 Fri-Sun
                         </div>
-                        <div class="booking-price"><span class="lang" data-en="€450" data-ru="₽45000">€450</span></div>
+                        <div class="booking-price">€450</div>
                     </div>
                     
                     <button class="btn btn-secondary btn-small" style="width: 100%;">
@@ -1938,7 +1821,7 @@
                     <div class="zmap-header">
                         <div class="zmap-icon">🌟</div>
                         <div class="zmap-title">"Go On, You Deserve It!"</div>
-                        <div class="priority-badge" style="background: #00C896; color: white;">
+                        <div class="priority-badge" style="background: #4ECDC4; color: white;">
                             <span class="lang" data-en="RECOMMENDED" data-ru="РЕКОМЕНДОВАНО">RECOMMENDED</span>
                         </div>
                     </div>
@@ -1955,9 +1838,9 @@
                             </div>
                         </div>
                         <div class="booking-details">
-                            📍 <span class="lang" data-en="Bali, Indonesia" data-ru="Алтай, Россия">Bali, Indonesia</span> • 📅 <span class="lang" data-en="Jan-Feb" data-ru="Янв-Фев">Jan-Feb</span>
+                            📍 <span class="lang" data-en="Bali, Indonesia" data-ru="Бали, Индонезия">Bali, Indonesia</span> • 📅 Jan-Feb
                         </div>
-                        <div class="booking-price"><span class="lang" data-en="€2,800" data-ru="₽180000">€2,800</span></div>
+                        <div class="booking-price">€2,800</div>
                     </div>
                     
                     <button class="btn btn-secondary btn-small" style="width: 100%;">
@@ -2002,9 +1885,9 @@
                 <h3 style="margin-top: 24px;" class="lang" data-en="🎯 Top Matches for You" data-ru="🎯 Лучшие совпадения">🎯 Top Matches for You</h3>
                 <p style="font-size: 14px; color: #7F8C8D; margin-bottom: 16px;">
                     <span class="lang" 
-                        data-en="Based on your Wellness ID and today recovery signals"
-                        data-ru="На основе вашего Wellness ID и срочных сигналов восстановления">
-                        Based on your Wellness ID and today recovery signals
+                        data-en="Based on your Wellness ID and urgent burnout signals"
+                        data-ru="На основе вашего Wellness ID и срочных сигналов выгорания">
+                        Based on your Wellness ID and urgent burnout signals
                     </span>
                 </p>
 
@@ -2013,11 +1896,11 @@
                         <div class="venue-item-header">
                             <div class="venue-icon">🏨</div>
                             <div class="venue-info">
-                                <div class="venue-name"><span class="lang" data-en="Therme Wien" data-ru="Краснодарские термы">Therme Wien</span></div>
-                                <div class="venue-location">📍 <span class="lang" data-en="30 min from Vienna" data-ru="30 мин от центра Краснодара">30 min from Vienna</span></div>
-                                <div class="venue-rating">⭐ 4.8 (2,847 <span class="lang" data-en="reviews" data-ru="отзывов">reviews</span>)</div>
+                                <div class="venue-name">Therme Wien</div>
+                                <div class="venue-location">📍 30 min from Vienna</div>
+                                <div class="venue-rating">⭐ 4.8 (2,847 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€45" data-ru="₽4500">€45</span></div>
+                            <div class="venue-price">€45</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 98% Match</span>
@@ -2040,11 +1923,11 @@
                         <div class="venue-item-header">
                             <div class="venue-icon">🧘</div>
                             <div class="venue-info">
-                                <div class="venue-name"><span class="lang" data-en="Urban Yoga Loft" data-ru="Йога Лофт Москва">Urban Yoga Loft</span></div>
-                                <div class="venue-location">📍 <span class="lang" data-en="15 min from center" data-ru="15 мин от центра">15 min from center</span></div>
-                                <div class="venue-rating">⭐ 4.9 (1,243 <span class="lang" data-en="reviews" data-ru="отзывов">reviews</span>)</div>
+                                <div class="venue-name">Urban Yoga Loft</div>
+                                <div class="venue-location">📍 15 min from center</div>
+                                <div class="venue-rating">⭐ 4.9 (1,243 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€28" data-ru="₽2800">€28</span></div>
+                            <div class="venue-price">€28</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 95% Match</span>
@@ -2054,7 +1937,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             90-min restorative yoga + meditation. Small groups, calming environment.
                         </p>
-                        <a href="https://www.yogaloft.at" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2063,9 +1946,9 @@
                         <div class="venue-item-header">
                             <div class="venue-icon">🌲</div>
                             <div class="venue-info">
-                                <div class="venue-name"><span class="lang" data-en="Kahlenberg Walk" data-ru="Прогулка по Воробьёвым горам">Kahlenberg Walk</span></div>
-                                <div class="venue-location">📍 <span class="lang" data-en="25 min to Vienna Woods" data-ru="25 мин до парка Сокольники">25 min to Vienna Woods</span></div>
-                                <div class="venue-rating">⭐ 4.7 (892 <span class="lang" data-en="reviews" data-ru="отзывов">reviews</span>)</div>
+                                <div class="venue-name">Kahlenberg Walk</div>
+                                <div class="venue-location">📍 25 min to Vienna Woods</div>
+                                <div class="venue-rating">⭐ 4.7 (892 reviews)</div>
                             </div>
                             <div class="venue-price lang" data-en="Free" data-ru="Бесплатно">Free</div>
                         </div>
@@ -2077,7 +1960,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             2-hour guided forest bathing walk. Proven stress reduction.
                         </p>
-                        <a href="https://www.wien.info/en/see-do/green-vienna/kahlenberg" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Learn More →" data-ru="Подробнее →">Learn More →</span>
                         </a>
                     </div>
@@ -2126,10 +2009,10 @@
                             <div class="venue-icon">🤫</div>
                             <div class="venue-info">
                                 <div class="venue-name lang" data-en="Silent Meditation" data-ru="Тихий ретрит">Silent Meditation</div>
-                                <div class="venue-location">📍 <span class="lang" data-en="Lower Austria • Fri-Sun" data-ru="Подмосковье • Пт-Вс">Lower Austria • Fri-Sun</span></div>
+                                <div class="venue-location">📍 Lower Austria • Fri-Sun</div>
                                 <div class="venue-rating">⭐ 4.9 (234 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€450" data-ru="₽45000">€450</span></div>
+                            <div class="venue-price">€450</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 96% Match</span>
@@ -2139,7 +2022,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             2 nights, all meals, 4x daily meditations, private room
                         </p>
-                        <a href="https://www.meditationshaus.at" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2149,10 +2032,10 @@
                             <div class="venue-icon">🧘</div>
                             <div class="venue-info">
                                 <div class="venue-name lang" data-en="Yoga Weekend" data-ru="Выходные йоги">Yoga Weekend</div>
-                                <div class="venue-location">📍 <span class="lang" data-en="Styria" data-ru="Краснодар">Styria</span> • <span class="lang" data-en="Next weekend" data-ru="След. выходные">Next weekend</span></div>
+                                <div class="venue-location">📍 Styria • Next weekend</div>
                                 <div class="venue-rating">⭐ 4.8 (187 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€580" data-ru="₽58000">€580</span></div>
+                            <div class="venue-price">€580</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 92% Match</span>
@@ -2162,7 +2045,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             3 yoga sessions daily, meditation, healthy cuisine
                         </p>
-                        <a href="https://www.yogaretreat.at" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2172,10 +2055,10 @@
                             <div class="venue-icon">📵</div>
                             <div class="venue-info">
                                 <div class="venue-name lang" data-en="Digital Detox" data-ru="Цифровой детокс">Digital Detox</div>
-                                <div class="venue-location">📍 <span class="lang" data-en="Salzburg" data-ru="Сочи">Salzburg</span> • <span class="lang" data-en="Flexible" data-ru="Гибкие даты">Flexible</span></div>
+                                <div class="venue-location">📍 Salzburg • Flexible</div>
                                 <div class="venue-rating">⭐ 4.7 (156 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€520" data-ru="₽52000">€520</span></div>
+                            <div class="venue-price">€520</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 89% Match</span>
@@ -2185,7 +2068,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             Complete digital detox, nature hikes, workshops
                         </p>
-                        <a href="https://www.digitaldetox.at" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2228,7 +2111,7 @@
                                 <div class="venue-location">📍 Ubud • Jan-Feb 2025</div>
                                 <div class="venue-rating">⭐ 4.9 (412 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€2,800" data-ru="₽180000">€2,800</span></div>
+                            <div class="venue-price">€2,800</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 96% Match</span>
@@ -2238,7 +2121,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             21 days: luxury villa, yoga, meditation, nutrition, coaching
                         </p>
-                        <a href="https://www.balispirit.com" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2251,7 +2134,7 @@
                                 <div class="venue-location">📍 Kathmandu • Year-round</div>
                                 <div class="venue-rating">⭐ 4.8 (298 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€1,950" data-ru="₽150000">€1,950</span></div>
+                            <div class="venue-price">€1,950</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 94% Match</span>
@@ -2261,7 +2144,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             14 days: meditation training, hiking, cultural immersion
                         </p>
-                        <a href="https://www.nepalyogahome.com" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2274,7 +2157,7 @@
                                 <div class="venue-location">📍 Koh Samui • Monthly</div>
                                 <div class="venue-rating">⭐ 4.7 (356 reviews)</div>
                             </div>
-                            <div class="venue-price"><span class="lang" data-en="€3,200" data-ru="₽220000">€3,200</span></div>
+                            <div class="venue-price">€3,200</div>
                         </div>
                         <div class="venue-tags">
                             <span class="tag">⭐ 91% Match</span>
@@ -2284,7 +2167,7 @@
                         <p style="font-size: 13px; color: #5A6C7D; margin-top: 12px;">
                             28 days: complete reset, yoga, detox, spa treatments
                         </p>
-                        <a href="https://www.kohsamuiretreats.com" target="_blank" class="external-link">
+                        <a href="#" target="_blank" class="external-link">
                             <span class="lang" data-en="Visit Website →" data-ru="Перейти на сайт →">Visit Website →</span>
                         </a>
                     </div>
@@ -2317,21 +2200,21 @@
                 <div class="header-icon" onclick="goToScreen(8)">✕</div>
             </div>
             <div class="content scrollable">
-                <h2 class="lang" data-en="Your Recovery Journey" data-ru="Ваш путь восстановления">Your Recovery Journey</h2>
+                <h2 class="lang" data-en="Emergency Recovery Needed" data-ru="Необходимо экстренное восстановление">Emergency Recovery Needed</h2>
                 
                 <div class="diagnosis-card">
                     <div class="diagnosis-header">
                         <div class="diagnosis-icon">🔍</div>
-                        <div class="diagnosis-title lang" data-en="Your Wellness Profile" data-ru="Ваш профиль здоровья">Your Wellness Profile</div>
+                        <div class="diagnosis-title lang" data-en="Your Current State" data-ru="Ваше текущее состояние">Your Current State</div>
                     </div>
                     <div class="diagnosis-text lang"
-                        data-en="Based on your Wellness ID data, we've identified the perfect recovery options for you. Here are your personalized recommendations."
-                        data-ru="На основе ваших данных Wellness ID мы подобрали идеальные варианты восстановления для вас. Вот ваши персональные рекомендации.">
-                        Based on your Wellness ID data, we've identified the perfect recovery options for you. Here are your personalized recommendations.
+                        data-en="Based on your Wellness ID data, you're showing critical signs of burnout. Immediate action is needed to prevent complete exhaustion."
+                        data-ru="На основе ваших данных Wellness ID вы показываете критические признаки выгорания. Необходимы немедленные действия.">
+                        Based on your Wellness ID data, you're showing critical signs of burnout. Immediate action is needed to prevent complete exhaustion.
                     </div>
                 </div>
 
-                <h3 style="margin-top: 24px;" class="lang" data-en="📊 Your Wellness Metrics" data-ru="📊 Ваши показатели здоровья">📊 Your Wellness Metrics</h3>
+                <h3 style="margin-top: 24px;" class="lang" data-en="📊 Critical Metrics" data-ru="📊 Критические показатели">📊 Critical Metrics</h3>
                 
                 <div class="metrics-grid">
                     <div class="metric-card">
@@ -2365,11 +2248,11 @@
                 </div>
 
                 <div class="info-box" style="margin-top: 24px;">
-                    <div class="info-box-title">💡 <span class="lang" data-en="Your Opportunity" data-ru="Ваша возможность">Your Opportunity</span></div>
+                    <div class="info-box-title">💡 <span class="lang" data-en="What This Means" data-ru="Что это значит">What This Means</span></div>
                     <div class="info-box-text lang"
-                        data-en="A short wellness break today can boost your energy and performance for the entire week. We've found the best options near you, ready to book in one click."
-                        data-ru="Короткий wellness-перерыв сегодня может зарядить вас энергией на всю неделю. Мы нашли лучшие варианты рядом с вами, готовые к бронированию в один клик.">
-                        A short wellness break today can boost your energy and performance for the entire week. We've found the best options near you, ready to book in one click.
+                        data-en="Your body is running on empty. The combination of poor sleep, chronic stress, and low recovery puts you at risk of complete burnout. Taking immediate action today can prevent weeks of recovery later."
+                        data-ru="Ваше тело работает на пределе. Комбинация плохого сна, хронического стресса и низкого восстановления ставит вас под угрозу полного выгорания. Немедленные действия сегодня могут предотвратить недели восстановления позже.">
+                        Your body is running on empty. The combination of poor sleep, chronic stress, and low recovery puts you at risk of complete burnout. Taking immediate action today can prevent weeks of recovery later.
                     </div>
                 </div>
 
@@ -2402,29 +2285,29 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="lang" data-en="What appeals to you most? (select all that apply)" data-ru="Что вам больше всего нравится? (выберите все подходящие)">What appeals to you most? (select all that apply)</span>
+                        <span class="lang" data-en="What appeals to you most?" data-ru="Что вам больше всего нравится?">What appeals to you most?</span>
                     </label>
-                    <div class="checkbox-group">
-                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
-                            <input type="checkbox" name="actNowType" value="spa">
+                    <div class="radio-group">
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="spa">
                             <div class="checkbox-label">
                                 🏨 <span class="lang" data-en="Spa & Thermal Baths" data-ru="Спа и термальные ванны">Spa & Thermal Baths</span>
                             </div>
                         </div>
-                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
-                            <input type="checkbox" name="actNowType" value="nature">
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="nature">
                             <div class="checkbox-label">
                                 🌲 <span class="lang" data-en="Nature Walk & Forest" data-ru="Прогулка на природе">Nature Walk & Forest</span>
                             </div>
                         </div>
-                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
-                            <input type="checkbox" name="actNowType" value="meditation">
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="meditation">
                             <div class="checkbox-label">
                                 🧘 <span class="lang" data-en="Meditation & Yoga" data-ru="Медитация и йога">Meditation & Yoga</span>
                             </div>
                         </div>
-                        <div class="checkbox-item" onclick="toggleCheckbox(this, event)">
-                            <input type="checkbox" name="actNowType" value="massage">
+                        <div class="radio-item" onclick="selectRadio(this, 'actNowType')">
+                            <input type="radio" name="actNowType" value="massage">
                             <div class="checkbox-label">
                                 💆 <span class="lang" data-en="Massage & Body Work" data-ru="Массаж и телесные практики">Massage & Body Work</span>
                             </div>
@@ -2437,10 +2320,9 @@
                         <span class="lang" data-en="Budget for today:" data-ru="Бюджет на сегодня:">Budget for today:</span>
                     </label>
                     <select class="form-select" id="actNowBudget">
-                        <option class="lang" data-en="€0-€40" data-ru="₽0-₽4000">€0-€40</option>
-                        <option class="lang" data-en="€40-€80" data-ru="₽4000-₽8000">€40-€80</option>
-                        <option class="lang" data-en="€80-€150" data-ru="₽8000-₽15000">€80-€150</option>
-                        <option class="lang" data-en="€150-€300" data-ru="₽15000-₽30000">€150-€300</option>
+                        <option>€40-€80</option>
+                        <option>€80-€150</option>
+                        <option>€150-€300</option>
                         <option class="lang" data-en="No limit" data-ru="Без ограничений">No limit</option>
                     </select>
                 </div>
@@ -2490,27 +2372,27 @@
             </div>
             <div class="content scrollable">
                 <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
-                    <div style="font-size: 14px; font-weight: 600; color: #00C896; margin-bottom: 8px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #00A878; margin-bottom: 8px;">
                         ✅ <span class="lang" data-en="Perfect Match Found!" data-ru="Идеальное совпадение найдено!">Perfect Match Found!</span>
                     </div>
                     <div style="font-size: 13px; color: #5A6C7D;">
                         <span class="lang" 
-                            data-en="Based on your preferences and today needs, we found the best option available TODAY."
+                            data-en="Based on your preferences and urgent needs, we found the best option available TODAY."
                             data-ru="На основе ваших предпочтений и срочных потребностей мы нашли лучший вариант на СЕГОДНЯ.">
-                            Based on your preferences and today needs, we found the best option available TODAY.
+                            Based on your preferences and urgent needs, we found the best option available TODAY.
                         </span>
                     </div>
                 </div>
 
                 <h3 class="lang" data-en="🎯 Recommended Action Plan" data-ru="🎯 Рекомендуемый план действий">🎯 Recommended Action Plan</h3>
                 
-                <div style="background: white; border: 2px solid #00C896; border-radius: 12px; padding: 20px; margin: 16px 0;">
+                <div style="background: white; border: 2px solid #00A878; border-radius: 12px; padding: 20px; margin: 16px 0;">
                     <div class="match-badge" style="margin-bottom: 12px;">⭐ 98% Match to Your Needs</div>
                     
                     <div style="display: flex; align-items: center; margin-bottom: 16px;">
                         <div style="font-size: 48px; margin-right: 16px;">🏨</div>
                         <div>
-                            <h3 style="margin: 0;"><span class="lang" data-en="Therme Wien" data-ru="Краснодарские термы">Therme Wien</span></h3>
+                            <h3 style="margin: 0;">Therme Wien</h3>
                             <div style="font-size: 14px; color: #7F8C8D; margin-top: 4px;">
                                 <span class="lang" data-en="Premium Thermal Spa Experience" data-ru="Премиум термальный спа">Premium Thermal Spa Experience</span>
                             </div>
@@ -2521,9 +2403,9 @@
                         <h4 class="lang" data-en="📍 Details" data-ru="📍 Детали">📍 Details</h4>
                         <ul class="detail-list">
                             <li><strong class="lang" data-en="Time:" data-ru="Время:">Time:</strong> <span class="lang" data-en="TODAY, 14:00-17:00 (3 hours)" data-ru="СЕГОДНЯ, 14:00-17:00 (3 часа)">TODAY, 14:00-17:00 (3 hours)</span></li>
-                            <li><strong class="lang" data-en="Location:" data-ru="Место:">Location:</strong> <span class="lang" data-en="Oberlaaer Str., Vienna (30 min from you)" data-ru="ул. Красная, Краснодар (30 мин от вас)">Oberlaaer Str., Vienna (30 min from you)</span></li>
+                            <li><strong class="lang" data-en="Location:" data-ru="Место:">Location:</strong> Oberlaaer Str., Vienna (30 min <span class="lang" data-en="from you" data-ru="от вас">from you</span>)</li>
                             <li><strong class="lang" data-en="Rating:" data-ru="Рейтинг:">Rating:</strong> ⭐ 4.8 (2,847 <span class="lang" data-en="reviews" data-ru="отзывов">reviews</span>)</li>
-                            <li><strong class="lang" data-en="Price:" data-ru="Цена:">Price:</strong> <span class="lang" data-en="€45" data-ru="₽4500">€45</span></li>
+                            <li><strong class="lang" data-en="Price:" data-ru="Цена:">Price:</strong> €45</li>
                         </ul>
                     </div>
 
@@ -2601,7 +2483,7 @@
                 <div class="header-icon" onclick="goToScreen(13)">←</div>
             </div>
             <div class="content scrollable">
-                <h2><span class="lang" data-en="Therme Wien" data-ru="Краснодарские термы">Therme Wien</span></h2>
+                <h2>Therme Wien</h2>
                 <p style="font-size: 14px; color: #7F8C8D;">
                     📅 <span class="lang" data-en="TODAY" data-ru="СЕГОДНЯ">TODAY</span>, 14:00-17:00 • 📍 30 min <span class="lang" data-en="away" data-ru="от вас">away</span>
                 </p>
@@ -2629,7 +2511,7 @@
                                     <div><strong class="lang" data-en="Standard Entry" data-ru="Стандартный вход">Standard Entry</strong></div>
                                     <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="3h access to all areas" data-ru="3ч доступ ко всем зонам">3h access to all areas</div>
                                 </div>
-                                <div class="checkbox-price"><span class="lang" data-en="€45" data-ru="₽4500">€45</span></div>
+                                <div class="checkbox-price">€45</div>
                             </div>
                             <div class="radio-item" onclick="selectRadio(this, 'passType')">
                                 <input type="radio" name="passType" value="premium">
@@ -2637,7 +2519,7 @@
                                     <div><strong class="lang" data-en="Premium Entry" data-ru="Премиум вход">Premium Entry</strong></div>
                                     <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="3h + private spa area" data-ru="3ч + приватная зона">3h + private spa area</div>
                                 </div>
-                                <div class="checkbox-price"><span class="lang" data-en="€75" data-ru="₽7500">€75</span></div>
+                                <div class="checkbox-price">€75</div>
                             </div>
                         </div>
                     </div>
@@ -2651,7 +2533,7 @@
                                     <div><strong class="lang" data-en="30-min Massage" data-ru="30-мин массаж">30-min Massage</strong></div>
                                     <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="Professional therapist" data-ru="Профессиональный терапевт">Professional therapist</div>
                                 </div>
-                                <div class="checkbox-price"><span class="lang" data-en="+€45" data-ru="+₽4500">+€45</span></div>
+                                <div class="checkbox-price">+€45</div>
                             </label>
                             <label class="checkbox-item">
                                 <input type="checkbox" onchange="updateTotal()">
@@ -2659,7 +2541,7 @@
                                     <div><strong class="lang" data-en="Healthy Lunch" data-ru="Здоровый обед">Healthy Lunch</strong></div>
                                     <div style="font-size: 12px; color: #7F8C8D;" class="lang" data-en="At spa café" data-ru="В спа-кафе">At spa café</div>
                                 </div>
-                                <div class="checkbox-price"><span class="lang" data-en="+€18" data-ru="+₽1800">+€18</span></div>
+                                <div class="checkbox-price">+€18</div>
                             </label>
                         </div>
                     </div>
@@ -2668,11 +2550,11 @@
                         <h4 class="lang" data-en="📝 Summary" data-ru="📝 Итого">📝 Summary</h4>
                         <div class="summary-row">
                             <span class="lang" data-en="Standard Entry (3h)" data-ru="Стандартный вход (3ч)">Standard Entry (3h)</span>
-                            <span class="lang" data-en="€45" data-ru="₽4500">€45</span>
+                            <span>€45</span>
                         </div>
                         <div class="summary-row total">
                             <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span>
-                            <span id="venueTotal" class="lang" data-en="€45" data-ru="₽4500">€45</span>
+                            <span id="venueTotal">€45</span>
                         </div>
                     </div>
                 </div>
@@ -2684,7 +2566,7 @@
                     <div class="transport-option selected" onclick="selectTransport(this)">
                         <div class="transport-header">
                             <div class="transport-route">🚕 <span class="lang" data-en="Taxi" data-ru="Такси">Taxi</span></div>
-                            <div class="transport-price"><span class="lang" data-en="€25" data-ru="₽2500">€25</span></div>
+                            <div class="transport-price">€25</div>
                         </div>
                         <div class="transport-details">
                             <span class="lang" 
@@ -2700,7 +2582,7 @@
                                     <div class="checkbox-label">
                                         <span class="lang" data-en="+ Return Taxi (after spa)" data-ru="+ Обратное такси (после спа)">+ Return Taxi (after spa)</span>
                                     </div>
-                                    <div class="checkbox-price"><span class="lang" data-en="+€25" data-ru="+₽2500">+€25</span></div>
+                                    <div class="checkbox-price">+€25</div>
                                 </label>
                             </div>
                         </div>
@@ -2709,7 +2591,7 @@
                     <div class="transport-option" onclick="selectTransport(this)">
                         <div class="transport-header">
                             <div class="transport-route">🚇 <span class="lang" data-en="Public Transport" data-ru="Общественный транспорт">Public Transport</span></div>
-                            <div class="transport-price"><span class="lang" data-en="€5" data-ru="₽500">€5</span></div>
+                            <div class="transport-price">€5</div>
                         </div>
                         <div class="transport-details">
                             <span class="lang"
@@ -2759,26 +2641,26 @@
                 <div class="success-icon">✅</div>
                 <h1 class="lang" data-en="Booking Confirmed!" data-ru="Бронь подтверждена!">Booking Confirmed!</h1>
                 <p style="margin-top: 16px; font-size: 16px; color: #5A6C7D;">
-                    <span class="lang" data-en="You're going to Therme Wien today!" data-ru="Вы едете в Краснодарские термы сегодня!">You're going to Therme Wien today!</span> 🎉
+                    <span class="lang" data-en="You're going to Therme Wien today!" data-ru="Вы едете в Therme Wien сегодня!">You're going to Therme Wien today!</span> 🎉
                 </p>
                 
                 <div style="background: #F8F9FA; border-radius: 16px; padding: 24px; margin-top: 32px; text-align: left; width: 100%;">
                     <h3 class="lang" data-en="📋 Booking Summary" data-ru="📋 Детали брони">📋 Booking Summary</h3>
                     <div style="margin-top: 16px; font-size: 14px; color: #5A6C7D; line-height: 2;">
-                        <div>🏨 <span class="lang" data-en="Therme Wien" data-ru="Краснодарские термы">Therme Wien</span></div>
+                        <div>🏨 Therme Wien</div>
                         <div>📅 <span class="lang" data-en="Today, 14:00-17:00" data-ru="Сегодня, 14:00-17:00">Today, 14:00-17:00</span></div>
-                        <div>📍 <span class="lang" data-en="Oberlaaer Str., Vienna" data-ru="ул. Красная, Краснодар">Oberlaaer Str., Vienna</span></div>
+                        <div>📍 Oberlaaer Str., Vienna</div>
                         <div>🚕 <span class="lang" data-en="Taxi pickup at 13:30" data-ru="Такси забор в 13:30">Taxi pickup at 13:30</span></div>
-                        <div>💰 <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span> <span class="lang" data-en="€70" data-ru="₽7000">€70</span></div>
+                        <div>💰 <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span> €70</div>
                     </div>
                     <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E8E8E8;">
-                        <div style="font-size: 13px; color: #00C896; margin-bottom: 8px;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
                             ✓ <span class="lang" data-en="Confirmation sent to email" data-ru="Подтверждение отправлено на email">Confirmation sent to email</span>
                         </div>
-                        <div style="font-size: 13px; color: #00C896; margin-bottom: 8px;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
                             ✓ <span class="lang" data-en="Added to calendar" data-ru="Добавлено в календарь">Added to calendar</span>
                         </div>
-                        <div style="font-size: 13px; color: #00C896;">
+                        <div style="font-size: 13px; color: #00A878;">
                             ✓ <span class="lang" data-en="Reminder set for 13:00" data-ru="Напоминание на 13:00">Reminder set for 13:00</span>
                         </div>
                     </div>
@@ -2816,17 +2698,17 @@
                 <div class="header-icon" onclick="goToScreen(8)">✕</div>
             </div>
             <div class="content scrollable">
-                <h2 class="lang" data-en="Your Weekend Retreat" data-ru="Ваш выходной ретрит">Your Weekend Retreat</h2>
+                <h2 class="lang" data-en="Week-Long Recovery Needed" data-ru="Необходимо недельное восстановление">Week-Long Recovery Needed</h2>
                 
                 <div class="diagnosis-card">
                     <div class="diagnosis-header">
                         <div class="diagnosis-icon">🔍</div>
-                        <div class="diagnosis-title lang" data-en="Your 30-Day Wellness Snapshot" data-ru="Ваш 30-дневный обзор">Your 30-Day Wellness Snapshot</div>
+                        <div class="diagnosis-title lang" data-en="Extended Burnout Pattern" data-ru="Продолжительное выгорание">Extended Burnout Pattern</div>
                     </div>
                     <div class="diagnosis-text lang"
-                        data-en="Based on your recent activity and preferences, a weekend retreat would be a great way to disconnect, restore, and build sustainable wellness habits."
-                        data-ru="На основе вашей недавней активности и предпочтений, выходные на ретрите — отличный способ отключиться, восстановиться и выстроить устойчивые привычки.">
-                        Based on your recent activity and preferences, a weekend retreat would be a great way to disconnect, restore, and build sustainable wellness habits.
+                        data-en="Your data shows chronic stress accumulation over 2+ weeks. A weekend retreat will help you disconnect, restore, and build sustainable wellness habits."
+                        data-ru="Ваши данные показывают хроническое накопление стресса более 2+ недель. Выходные на ретрите помогут отключиться, восстановиться и выстроить устойчивые здоровые привычки.">
+                        Your data shows chronic stress accumulation over 2+ weeks. A weekend retreat will help you disconnect, restore, and build sustainable wellness habits.
                     </div>
                 </div>
 
@@ -2893,33 +2775,33 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="lang" data-en="What type of retreat? (select all that apply)" data-ru="Какой тип ретрита? (выберите все подходящие)">What type of retreat? (select all that apply)</span>
+                        <span class="lang" data-en="What type of retreat?" data-ru="Какой тип ретрита?">What type of retreat?</span>
                     </label>
-                    <div class="checkbox-group">
-                        <label class="checkbox-item">
-                            <input type="checkbox" checked>
+                    <div class="radio-group">
+                        <div class="radio-item selected" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="silent" checked>
                             <div class="checkbox-label">
                                 🤫 <span class="lang" data-en="Silent/Meditation Retreat" data-ru="Тихий/Медитация ретрит">Silent/Meditation Retreat</span>
                             </div>
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="checkbox">
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="yoga">
                             <div class="checkbox-label">
                                 🧘 <span class="lang" data-en="Yoga & Movement Retreat" data-ru="Йога и движение">Yoga & Movement Retreat</span>
                             </div>
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="checkbox">
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="nature">
                             <div class="checkbox-label">
                                 🌲 <span class="lang" data-en="Nature & Hiking Retreat" data-ru="Природа и походы">Nature & Hiking Retreat</span>
                             </div>
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="checkbox">
+                        </div>
+                        <div class="radio-item" onclick="selectRadio(this, 'retreatType')">
+                            <input type="radio" name="retreatType" value="detox">
                             <div class="checkbox-label">
                                 🥗 <span class="lang" data-en="Digital Detox & Wellness" data-ru="Цифровой детокс">Digital Detox & Wellness</span>
                             </div>
-                        </label>
+                        </div>
                     </div>
                 </div>
 
@@ -2928,9 +2810,9 @@
                         <span class="lang" data-en="Distance preference:" data-ru="Предпочтение по расстоянию:">Distance preference:</span>
                     </label>
                     <select class="form-select">
-                        <option class="lang" data-en="Nearby (1-2h from Vienna)" data-ru="Рядом (1-2ч от Москвы)">Nearby (1-2h from Vienna)</option>
-                        <option class="lang" data-en="Austria (2-4h drive)" data-ru="Подмосковье (2-4ч езды)">Austria (2-4h drive)</option>
-                        <option class="lang" data-en="Nearby countries (train/short flight)" data-ru="Краснодарский край / Крым">Nearby countries (train/short flight)</option>
+                        <option class="lang" data-en="Nearby (1-2h from Vienna)" data-ru="Рядом (1-2ч от Вены)">Nearby (1-2h from Vienna)</option>
+                        <option class="lang" data-en="Austria (2-4h drive)" data-ru="Австрия (2-4ч езды)">Austria (2-4h drive)</option>
+                        <option class="lang" data-en="Nearby countries (train/short flight)" data-ru="Соседние страны (поезд/короткий перелет)">Nearby countries (train/short flight)</option>
                     </select>
                 </div>
 
@@ -2939,10 +2821,9 @@
                         <span class="lang" data-en="Budget for the weekend:" data-ru="Бюджет на выходные:">Budget for the weekend:</span>
                     </label>
                     <select class="form-select">
-                        <option class="lang" data-en="€100-€300" data-ru="₽10000-₽30000">€100-€300</option>
-                        <option class="lang" data-en="€300-€500" data-ru="₽30000-₽50000">€300-€500</option>
-                        <option class="lang" data-en="€500-€800" data-ru="₽50000-₽80000">€500-€800</option>
-                        <option class="lang" data-en="€800+" data-ru="₽80000+">€800+</option>
+                        <option>€300-€500</option>
+                        <option>€500-€800</option>
+                        <option>€800-€1,200</option>
                         <option class="lang" data-en="No limit" data-ru="Без ограничений">No limit</option>
                     </select>
                 </div>
@@ -3010,8 +2891,8 @@
             </div>
             <div class="content scrollable">
                 <div style="background: #F0FFF8; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
-                    <div style="font-size: 14px; font-weight: 600; color: #00C896; margin-bottom: 8px;">
-                        ✅ <span class="lang" data-en="4 Perfect Retreats Found!" data-ru="Найдено 4 идеальных ретрита!">4 Perfect Retreats Found!</span>
+                    <div style="font-size: 14px; font-weight: 600; color: #00A878; margin-bottom: 8px;">
+                        ✅ <span class="lang" data-en="3 Perfect Retreats Found!" data-ru="Найдено 3 идеальных ретрита!">3 Perfect Retreats Found!</span>
                     </div>
                     <div style="font-size: 13px; color: #5A6C7D;">
                         <span class="lang" 
@@ -3023,7 +2904,7 @@
                 </div>
 
                 <!-- Option 1: Best Match -->
-                <div style="border: 3px solid #00C896; border-radius: 16px; padding: 20px; margin-bottom: 16px; background: white;">
+                <div style="border: 3px solid #00A878; border-radius: 16px; padding: 20px; margin-bottom: 16px; background: white;">
                     <div class="match-badge" style="margin-bottom: 12px;">⭐ 96% Best Match</div>
                     
                     <div style="display: flex; align-items: center; margin-bottom: 16px;">
@@ -3031,7 +2912,7 @@
                         <div>
                             <h3 style="margin: 0;" class="lang" data-en="Silent Meditation Retreat" data-ru="Тихий медитационный ретрит">Silent Meditation Retreat</h3>
                             <div style="font-size: 14px; color: #7F8C8D; margin-top: 4px;">
-                                <span class="lang" data-en="Lower Austria" data-ru="Подмосковье">Lower Austria</span> • <span class="lang" data-en="This Fri-Sun" data-ru="Эти выходные Пт-Вс">This Fri-Sun</span>
+                                Lower Austria • <span class="lang" data-en="This Fri-Sun" data-ru="Эти выходные Пт-Вс">This Fri-Sun</span>
                             </div>
                         </div>
                     </div>
@@ -3044,7 +2925,7 @@
                         <li class="lang" data-en="Private room with forest view" data-ru="Отдельная комната с видом на лес">Private room with forest view</li>
                     </ul>
 
-                    <div class="booking-price" style="text-align: center; margin: 16px 0;"><span class="lang" data-en="€450" data-ru="₽45000">€450</span></div>
+                    <div class="booking-price" style="text-align: center; margin: 16px 0;">€450</div>
                     
                     <button class="btn btn-primary" onclick="goToScreen(24)">
                         <span class="lang" data-en="Select This Retreat →" data-ru="Выбрать этот ретрит →">Select This Retreat →</span>
@@ -3059,13 +2940,13 @@
                         <div style="font-size: 40px; margin-right: 12px;">🧘</div>
                         <div>
                             <h4 style="margin: 0;" class="lang" data-en="Yoga & Wellness Weekend" data-ru="Выходные йоги">Yoga & Wellness Weekend</h4>
-                            <div style="font-size: 13px; color: #7F8C8D;"><span class="lang" data-en="Styria" data-ru="Краснодар">Styria</span> • <span class="lang" data-en="Next weekend" data-ru="След. выходные">Next weekend</span></div>
+                            <div style="font-size: 13px; color: #7F8C8D;">Styria • <span class="lang" data-en="Next weekend" data-ru="След. выходные">Next weekend</span></div>
                         </div>
                     </div>
-                    <div class="booking-price"><span class="lang" data-en="€580" data-ru="₽58000">€580</span></div>
-                    <a href="https://www.yogaretreat.at" target="_blank" class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px; text-decoration: none; display: block; text-align: center;">
+                    <div class="booking-price">€580</div>
+                    <button class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px;">
                         <span class="lang" data-en="View Details" data-ru="Подробнее">View Details</span>
-                    </a>
+                    </button>
                 </div>
 
                 <!-- Option 3 -->
@@ -3076,30 +2957,13 @@
                         <div style="font-size: 40px; margin-right: 12px;">🥗</div>
                         <div>
                             <h4 style="margin: 0;" class="lang" data-en="Digital Detox Escape" data-ru="Цифровой детокс">Digital Detox Escape</h4>
-                            <div style="font-size: 13px; color: #7F8C8D;"><span class="lang" data-en="Salzburg" data-ru="Сочи">Salzburg</span> • <span class="lang" data-en="Flexible dates" data-ru="Гибкие даты">Flexible dates</span></div>
+                            <div style="font-size: 13px; color: #7F8C8D;">Salzburg • <span class="lang" data-en="Flexible dates" data-ru="Гибкие даты">Flexible dates</span></div>
                         </div>
                     </div>
-                    <div class="booking-price"><span class="lang" data-en="€520" data-ru="₽52000">€520</span></div>
-                    <a href="https://www.digitaldetox.at" target="_blank" class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px; text-decoration: none; display: block; text-align: center;">
+                    <div class="booking-price">€520</div>
+                    <button class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px;">
                         <span class="lang" data-en="View Details" data-ru="Подробнее">View Details</span>
-                    </a>
-                </div>
-
-                <!-- Option 4 -->
-                <div style="border: 2px solid #E8E8E8; border-radius: 16px; padding: 20px; margin-bottom: 16px; background: white;">
-                    <div class="match-badge" style="margin-bottom: 12px; background: #E8E8E8; color: #5A6C7D;">⭐ 85% Match</div>
-                    
-                    <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                        <div style="font-size: 40px; margin-right: 12px;">🌲</div>
-                        <div>
-                            <h4 style="margin: 0;" class="lang" data-en="Nature & Hiking Retreat" data-ru="Природа и походы">Nature & Hiking Retreat</h4>
-                            <div style="font-size: 13px; color: #7F8C8D;"><span class="lang" data-en="Tyrol" data-ru="Алтай">Tyrol</span> • <span class="lang" data-en="Available weekends" data-ru="Доступно по выходным">Available weekends</span></div>
-                        </div>
-                    </div>
-                    <div class="booking-price"><span class="lang" data-en="€380" data-ru="₽38000">€380</span></div>
-                    <a href="https://www.tirol.at/en/activities/hiking" target="_blank" class="btn btn-secondary btn-small" style="width: 100%; margin-top: 12px; text-decoration: none; display: block; text-align: center;">
-                        <span class="lang" data-en="View Details" data-ru="Подробнее">View Details</span>
-                    </a>
+                    </button>
                 </div>
 
                 <button class="btn btn-secondary" onclick="goToScreen(21)">
@@ -3118,7 +2982,7 @@
             <div class="content scrollable">
                 <h2 class="lang" data-en="Silent Meditation Retreat" data-ru="Тихий медитационный ретрит">Silent Meditation Retreat</h2>
                 <p style="font-size: 14px; color: #7F8C8D;">
-                    📅 <span class="lang" data-en="Fri-Sun, Nov 29-Dec 1" data-ru="Пт-Вс, 29 ноя - 1 дек">Fri-Sun, Nov 29-Dec 1</span> • 📍 <span class="lang" data-en="Lower Austria (1.5h from Vienna)" data-ru="Подмосковье (1.5ч от Москвы)">Lower Austria (1.5h from Vienna)</span>
+                    📅 Fri-Sun, Nov 29-Dec 1 • 📍 Lower Austria (1.5h <span class="lang" data-en="from Vienna" data-ru="от Вены">from Vienna</span>)
                 </p>
 
                 <div class="tab-nav" style="margin-top: 24px;">
@@ -3149,11 +3013,11 @@
                     <div class="summary-box">
                         <div class="summary-row">
                             <span class="lang" data-en="Retreat Package" data-ru="Пакет ретрита">Retreat Package</span>
-                            <span class="lang" data-en="€450" data-ru="₽45000">€450</span>
+                            <span>€450</span>
                         </div>
                         <div class="summary-row total">
                             <span class="lang" data-en="Subtotal:" data-ru="Промежуточный итог:">Subtotal:</span>
-                            <span class="lang" data-en="€450" data-ru="₽45000">€450</span>
+                            <span>€450</span>
                         </div>
                     </div>
                 </div>
@@ -3165,14 +3029,14 @@
                     <div class="transport-option selected">
                         <div class="transport-header">
                             <div class="transport-route">🚆 <span class="lang" data-en="Train" data-ru="Поезд">Train</span></div>
-                            <div class="transport-price"><span class="lang" data-en="€38" data-ru="₽3800">€38</span></div>
+                            <div class="transport-price">€38</div>
                         </div>
                         <div class="transport-details">
                             <strong><span class="lang" data-en="Friday Departure:" data-ru="Отправление в пятницу:">Friday Departure:</span></strong><br>
-                            <span class="lang" data-en="Vienna Hauptbahnhof → St. Pölten" data-ru="Москва Курская → Сергиев Посад">Vienna Hauptbahnhof → St. Pölten</span><br>
+                            Vienna Hauptbahnhof → St. Pölten<br>
                             15:42 - 16:55 (1h 13min)<br><br>
                             <strong><span class="lang" data-en="Sunday Return:" data-ru="Возвращение в воскресенье:">Sunday Return:</span></strong><br>
-                            <span class="lang" data-en="St. Pölten → Vienna Hauptbahnhof" data-ru="Сергиев Посад → Москва Курская">St. Pölten → Vienna Hauptbahnhof</span><br>
+                            St. Pölten → Vienna Hauptbahnhof<br>
                             15:05 - 16:18 (1h 13min)
                         </div>
                         <div style="margin-top: 12px;">
@@ -3189,7 +3053,7 @@
                                     <div class="checkbox-label">
                                         <span class="lang" data-en="+ Shuttle from St. Pölten station" data-ru="+ Трансфер от станции">+ Shuttle from St. Pölten station</span>
                                     </div>
-                                    <div class="checkbox-price"><span class="lang" data-en="+€15" data-ru="+₽1500">+€15</span></div>
+                                    <div class="checkbox-price">+€15</div>
                                 </label>
                             </div>
                         </div>
@@ -3223,18 +3087,18 @@
                             <div>
                                 <div class="booking-name lang" data-en="Weekly Meditation Class" data-ru="Еженедельный класс медитации">Weekly Meditation Class</div>
                                 <div class="booking-details">
-                                    <span class="lang" data-en="Vienna Center • Every Wednesday 19:00" data-ru="Центр Москвы • Каждую среду 19:00">Vienna Center • Every Wednesday 19:00</span>
+                                    <span class="lang" data-en="Vienna Center • Every Wednesday 19:00" data-ru="Центр Вены • Каждую среду 19:00">Vienna Center • Every Wednesday 19:00</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="booking-price"><span class="lang" data-en="€15" data-ru="₽1500">€15</span><span style="font-size: 14px;" class="lang" data-en="/class" data-ru="/класс">/class</span></div>
+                        <div class="booking-price">€15<span style="font-size: 14px;">/class</span></div>
                         <div class="checkbox-group">
                             <label class="checkbox-item">
                                 <input type="checkbox">
                                 <div class="checkbox-label">
                                     <span class="lang" data-en="Register for 4-week series (Dec)" data-ru="Записаться на серию 4 недели (дек)">Register for 4-week series (Dec)</span>
                                 </div>
-                                <div class="checkbox-price"><span class="lang" data-en="€50" data-ru="₽5000">€50</span></div>
+                                <div class="checkbox-price">€50</div>
                             </label>
                         </div>
                     </div>
@@ -3249,14 +3113,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="booking-price"><span class="lang" data-en="€85" data-ru="₽8500">€85</span></div>
+                        <div class="booking-price">€85</div>
                         <div class="checkbox-group">
                             <label class="checkbox-item">
                                 <input type="checkbox">
                                 <div class="checkbox-label">
                                     <span class="lang" data-en="Register for workshop" data-ru="Записаться на воркшоп">Register for workshop</span>
                                 </div>
-                                <div class="checkbox-price"><span class="lang" data-en="+€85" data-ru="+₽8500">+€85</span></div>
+                                <div class="checkbox-price">+€85</div>
                             </label>
                         </div>
                     </div>
@@ -3288,18 +3152,18 @@
                     <div style="margin-top: 16px; font-size: 14px; color: #5A6C7D; line-height: 2;">
                         <div>🤫 <span class="lang" data-en="Silent Meditation Retreat" data-ru="Тихий медитационный ретрит">Silent Meditation Retreat</span></div>
                         <div>📅 <span class="lang" data-en="Fri-Sun, Nov 29-Dec 1" data-ru="Пт-Вс, 29 нояб-1 дек">Fri-Sun, Nov 29-Dec 1</span></div>
-                        <div>📍 <span class="lang" data-en="Lower Austria" data-ru="Подмосковье">Lower Austria</span></div>
+                        <div>📍 Lower Austria</div>
                         <div>🚆 <span class="lang" data-en="Train tickets included" data-ru="Билеты на поезд включены">Train tickets included</span></div>
-                        <div>💰 <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span> <span class="lang" data-en="€488" data-ru="₽48800">€488</span></div>
+                        <div>💰 <span class="lang" data-en="Total:" data-ru="Итого:">Total:</span> €488</div>
                     </div>
                     <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E8E8E8;">
-                        <div style="font-size: 13px; color: #00C896; margin-bottom: 8px;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
                             ✓ <span class="lang" data-en="Confirmation & e-tickets sent" data-ru="Подтверждение и е-билеты отправлены">Confirmation & e-tickets sent</span>
                         </div>
-                        <div style="font-size: 13px; color: #00C896; margin-bottom: 8px;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
                             ✓ <span class="lang" data-en="Pre-retreat guide emailed" data-ru="Гид перед ретритом отправлен">Pre-retreat guide emailed</span>
                         </div>
-                        <div style="font-size: 13px; color: #00C896;">
+                        <div style="font-size: 13px; color: #00A878;">
                             ✓ <span class="lang" data-en="Added to calendar" data-ru="Добавлено в календарь">Added to calendar</span>
                         </div>
                     </div>
@@ -3328,12 +3192,12 @@
                 <div class="diagnosis-card">
                     <div class="diagnosis-header">
                         <div class="diagnosis-icon">🌍</div>
-                        <div class="diagnosis-title lang" data-en="Ready for Complete Reset?" data-ru="Готовы к полной перезагрузке?">Ready for Complete Reset?</div>
+                        <div class="diagnosis-title lang" data-en="Time for Complete Reset" data-ru="Время для полной перезагрузки">Time for Complete Reset</div>
                     </div>
                     <div class="diagnosis-text lang"
-                        data-en="A 3-week immersion is perfect for building your wellness foundation from the ground up. Transform your daily habits and return home renewed."
-                        data-ru="3-недельное погружение идеально для выстраивания основ вашего здоровья с нуля. Преобразите свои повседневные привычки и вернитесь обновленным.">
-                        A 3-week immersion is perfect for building your wellness foundation from the ground up. Transform your daily habits and return home renewed.
+                        data-en="Your patterns show you're ready for a life-changing experience. A 3-week immersion will rebuild your wellness foundation from the ground up."
+                        data-ru="Ваши паттерны показывают, что вы готовы к жизнеменяющему опыту. 3-недельное погружение восстановит основы вашего здоровья с нуля.">
+                        Your patterns show you're ready for a life-changing experience. A 3-week immersion will rebuild your wellness foundation from the ground up.
                     </div>
                 </div>
 
@@ -3378,15 +3242,15 @@
                 <div class="header-icon" onclick="goToScreen(30)">←</div>
             </div>
             <div class="content scrollable">
-                <div style="border: 3px solid #00C896; border-radius: 16px; padding: 20px; background: white;">
+                <div style="border: 3px solid #00A878; border-radius: 16px; padding: 20px; background: white;">
                     <div class="match-badge">⭐ 96% Perfect Match</div>
                     
                     <div style="display: flex; align-items: center; margin: 16px 0;">
                         <div style="font-size: 48px; margin-right: 16px;">🌴</div>
                         <div>
-                            <h3 style="margin: 0;" class="lang" data-en="21-Day Bali Transformation" data-ru="21-дневная трансформация на Алтае">21-Day Bali Transformation</h3>
+                            <h3 style="margin: 0;" class="lang" data-en="21-Day Bali Transformation" data-ru="21-дневная трансформация на Бали">21-Day Bali Transformation</h3>
                             <div style="font-size: 14px; color: #7F8C8D;">
-                                <span class="lang" data-en="Ubud, Bali" data-ru="Горный Алтай">Ubud, Bali</span> • <span class="lang" data-en="Jan 15 - Feb 4" data-ru="15 янв - 4 фев">Jan 15 - Feb 4</span>
+                                Ubud, Bali • <span class="lang" data-en="Jan 15 - Feb 4" data-ru="15 янв - 4 фев">Jan 15 - Feb 4</span>
                             </div>
                         </div>
                     </div>
@@ -3400,7 +3264,7 @@
                         <li class="lang" data-en="Small group (max 12 people)" data-ru="Малая группа (макс 12 человек)">Small group (max 12 people)</li>
                     </ul>
 
-                    <div class="booking-price" style="text-align: center; margin: 20px 0;"><span class="lang" data-en="€2,800" data-ru="₽180000">€2,800</span></div>
+                    <div class="booking-price" style="text-align: center; margin: 20px 0;">€2,800</div>
                     
                     <button class="btn btn-primary" onclick="goToScreen(32)">
                         <span class="lang" data-en="Book This Journey →" data-ru="Забронировать →">Book This Journey →</span>
@@ -3459,11 +3323,11 @@
                     <div class="summary-box">
                         <div class="summary-row">
                             <span class="lang" data-en="21-Day Program" data-ru="21-дневная программа">21-Day Program</span>
-                            <span class="lang" data-en="€2,800" data-ru="₽180000">€2,800</span>
+                            <span>€2,800</span>
                         </div>
                         <div class="summary-row total">
                             <span class="lang" data-en="Subtotal:" data-ru="Промежуточный итог:">Subtotal:</span>
-                            <span class="lang" data-en="€2,800" data-ru="₽180000">€2,800</span>
+                            <span>€2,800</span>
                         </div>
                     </div>
                 </div>
@@ -3475,12 +3339,12 @@
                     <div class="transport-option selected">
                         <div class="transport-header">
                             <div class="transport-route">✈️ <span class="lang" data-en="Economy Class" data-ru="Эконом класс">Economy Class</span></div>
-                            <div class="transport-price"><span class="lang" data-en="€850" data-ru="₽35000">€850</span></div>
+                            <div class="transport-price">€850</div>
                         </div>
                         <div class="transport-details">
-                            <strong><span class="lang" data-en="Outbound:" data-ru="Туда:">Outbound:</span></strong> <span class="lang" data-en="Jan 14, Vienna → Singapore → Bali" data-ru="14 янв, Москва → Горно-Алтайск">Jan 14, Vienna → Singapore → Bali</span><br>
+                            <strong><span class="lang" data-en="Outbound:" data-ru="Туда:">Outbound:</span></strong> Jan 14, Vienna → Singapore → Bali<br>
                             <span class="lang" data-en="Depart 09:30, Arrive 18:45 next day (1 stop)" data-ru="Отправление 09:30, прибытие 18:45 след. день">Depart 09:30, Arrive 18:45 next day (1 stop)</span><br><br>
-                            <strong><span class="lang" data-en="Return:" data-ru="Обратно:">Return:</span></strong> <span class="lang" data-en="Feb 5, Bali → Singapore → Vienna" data-ru="5 фев, Горно-Алтайск → Москва">Feb 5, Bali → Singapore → Vienna</span><br>
+                            <strong><span class="lang" data-en="Return:" data-ru="Обратно:">Return:</span></strong> Feb 5, Bali → Singapore → Vienna<br>
                             <span class="lang" data-en="Depart 23:00, Arrive 15:30 next day" data-ru="Отправление 23:00, прибытие 15:30">Depart 23:00, Arrive 15:30 next day</span>
                         </div>
                     </div>
@@ -3488,7 +3352,7 @@
                     <div class="transport-option">
                         <div class="transport-header">
                             <div class="transport-route">✈️ <span class="lang" data-en="Business Class" data-ru="Бизнес класс">Business Class</span> 👑</div>
-                            <div class="transport-price"><span class="lang" data-en="€2,400" data-ru="₽120000">€2,400</span></div>
+                            <div class="transport-price">€2,400</div>
                         </div>
                         <div class="transport-details">
                             <span class="lang"
@@ -3505,7 +3369,7 @@
                             <div class="checkbox-label">
                                 <span class="lang" data-en="+ Airport transfers (Vienna & Bali)" data-ru="+ Трансферы в аэропорт">+ Airport transfers (Vienna & Bali)</span>
                             </div>
-                            <div class="checkbox-price"><span class="lang" data-en="+€120" data-ru="+₽12000">+€120</span></div>
+                            <div class="checkbox-price">+€120</div>
                         </label>
                     </div>
                 </div>
@@ -3555,7 +3419,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="service-price"><span class="lang" data-en="+€600" data-ru="+₽60000">+€600</span></div>
+                            <div class="service-price">+€600</div>
                         </div>
 
                         <div class="service-item">
@@ -3572,7 +3436,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="service-price"><span class="lang" data-en="+€450" data-ru="+₽45000">+€450</span></div>
+                            <div class="service-price">+€450</div>
                         </div>
 
                         <div class="service-item">
@@ -3589,7 +3453,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="service-price"><span class="lang" data-en="+€350" data-ru="+₽35000">+€350</span></div>
+                            <div class="service-price">+€350</div>
                         </div>
 
                         <button class="btn btn-primary" onclick="showPremiumConcierge()">
@@ -3614,28 +3478,28 @@
                 <div class="success-icon">🎉</div>
                 <h1 class="lang" data-en="Your Transformation Awaits!" data-ru="Ваша трансформация ждет!">Your Transformation Awaits!</h1>
                 <p style="margin-top: 16px; font-size: 16px; color: #5A6C7D;">
-                    <span class="lang" data-en="21 days in Bali - your life will never be the same" data-ru="21 день на Алтае - ваша жизнь никогда не будет прежней">21 days in Bali - your life will never be the same</span> 🌴
+                    <span class="lang" data-en="21 days in Bali - your life will never be the same" data-ru="21 день на Бали - ваша жизнь никогда не будет прежней">21 days in Bali - your life will never be the same</span> 🌴
                 </p>
                 
                 <div style="background: #F8F9FA; border-radius: 16px; padding: 24px; margin-top: 32px; text-align: left; width: 100%;">
                     <h3>📋 <span class="lang" data-en="Complete Package" data-ru="Полный пакет">Complete Package</span></h3>
                     <div style="margin-top: 16px; font-size: 14px; color: #5A6C7D; line-height: 2;">
-                        <div>🌴 <span class="lang" data-en="21-Day Bali Transformation" data-ru="21-дневная трансформация на Алтае">21-Day Bali Transformation</span></div>
+                        <div>🌴 21-Day Bali Transformation</div>
                         <div>📅 <span class="lang" data-en="Jan 15 - Feb 4, 2025" data-ru="15 янв - 4 фев 2025">Jan 15 - Feb 4, 2025</span></div>
                         <div>✈️ <span class="lang" data-en="Round-trip flights (Economy)" data-ru="Авиабилеты туда-обратно">Round-trip flights (Economy)</span></div>
                         <div>🚗 <span class="lang" data-en="Airport transfers included" data-ru="Трансферы включены">Airport transfers included</span></div>
                         <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #E8E8E8;">
-                            <strong><span class="lang" data-en="Total Investment:" data-ru="Итоговая инвестиция:">Total Investment:</span> <span class="lang" data-en="€3,770" data-ru="₽250000">€3,770</span></strong>
+                            <strong><span class="lang" data-en="Total Investment:" data-ru="Итоговая инвестиция:">Total Investment:</span> €3,770</strong>
                         </div>
                     </div>
                     <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E8E8E8;">
-                        <div style="font-size: 13px; color: #00C896; margin-bottom: 8px;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
                             ✓ <span class="lang" data-en="All confirmations sent" data-ru="Все подтверждения отправлены">All confirmations sent</span>
                         </div>
-                        <div style="font-size: 13px; color: #00C896; margin-bottom: 8px;">
+                        <div style="font-size: 13px; color: #00A878; margin-bottom: 8px;">
                             ✓ <span class="lang" data-en="Pre-departure guide (90 days before)" data-ru="Гид перед отъездом">Pre-departure guide (90 days before)</span>
                         </div>
-                        <div style="font-size: 13px; color: #00C896;">
+                        <div style="font-size: 13px; color: #00A878;">
                             ✓ <span class="lang" data-en="Concierge available now" data-ru="Консьерж доступен сейчас">Concierge available now</span>
                         </div>
                     </div>
@@ -3682,26 +3546,20 @@
             });
         }
 
-        function goToScreen(screenId) {
+        function goToScreen(screenNumber) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const screen = document.getElementById('screen' + screenId);
+            const screen = document.getElementById('screen' + screenNumber);
             if (screen) {
                 screen.classList.add('active');
-                currentScreen = screenId;
+                currentScreen = screenNumber;
                 const scrollable = screen.querySelector('.scrollable');
                 if (scrollable) scrollable.scrollTop = 0;
 
                 // Auto-advance for loading screens
-                if (screenId == 4) setTimeout(() => goToScreen(5), 3000);
-                if (screenId == 12) setTimeout(() => goToScreen(13), 3000);
-                if (screenId == 22) setTimeout(() => goToScreen(23), 3000);
+                if (screenNumber === 4) setTimeout(() => goToScreen(5), 3000);
+                if (screenNumber === 12) setTimeout(() => goToScreen(13), 3000);
+                if (screenNumber === 22) setTimeout(() => goToScreen(23), 3000);
             }
-        }
-
-        function selectMood(mood) {
-            // Store mood for personalization (future use)
-            window.selectedMood = mood;
-            goToScreen('2b');
         }
 
         function selectPath(path) {
@@ -3737,7 +3595,7 @@
             if (elem.classList.contains('selected')) {
                 elem.classList.remove('selected');
                 selectedGoals--;
-            } else {
+            } else if (selectedGoals < 3) {
                 elem.classList.add('selected');
                 selectedGoals++;
             }
@@ -3756,24 +3614,6 @@
             });
             elem.classList.add('selected');
             elem.querySelector('input[type="radio"]').checked = true;
-        }
-
-        function toggleCheckbox(elem, event) {
-            const checkbox = elem.querySelector('input[type="checkbox"]');
-            if (event && event.target === checkbox) {
-                if (checkbox.checked) {
-                    elem.classList.add('selected');
-                } else {
-                    elem.classList.remove('selected');
-                }
-            } else {
-                checkbox.checked = !checkbox.checked;
-                if (checkbox.checked) {
-                    elem.classList.add('selected');
-                } else {
-                    elem.classList.remove('selected');
-                }
-            }
         }
 
         function selectTransport(elem) {
@@ -3830,7 +3670,7 @@
                                     <div class="service-name">${currentLang === 'en' ? 'Private Driver' : 'Личный водитель'}</div>
                                     <div class="service-desc">${currentLang === 'en' ? 'Mercedes S-Class, door-to-door' : 'Mercedes S-Class, от двери до двери'}</div>
                                 </div>
-                                <div class="service-price"><span class="lang" data-en="+€80" data-ru="+₽8000">+€80</span></div>
+                                <div class="service-price">+€80</div>
                             </div>
                             <div class="service-item">
                                 <div class="service-icon">🤵</div>

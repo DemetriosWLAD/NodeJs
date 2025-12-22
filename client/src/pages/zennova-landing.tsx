@@ -766,23 +766,23 @@ export default function ZennovaLanding() {
                                     
                                     <div className="zn-plan-selector">
                                         <p style={{ fontSize: '14px', color: '#5A6C7D', marginBottom: '12px' }}>
-                                            {lang === 'en' ? 'Optional: Lock in an Early Bird plan' : 'Опционально: Зафиксировать Early Bird план'}
+                                            {{ en: 'Optional: Lock in an Early Bird plan', de: 'Optional: Early Bird Plan sichern', fr: 'Optionnel: Réserver un plan Early Bird', ru: 'Опционально: Зафиксировать Early Bird план' }[lang]}
                                         </p>
                                         <div className="zn-plan-options">
                                             <label className={`zn-plan-option ${selectedPlan === 'none' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'none'} onChange={() => setSelectedPlan('none')} />
-                                                <span className="zn-plan-option-name">{lang === 'en' ? 'Just Waitlist' : 'Только лист ожидания'}</span>
-                                                <span className="zn-plan-option-price">{lang === 'en' ? 'Free' : 'Бесплатно'}</span>
+                                                <span className="zn-plan-option-name">{planNames.none}</span>
+                                                <span className="zn-plan-option-price">{planDetails.none.split(' — ')[0]}</span>
                                             </label>
                                             <label className={`zn-plan-option ${selectedPlan === 'standard' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'standard'} onChange={() => setSelectedPlan('standard')} />
                                                 <span className="zn-plan-option-name">Standard</span>
-                                                <span className="zn-plan-option-price">€5/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#00C896' }}>{lang === 'en' ? 'first year' : 'первый год'}</span></span>
+                                                <span className="zn-plan-option-price">{planDetails.standard}</span>
                                             </label>
                                             <label className={`zn-plan-option ${selectedPlan === 'premium' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'premium'} onChange={() => setSelectedPlan('premium')} />
                                                 <span className="zn-plan-option-name">Premium</span>
-                                                <span className="zn-plan-option-price">€17.50/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#8B5CF6' }}>{lang === 'en' ? '50% off 6 mo' : 'скидка 50% 6 мес'}</span></span>
+                                                <span className="zn-plan-option-price">{planDetails.premium}</span>
                                             </label>
                                         </div>
                                     </div>

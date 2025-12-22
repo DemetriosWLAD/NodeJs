@@ -222,13 +222,6 @@ export default function ZennovaLanding() {
                 className="zn-hero" 
                 id="hero" 
                 data-testid="section-hero"
-                style={{
-                    height: '70vh',
-                    maxHeight: '70vh',
-                    minHeight: '500px',
-                    flexGrow: 0,
-                    flexShrink: 0
-                }}
             >
                 <div className="zn-hero-content">
                     <div className="zn-hero-badge" data-testid="hero-badge">

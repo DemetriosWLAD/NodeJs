@@ -75,16 +75,12 @@ export default function ZennovaLanding() {
 
     const planNamesI18n: Record<string, Record<PlanType, string>> = {
         en: { none: 'Waitlist Only', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
-        de: { none: 'Nur Warteliste', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
-        fr: { none: 'Liste d\'attente', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
         ru: { none: 'Только лист ожидания', basic: 'Basic', standard: 'Standard', premium: 'Premium' }
     };
     const planNames = planNamesI18n[lang] || planNamesI18n.en;
 
     const planDetailsI18n: Record<string, Record<PlanType, string>> = {
         en: { none: 'Free — no commitment', basic: 'Free', standard: '€5/month for first year', premium: '€17.50/month for first 6 months (50% off)' },
-        de: { none: 'Kostenlos — ohne Verpflichtung', basic: 'Kostenlos', standard: '€5/Monat für das erste Jahr', premium: '€17.50/Monat für die ersten 6 Monate (50% Rabatt)' },
-        fr: { none: 'Gratuit — sans engagement', basic: 'Gratuit', standard: '€5/mois la première année', premium: '€17.50/mois les 6 premiers mois (50% de réduction)' },
         ru: { none: 'Бесплатно — без обязательств', basic: 'Бесплатно', standard: '€5/мес первый год', premium: '€17.50/мес первые 6 месяцев (скидка 50%)' }
     };
     const planDetails = planDetailsI18n[lang] || planDetailsI18n.en;
@@ -168,16 +164,6 @@ export default function ZennovaLanding() {
                                 onClick={() => setLang('en')}
                                 data-testid="lang-en"
                             >EN</button>
-                            <button 
-                                className={`zn-lang-btn ${lang === 'de' ? 'active' : ''}`}
-                                onClick={() => setLang('de')}
-                                data-testid="lang-de"
-                            >DE</button>
-                            <button 
-                                className={`zn-lang-btn ${lang === 'fr' ? 'active' : ''}`}
-                                onClick={() => setLang('fr')}
-                                data-testid="lang-fr"
-                            >FR</button>
                             <button 
                                 className={`zn-lang-btn ${lang === 'ru' ? 'active' : ''}`}
                                 onClick={() => setLang('ru')}
@@ -276,10 +262,6 @@ export default function ZennovaLanding() {
                         <div className="zn-trust-item">
                             <span className="zn-trust-icon">✨</span>
                             <span>{waitlistCount.toLocaleString()} {t.hero.earlyAdopters}</span>
-                        </div>
-                        <div className="zn-trust-item">
-                            <span className="zn-trust-icon">🔒</span>
-                            <span>{t.hero.privacy}</span>
                         </div>
                     </div>
                 </div>
@@ -420,10 +402,6 @@ export default function ZennovaLanding() {
                         <div className="zn-stat-card" data-testid="stat-3">
                             <div className="zn-stat-value">50+</div>
                             <div className="zn-stat-desc">{t.trust.integrations}</div>
-                        </div>
-                        <div className="zn-stat-card" data-testid="stat-4">
-                            <div className="zn-stat-value">100%</div>
-                            <div className="zn-stat-desc">{t.trust.privacyFocused}</div>
                         </div>
                     </div>
                     <div className="zn-integrations">

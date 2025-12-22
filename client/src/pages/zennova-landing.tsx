@@ -73,19 +73,21 @@ export default function ZennovaLanding() {
         return () => clearInterval(interval);
     }, []);
 
-    const planNames = {
-        'none': lang === 'en' ? 'Waitlist Only' : 'Только лист ожидания',
-        'basic': 'Basic',
-        'standard': 'Standard',
-        'premium': 'Premium'
+    const planNamesI18n: Record<string, Record<PlanType, string>> = {
+        en: { none: 'Waitlist Only', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
+        de: { none: 'Nur Warteliste', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
+        fr: { none: 'Liste d\'attente', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
+        ru: { none: 'Только лист ожидания', basic: 'Basic', standard: 'Standard', premium: 'Premium' }
     };
+    const planNames = planNamesI18n[lang] || planNamesI18n.en;
 
-    const planDetails = {
-        'none': lang === 'en' ? 'Free — no commitment' : 'Бесплатно — без обязательств',
-        'basic': lang === 'en' ? 'Free' : 'Бесплатно',
-        'standard': lang === 'en' ? '€5/month for first year' : '€5/мес первый год',
-        'premium': lang === 'en' ? '€17.50/month for first 6 months (50% off)' : '€17.50/мес первые 6 месяцев (скидка 50%)'
+    const planDetailsI18n: Record<string, Record<PlanType, string>> = {
+        en: { none: 'Free — no commitment', basic: 'Free', standard: '€5/month for first year', premium: '€17.50/month for first 6 months (50% off)' },
+        de: { none: 'Kostenlos — ohne Verpflichtung', basic: 'Kostenlos', standard: '€5/Monat für das erste Jahr', premium: '€17.50/Monat für die ersten 6 Monate (50% Rabatt)' },
+        fr: { none: 'Gratuit — sans engagement', basic: 'Gratuit', standard: '€5/mois la première année', premium: '€17.50/mois les 6 premiers mois (50% de réduction)' },
+        ru: { none: 'Бесплатно — без обязательств', basic: 'Бесплатно', standard: '€5/мес первый год', premium: '€17.50/мес первые 6 месяцев (скидка 50%)' }
     };
+    const planDetails = planDetailsI18n[lang] || planDetailsI18n.en;
 
     const openSignup = (plan: PlanType) => {
         setSelectedPlan(plan);
@@ -114,16 +116,22 @@ export default function ZennovaLanding() {
                 setFormState('success');
                 setWaitlistCount(prev => prev + 1);
                 toast({
-                    title: "Welcome to ZenNova! 🎉",
-                    description: "Check your email for a welcome message.",
+                    title: t.modal.successTitle,
+                    description: t.modal.successText,
                 });
             } else {
                 throw new Error(data.error || 'Failed to signup');
             }
         } catch (error: any) {
+            const errorMsgs: Record<string, { title: string; desc: string }> = {
+                en: { title: "Oops!", desc: "Something went wrong. Please try again." },
+                de: { title: "Ups!", desc: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut." },
+                fr: { title: "Oups!", desc: "Une erreur s'est produite. Veuillez réessayer." },
+                ru: { title: "Ой!", desc: "Что-то пошло не так. Попробуйте ещё раз." }
+            };
             toast({
-                title: "Oops!",
-                description: error.message || "Something went wrong. Please try again.",
+                title: errorMsgs[lang]?.title || errorMsgs.en.title,
+                description: error.message || errorMsgs[lang]?.desc || errorMsgs.en.desc,
                 variant: "destructive",
             });
             setFormState('idle');
@@ -160,6 +168,16 @@ export default function ZennovaLanding() {
                                 onClick={() => setLang('en')}
                                 data-testid="lang-en"
                             >EN</button>
+                            <button 
+                                className={`zn-lang-btn ${lang === 'de' ? 'active' : ''}`}
+                                onClick={() => setLang('de')}
+                                data-testid="lang-de"
+                            >DE</button>
+                            <button 
+                                className={`zn-lang-btn ${lang === 'fr' ? 'active' : ''}`}
+                                onClick={() => setLang('fr')}
+                                data-testid="lang-fr"
+                            >FR</button>
                             <button 
                                 className={`zn-lang-btn ${lang === 'ru' ? 'active' : ''}`}
                                 onClick={() => setLang('ru')}
@@ -306,13 +324,6 @@ export default function ZennovaLanding() {
                             </div>
                         ))}
                     </div>
-                    <div className="zn-privacy-badge" data-testid="privacy-badge">
-                        <span className="zn-privacy-icon">🔒</span>
-                        <div>
-                            <strong>{t.solution.privacy.title}</strong>
-                            <p>{t.solution.privacy.text}</p>
-                        </div>
-                    </div>
                 </div>
             </AnimatedSection>
 
@@ -408,20 +419,6 @@ export default function ZennovaLanding() {
                             <div className="zn-integration-badge">Whoop</div>
                             <div className="zn-integration-badge">Oura</div>
                             <div className="zn-integration-badge">Google Fit</div>
-                        </div>
-                    </div>
-                    <div className="zn-security-badges">
-                        <div className="zn-security-badge">
-                            <span>🔐</span>
-                            <span>{t.trust.bankLevel}</span>
-                        </div>
-                        <div className="zn-security-badge">
-                            <span>🇪🇺</span>
-                            <span>{t.trust.gdpr}</span>
-                        </div>
-                        <div className="zn-security-badge">
-                            <span>🚫</span>
-                            <span>{t.trust.neverSell}</span>
                         </div>
                     </div>
                 </div>
@@ -699,7 +696,7 @@ export default function ZennovaLanding() {
                 <div className="zn-container">
                     <div className="zn-footer-content">
                         <div className="zn-footer-brand">
-                            <span className="zn-footer-logo">ZenNova</span>
+                            <span className="zn-footer-logo">ZenNova.App</span>
                             <p>{t.footer.tagline}</p>
                             <p style={{ marginTop: '12px', fontSize: '14px' }}>
                                 <a href="mailto:hello@zennova.app" style={{ color: 'var(--zn-primary)' }}>hello@zennova.app</a>
@@ -825,7 +822,7 @@ export default function ZennovaLanding() {
                             <iframe 
                                 src="/demo.html" 
                                 className="zn-demo-iframe"
-                                title="ZenNova Interactive Demo"
+                                title="ZenNova.App Interactive Demo"
                                 data-testid="demo-iframe"
                             />
                         </div>

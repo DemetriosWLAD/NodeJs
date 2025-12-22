@@ -3,10 +3,522 @@ import '@/styles/zennova.css';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 import { motion, useInView } from 'framer-motion';
-import { translations, Language } from '@/lib/translations';
 
 type PlanType = 'none' | 'basic' | 'standard' | 'premium';
+type Language = 'en' | 'ru';
 
+const translations = {
+    en: {
+        nav: {
+            howItWorks: "How It Works",
+            features: "Features",
+            pricing: "Pricing",
+            community: "Community",
+            joinWaitlist: "Join Waitlist"
+        },
+        hero: {
+            badge: "The Operating System for Wellness",
+            title1: "From signal to",
+            title2: "booking",
+            title3: "in one click.",
+            metaExplainer: "Not another tracker. Not another booking site. ZenNova is your wellness OS — one platform that reads your body, decides what you need, and books it for you.",
+            subtitle: "Body signals → Personal route → Hotel, retreat, flight — booked in 30 seconds. Replace 10+ apps with one intelligent hub.",
+            cta: "Start Your Journey",
+            demo: "See How It Works",
+            countries: "47 countries",
+            earlyAdopters: "early adopters",
+            privacy: "Privacy-first"
+        },
+        problem: {
+            label: "The Problem",
+            title: "Sound Familiar?",
+            subtitle: "You're tracking everything. But nothing feels connected.",
+            cards: [
+                { icon: "📱", title: "App Overload", text: "10+ apps for fitness, sleep, nutrition, meditation... yet nothing talks to each other." },
+                { icon: "🔍", title: "Hours of Research", text: "Finding the right retreat, class, or wellness experience takes forever. Too many options, no guidance." },
+                { icon: "📊", title: "Data Without Action", text: "You have all the numbers — HRV, steps, calories — but what should you actually DO with them?" },
+                { icon: "😤", title: "Scattered Habits", text: "Your wellness routine feels fragmented. Tracking becomes a chore, not a lifestyle." }
+            ]
+        },
+        solution: {
+            label: "The Solution",
+            title: "One Window for Everything",
+            subtitle: "Wellness apps + Social network + Booking platform — all in one place",
+            steps: [
+                { title: "Connect", text: "Link all your devices and apps. Apple Health, Garmin, Whoop, Oura — unified in one window." },
+                { title: "Detect", text: "AI reads your body signals: sleep, HRV, activity, recovery. It understands what you need." },
+                { title: "Route", text: "Get optimal recovery routes: spa day today, weekend retreat, or a wellness journey abroad." },
+                { title: "Book", text: "Hotel, retreat, program + flights and trains — all booked in one click. No more separate apps." },
+                { title: "Share", text: "Connect with the community, share your journey, find like-minded wellness enthusiasts." }
+            ],
+            privacy: {
+                title: "Your data stays yours.",
+                text: "Bank-level encryption. GDPR compliant. We never sell your information."
+            }
+        },
+        story: {
+            label: "Real Stories",
+            title: "From Burnout to Balance",
+            subtitle: "See how ZenNova transforms wellness journeys",
+            name: "Maria, 34",
+            tag: "Wellness Warrior",
+            quote: "I was using 8 different apps. Sleep tracker, nutrition app, fitness tracker, meditation timer... Nothing connected. I spent hours researching retreats, reading reviews, comparing prices.",
+            after: "After ZenNova",
+            result: "One app. One dashboard. AI that actually understands my goals. Last week, it suggested a yoga retreat in Portugal that matched my schedule, budget, AND fitness level. Booked it in 30 seconds.",
+            stats: [
+                { number: "8→1", label: "Apps replaced" },
+                { number: "5h", label: "Saved weekly" },
+                { number: "30s", label: "To book retreat" }
+            ]
+        },
+        features: {
+            label: "Your Outcomes",
+            title: "Finally! A Universal Solution",
+            subtitle: "Stop tracking. Start navigating. Here's what you'll achieve:",
+            cards: [
+                { icon: "🗺️", title: "Know Exactly What You Need", text: "AI analyzes your body signals and tells you what to do — not just what's wrong. Wake up knowing if you need a spa day, a yoga session, or a weekend retreat.", list: ["Reduce stress by 40%", "Sleep 2h+ longer", "No more guessing"] },
+                { icon: "⚡", title: "Book Everything in 30 Seconds", text: "See the perfect retreat? One tap and you've booked the room, the flights, and the wellness program. Done in 30 seconds.", list: ["5+ hours saved weekly", "Zero app switching", "Instant confirmation"] },
+                { icon: "💚", title: "Replace 8 Apps with 1", text: "Stop juggling wellness trackers, booking sites, and fitness communities. One window does it all. Finally, simplicity.", list: ["8 apps → 1", "€50+/month saved", "All data in one place"] }
+            ]
+        },
+        trust: {
+            earlyAdopters: "Early Adopters",
+            countries: "Countries",
+            integrations: "Device Integrations",
+            privacyFocused: "Privacy Focused",
+            connectsWith: "Connects with your favorite devices",
+            bankLevel: "Bank-Level Encryption",
+            gdpr: "GDPR Compliant",
+            neverSell: "Never Sell Data"
+        },
+        privacy: {
+            label: "Your Data, Your Control",
+            title: "Privacy & Security",
+            subtitle: "We take your health data seriously",
+            items: [
+                { icon: "🔐", title: "End-to-End Encryption", text: "AES-256 encryption protects your data in transit and at rest", detail: "All your wellness data is encrypted using AES-256, the same standard used by banks and governments. Data is encrypted both during transmission (TLS 1.3) and when stored on our servers. Even our own team cannot access your unencrypted data." },
+                { icon: "🇪🇺", title: "GDPR & CCPA Compliant", text: "Full compliance with EU and California privacy regulations", detail: "We adhere to the strictest privacy regulations worldwide. This includes the EU General Data Protection Regulation (GDPR) and California Consumer Privacy Act (CCPA). You have full rights to access, correct, delete, and export your data." },
+                { icon: "🚫", title: "Never Sold to Third Parties", text: "Your data is yours. We never sell, share, or monetize it", detail: "Unlike many free apps, we don't sell your health data to advertisers, insurance companies, or data brokers. Your wellness journey is private. Our business model is based on subscriptions, not data exploitation." },
+                { icon: "🗑️", title: "Delete Anytime", text: "One-click data deletion. No questions asked", detail: "Request complete data deletion from your account settings. We'll permanently erase all your data within 30 days, including backups. No retention, no hidden copies, no questions asked." },
+                { icon: "👁️", title: "You Control Access", text: "Choose exactly what data to share with each service", detail: "Granular permission controls let you decide what data each connected service can access. Share your sleep data with one integration but not another. Revoke access anytime with a single tap." },
+                { icon: "🏢", title: "EU-Based Servers", text: "All data stored securely in European data centers", detail: "Your data never leaves the European Union. We use ISO 27001 certified data centers in Austria and Germany, ensuring the highest security standards and full GDPR compliance." }
+            ],
+            policyLink: "Read our Privacy Policy"
+        },
+        testimonials: {
+            label: "Real Results",
+            title: "What Early Users Say",
+            items: [
+                { quote: "I tried 8 wellness apps. ZenNova is the first that told me WHAT to do, not just what's wrong.", name: "Marcus T.", role: "Founder @ TechCo", result: "Reduced stress by 40% in 3 weeks" },
+                { quote: "Finally! One app instead of ten. Booked my first retreat in 30 seconds.", name: "Sarah L.", role: "Product Manager", result: "Sleep improved from 5.5h → 7.5h" },
+                { quote: "The AI actually understands my schedule and budget. Game changer.", name: "Anna K.", role: "Wellness Enthusiast", result: "Saved 5+ hours weekly on research" }
+            ]
+        },
+        ambassador: {
+            title: "Become an Ambassador",
+            subtitle: "Share wellness, earn rewards",
+            benefits: [
+                "Earn 20% commission on referrals",
+                "Early access to new features",
+                "Exclusive community events",
+                "Free Premium membership"
+            ],
+            cta: "Apply Now",
+            note: "Perfect for wellness coaches, fitness influencers, and health enthusiasts"
+        },
+        pricing: {
+            label: "Pricing",
+            title: "Choose Your Journey",
+            subtitle: "Start free. Upgrade anytime. Cancel anytime.",
+            basic: {
+                name: "Basic",
+                desc: "For curious explorers",
+                price: "Free",
+                period: "",
+                features: ["Connect fitness trackers", "5 AI questions/month", "Basic wellness tips", "Community access"],
+                cta: "Start Free"
+            },
+            standard: {
+                name: "Standard",
+                badge: "⭐ MOST POPULAR",
+                desc: "For serious enthusiasts",
+                price: "$10",
+                period: "per month",
+                earlyBird: "🎁 $5 a month for the first 12 months with Early Bird Plan",
+                features: ["All Basic Package features", "Personal route planning", "One-click booking", "Live journey support", "Share stories & photos", "Support 24/7"],
+                cta: "Get Early Bird Plan",
+                note: "Early Bird Plan available for the first 1,000 users only"
+            },
+            premium: {
+                name: "Premium",
+                desc: "For wellness warriors",
+                price: "$20",
+                period: "per month",
+                earlyBird: "🎁 $10 per month with Early Bird Plan",
+                features: ["All Standard Package features", "AI concierge 24/7", "VIP partner access", "Personal wellness manager", "Exclusive retreats", "Custom wellness programs"],
+                cta: "Get Early Bird Plan",
+                note: "Early Bird Plan available for the first 1,000 users only"
+            },
+            launch: "🚀 Launch: August 1, 2026"
+        },
+        community: {
+            label: "Community",
+            title: "Join the ZenNovation",
+            subtitle: "Connect with wellness warriors worldwide",
+            stats: [
+                { icon: "🌍", value: "47+", label: "Countries" },
+                { icon: "👥", value: "1.2K+", label: "Members" },
+                { icon: "💬", value: "5K+", label: "Posts shared" }
+            ],
+            features: [
+                { icon: "🏆", title: "Challenges", text: "Join monthly wellness challenges and compete with friends" },
+                { icon: "📸", title: "Share Journeys", text: "Post your retreat photos, workouts, and wellness wins" },
+                { icon: "🤝", title: "Find Partners", text: "Connect with like-minded people for group activities" },
+                { icon: "💡", title: "Get Inspired", text: "Discover tips, routines, and recommendations from the community" }
+            ],
+            cta: "Join Community"
+        },
+        feed: {
+            label: "Feed",
+            title: "What's Happening",
+            subtitle: "Real stories from our wellness community",
+            posts: [
+                { name: "Anna K.", location: "Bali, Indonesia", time: "2h ago", text: "Just finished a 7-day silent retreat. My mind has never been clearer! 🧘‍♀️ ZenNova found the perfect place for me.", likes: 234, comments: 45 },
+                { name: "Marco D.", location: "Vienna, Austria", time: "5h ago", text: "HRV up 23% after following AI recommendations for 3 weeks. This app actually works! 💪", likes: 189, comments: 32 },
+                { name: "Sarah L.", location: "Barcelona, Spain", time: "1d ago", text: "Booked a yoga retreat in 30 seconds. No more endless research. This is the future! 🌟", likes: 312, comments: 67 }
+            ],
+            viewMore: "Tell Us Your Story",
+            storyModal: {
+                title: "Share Your Story",
+                subtitle: "Share your story and we'll explain how ZenNova.App can help!",
+                namePlaceholder: "Your name",
+                emailPlaceholder: "your@email.com",
+                messagePlaceholder: "Tell us about your wellness journey, challenges, or goals...",
+                cta: "Send Story",
+                sending: "Sending...",
+                successTitle: "Thank you!",
+                successText: "We've received your story and will get back to you soon."
+            }
+        },
+        faq: {
+            label: "FAQ",
+            title: "Questions & Answers",
+            items: [
+                { q: "When will ZenNova launch?", a: "Beta access starts Winter 2025 for waitlist members. Full launch is planned for Spring 2026. Early adopters get lifetime pricing lock." },
+                { q: "Which fitness trackers do you support?", a: "We integrate with Apple Health, Google Fit, Garmin, Fitbit, Whoop, Oura, and 50+ other devices. Your data stays unified in one place." },
+                { q: "How does AI personalization work?", a: "Our AI analyzes your health data, goals, and preferences to provide tailored recommendations — from daily routines to retreat bookings. The more you use it, the smarter it gets." },
+                { q: "Is my health data secure?", a: "Absolutely. We use bank-level encryption, never sell your data, and are GDPR compliant. Your wellness data is yours alone." },
+                { q: "Can I cancel anytime?", a: "Yes! No contracts, no commitments. Cancel with one click whenever you want. Early Bird pricing stays locked even if you pause and return." },
+                { q: "What makes ZenNova different from other wellness apps?", a: "We don't just track — we navigate. One unified hub replaces 10+ apps. AI turns your data into actionable steps. One-click booking for retreats, classes, and experiences." }
+            ]
+        },
+        finalCta: {
+            title: "Ready to Navigate Your Wellness?",
+            subtitle: "early adopters. Get exclusive beta access and Early Bird pricing.",
+            cta: "Start Your Journey",
+            note1: "🎁 First 1,000 users: $5/month for the first 12 months (instead of $10)"
+        },
+        footer: {
+            tagline: "Don't track life — navigate it.",
+            product: "Product",
+            company: "Company",
+            connect: "Connect",
+            contact: "Contact",
+            privacy: "Privacy Policy",
+            terms: "Terms of Service",
+            compliance: "GDPR & EU AI Act",
+            madeWith: "Made with 💚 in Vienna",
+            copyright: "© 2025 ZenNova.App • All rights reserved"
+        },
+        modal: {
+            title: "Join the Waitlist",
+            subtitle: "Get early access",
+            peopleWaiting: "people waiting",
+            email: "Email *",
+            emailPlaceholder: "your@email.com",
+            name: "Name *",
+            namePlaceholder: "Your name",
+            selectedPlan: "Selected Plan:",
+            submit: "Join Waitlist",
+            submitting: "Joining...",
+            noCard: "✓ No credit card required",
+            priceLocked: "✓ Early Bird pricing available",
+            successTitle: "Welcome to ZenNova!",
+            successText: "Check your email — we've sent you a welcome message."
+        },
+        demo: {
+            tryDemo: "Try Interactive Demo",
+            tapToStart: "Tap to start"
+        },
+        disclaimer: {
+            title: "Demo Model",
+            text: "This is a demonstration model to showcase the future app capabilities and study user preferences. No real user data is collected or transmitted.",
+            earlyBird: "Early Bird subscriptions are valid and will be provided to registered users once the app is fully operational (expected: August 1, 2026). We will keep our subscribers informed about project progress."
+        },
+        countdown: {
+            label: "Days Until ZenNovation Launch",
+            days: "days",
+            hours: "hours",
+            minutes: "minutes",
+            seconds: "seconds"
+        }
+    },
+    ru: {
+        nav: {
+            howItWorks: "Как это работает",
+            features: "Функции",
+            pricing: "Цены",
+            community: "Сообщество",
+            joinWaitlist: "Присоединиться"
+        },
+        hero: {
+            badge: "Операционная система для Wellness",
+            title1: "От сигнала до",
+            title2: "бронирования",
+            title3: "в один клик.",
+            metaExplainer: "Не очередной трекер. Не очередной сайт бронирования. ZenNova — ваша wellness OS: одна платформа, которая читает тело, решает, что вам нужно, и бронирует за вас.",
+            subtitle: "Сигналы тела → Персональный маршрут → Отель, ретрит, билеты — за 30 секунд. Замените 10+ приложений одним умным хабом.",
+            cta: "Начать путешествие",
+            demo: "Посмотреть демо",
+            countries: "47 стран",
+            earlyAdopters: "ранних пользователей",
+            privacy: "Приватность прежде всего"
+        },
+        problem: {
+            label: "Проблема",
+            title: "Знакомо?",
+            subtitle: "Вы отслеживаете все. Но ничего не связано между собой.",
+            cards: [
+                { icon: "📱", title: "Перегрузка приложениями", text: "10+ приложений для фитнеса, сна, питания, медитации... но ничего не связано друг с другом." },
+                { icon: "🔍", title: "Часы исследований", text: "Поиск подходящего ретрита, класса или wellness-опыта занимает вечность. Слишком много вариантов, никакого руководства." },
+                { icon: "📊", title: "Данные без действий", text: "У вас есть все цифры — HRV, шаги, калории — но что с ними ДЕЛАТЬ?" },
+                { icon: "😤", title: "Разрозненные привычки", text: "Ваша wellness-рутина фрагментирована. Отслеживание становится рутиной, а не образом жизни." }
+            ]
+        },
+        solution: {
+            label: "Решение",
+            title: "Одно окно для всего",
+            subtitle: "Wellness-приложения + Соцсеть + Платформа бронирования — всё в одном месте",
+            steps: [
+                { title: "Подключение", text: "Объедините все устройства и приложения. Apple Health, Garmin, Whoop, Oura — всё в одном окне." },
+                { title: "Распознавание", text: "AI читает сигналы тела: сон, HRV, активность, восстановление. Он понимает, что вам нужно." },
+                { title: "Маршрут", text: "Получите оптимальный маршрут восстановления: спа сегодня, ретрит на выходные или wellness-путешествие." },
+                { title: "Бронирование", text: "Отель, ретрит, программа + авиа и ж/д билеты — всё за один клик. Больше никаких отдельных приложений." },
+                { title: "Сообщество", text: "Общайтесь с единомышленниками, делитесь путешествиями, находите wellness-партнёров." }
+            ],
+            privacy: {
+                title: "Ваши данные остаются вашими.",
+                text: "Банковский уровень шифрования. Соответствие GDPR. Мы никогда не продаем вашу информацию."
+            }
+        },
+        story: {
+            label: "Реальные истории",
+            title: "От выгорания к балансу",
+            subtitle: "Посмотрите, как ZenNova трансформирует wellness-путешествия",
+            name: "Мария, 34",
+            tag: "Wellness воин",
+            quote: "Я использовала 8 разных приложений. Трекер сна, приложение питания, фитнес-трекер, таймер медитации... Ничего не было связано. Я тратила часы на поиск ретритов, чтение отзывов, сравнение цен.",
+            after: "После ZenNova",
+            result: "Одно приложение. Одна панель. AI, который действительно понимает мои цели. На прошлой неделе он предложил йога-ретрит в Португалии, который соответствовал моему расписанию, бюджету И уровню подготовки. Забронировала за 30 секунд.",
+            stats: [
+                { number: "8→1", label: "Приложений заменено" },
+                { number: "5ч", label: "Экономия в неделю" },
+                { number: "30с", label: "На бронь ретрита" }
+            ]
+        },
+        features: {
+            label: "Ваши результаты",
+            title: "Наконец-то! Универсальное решение",
+            subtitle: "Перестаньте отслеживать. Начните действовать. Вот что вы получите:",
+            cards: [
+                { icon: "🗺️", title: "Знайте, что вам нужно", text: "AI анализирует сигналы вашего тела и говорит, что делать — не просто что не так. Просыпайтесь с пониманием: нужен ли вам спа-день, йога или ретрит на выходные.", list: ["Стресс ↓ на 40%", "Сон +2ч", "Без догадок"] },
+                { icon: "⚡", title: "Бронируйте за 30 секунд", text: "Нашли идеальный ретрит? Один тап — и забронированы номер, билеты и wellness-программа. Готово за 30 секунд.", list: ["5+ часов экономии в неделю", "Без переключений между apps", "Мгновенное подтверждение"] },
+                { icon: "💚", title: "Замените 8 приложений одним", text: "Перестаньте жонглировать трекерами, сайтами бронирования и фитнес-сообществами. Одно окно делает всё. Наконец-то, простота.", list: ["8 apps → 1", "€50+/мес экономия", "Все данные в одном месте"] }
+            ]
+        },
+        trust: {
+            earlyAdopters: "Ранних пользователей",
+            countries: "Стран",
+            integrations: "Интеграций устройств",
+            privacyFocused: "Фокус на приватность",
+            connectsWith: "Подключается к вашим любимым устройствам",
+            bankLevel: "Банковское шифрование",
+            gdpr: "Соответствие GDPR",
+            neverSell: "Не продаем данные"
+        },
+        privacy: {
+            label: "Ваши данные под контролем",
+            title: "Приватность и безопасность",
+            subtitle: "Мы серьезно относимся к вашим данным о здоровье",
+            items: [
+                { icon: "🔐", title: "Сквозное шифрование", text: "AES-256 шифрование защищает ваши данные при передаче и хранении", detail: "Все ваши wellness данные зашифрованы с помощью AES-256 — того же стандарта, который используют банки и правительства. Данные шифруются как при передаче (TLS 1.3), так и при хранении на серверах. Даже наша команда не может получить доступ к вашим расшифрованным данным." },
+                { icon: "🇪🇺", title: "Соответствие GDPR и CCPA", text: "Полное соответствие европейским и калифорнийским нормам приватности", detail: "Мы соблюдаем самые строгие правила конфиденциальности в мире, включая GDPR (ЕС) и CCPA (Калифорния). У вас есть полные права на доступ, исправление, удаление и экспорт ваших данных." },
+                { icon: "🚫", title: "Никогда не продаём", text: "Ваши данные — ваши. Мы никогда не продаём, не делимся и не монетизируем их", detail: "В отличие от многих бесплатных приложений, мы не продаём ваши данные о здоровье рекламодателям, страховым компаниям или брокерам данных. Ваш wellness путь конфиденциален. Наша бизнес-модель основана на подписках, а не на эксплуатации данных." },
+                { icon: "🗑️", title: "Удаление в любой момент", text: "Удаление всех данных в один клик. Без вопросов", detail: "Запросите полное удаление данных в настройках аккаунта. Мы навсегда удалим все ваши данные в течение 30 дней, включая резервные копии. Никакого хранения, никаких скрытых копий, никаких вопросов." },
+                { icon: "👁️", title: "Вы контролируете доступ", text: "Выбирайте, какими именно данными делиться с каждым сервисом", detail: "Детальные настройки разрешений позволяют вам решать, какие данные может получить каждый подключённый сервис. Делитесь данными сна с одной интеграцией, но не с другой. Отзывайте доступ в любой момент одним нажатием." },
+                { icon: "🏢", title: "Серверы в ЕС", text: "Все данные хранятся на защищённых европейских серверах", detail: "Ваши данные никогда не покидают Европейский Союз. Мы используем сертифицированные по ISO 27001 дата-центры в Австрии и Германии, обеспечивая высочайшие стандарты безопасности и полное соответствие GDPR." }
+            ],
+            policyLink: "Читать Политику конфиденциальности"
+        },
+        testimonials: {
+            label: "Реальные результаты",
+            title: "Что говорят пользователи",
+            items: [
+                { quote: "Я попробовал 8 wellness-приложений. ZenNova — первое, которое сказало ЧТО делать, а не просто что не так.", name: "Маркус Т.", role: "Основатель TechCo", result: "Снизил стресс на 40% за 3 недели" },
+                { quote: "Наконец-то! Одно приложение вместо десяти. Забронировала первый ретрит за 30 секунд.", name: "Сара Л.", role: "Продакт-менеджер", result: "Сон улучшился с 5.5ч → 7.5ч" },
+                { quote: "AI действительно понимает моё расписание и бюджет. Это меняет всё.", name: "Анна К.", role: "Wellness энтузиаст", result: "Экономия 5+ часов в неделю" }
+            ]
+        },
+        ambassador: {
+            title: "Станьте амбассадором",
+            subtitle: "Делитесь wellness, получайте награды",
+            benefits: [
+                "20% комиссия за рефералов",
+                "Ранний доступ к новым функциям",
+                "Эксклюзивные мероприятия сообщества",
+                "Бесплатное Premium членство"
+            ],
+            cta: "Подать заявку",
+            note: "Идеально для wellness коучей, фитнес блогеров и энтузиастов здоровья"
+        },
+        pricing: {
+            label: "Цены",
+            title: "Выберите свой путь",
+            subtitle: "Начните бесплатно. Обновляйтесь когда угодно. Отменяйте когда угодно.",
+            basic: {
+                name: "Базовый",
+                desc: "Для любопытных исследователей",
+                price: "Бесплатно",
+                period: "",
+                features: ["Подключение фитнес-трекеров", "5 AI вопросов/месяц", "Базовые wellness советы", "Доступ к сообществу"],
+                cta: "Начать бесплатно"
+            },
+            standard: {
+                name: "Стандартный",
+                badge: "⭐ САМЫЙ ПОПУЛЯРНЫЙ",
+                desc: "Для серьезных энтузиастов",
+                price: "$10",
+                period: "в месяц",
+                earlyBird: "🎁 $5 в месяц первые 12 месяцев с Early Bird планом",
+                features: ["Все функции Базового", "Персональное планирование", "Бронирование в 1 клик", "Поддержка во время путешествия", "Делитесь историями и фото", "Поддержка 24/7"],
+                cta: "Получить Early Bird план",
+                note: "Early Bird план доступен только для первых 1,000 пользователей"
+            },
+            premium: {
+                name: "Премиум",
+                desc: "Для wellness воинов",
+                price: "$20",
+                period: "в месяц",
+                earlyBird: "🎁 $10 в месяц с Early Bird планом",
+                features: ["Все функции Стандартного", "AI консьерж 24/7", "VIP доступ к партнерам", "Персональный wellness менеджер", "Эксклюзивные ретриты", "Индивидуальные wellness программы"],
+                cta: "Получить Early Bird план",
+                note: "Early Bird план доступен только для первых 1,000 пользователей"
+            },
+            launch: "🚀 Запуск: 1 августа 2026"
+        },
+        community: {
+            label: "Сообщество",
+            title: "Присоединяйтесь к ZenNovation",
+            subtitle: "Общайтесь с wellness энтузиастами по всему миру",
+            stats: [
+                { icon: "🌍", value: "47+", label: "Стран" },
+                { icon: "👥", value: "1.2K+", label: "Участников" },
+                { icon: "💬", value: "5K+", label: "Постов" }
+            ],
+            features: [
+                { icon: "🏆", title: "Челленджи", text: "Участвуйте в ежемесячных wellness челленджах и соревнуйтесь с друзьями" },
+                { icon: "📸", title: "Делитесь путешествиями", text: "Публикуйте фото ретритов, тренировок и wellness побед" },
+                { icon: "🤝", title: "Находите партнеров", text: "Общайтесь с единомышленниками для групповых активностей" },
+                { icon: "💡", title: "Вдохновляйтесь", text: "Открывайте советы, рутины и рекомендации от сообщества" }
+            ],
+            cta: "Присоединиться к сообществу"
+        },
+        feed: {
+            label: "Лента",
+            title: "Что происходит",
+            subtitle: "Реальные истории из нашего wellness сообщества",
+            posts: [
+                { name: "Анна К.", location: "Бали, Индонезия", time: "2ч назад", text: "Только что закончила 7-дневный silent ретрит. Мой ум никогда не был так чист! 🧘‍♀️ ZenNova нашел идеальное место для меня.", likes: 234, comments: 45 },
+                { name: "Марко Д.", location: "Вена, Австрия", time: "5ч назад", text: "HRV вырос на 23% после 3 недель следования AI рекомендациям. Это приложение реально работает! 💪", likes: 189, comments: 32 },
+                { name: "Сара Л.", location: "Барселона, Испания", time: "1д назад", text: "Забронировала йога ретрит за 30 секунд. Больше никаких бесконечных исследований. Это будущее! 🌟", likes: 312, comments: 67 }
+            ],
+            viewMore: "Расскажите свою историю",
+            storyModal: {
+                title: "Поделитесь своей историей",
+                subtitle: "Расскажите свою историю и мы объясним, как ZenNova.App может помочь!",
+                namePlaceholder: "Ваше имя",
+                emailPlaceholder: "ваш@email.com",
+                messagePlaceholder: "Расскажите о вашем пути к здоровью, задачах или целях...",
+                cta: "Отправить историю",
+                sending: "Отправляем...",
+                successTitle: "Спасибо!",
+                successText: "Мы получили вашу историю и скоро свяжемся с вами."
+            }
+        },
+        faq: {
+            label: "Вопросы",
+            title: "Вопросы и ответы",
+            items: [
+                { q: "Когда запустится ZenNova?", a: "Бета-доступ начнется зимой 2025 для участников списка ожидания. Полный запуск запланирован на весну 2026. Ранние пользователи получают пожизненную фиксацию цены." },
+                { q: "Какие фитнес-трекеры поддерживаются?", a: "Мы интегрируемся с Apple Health, Google Fit, Garmin, Fitbit, Whoop, Oura и 50+ другими устройствами. Ваши данные объединены в одном месте." },
+                { q: "Как работает AI персонализация?", a: "Наш AI анализирует ваши данные о здоровье, цели и предпочтения для предоставления индивидуальных рекомендаций — от ежедневных рутин до бронирования ретритов. Чем больше вы используете, тем умнее он становится." },
+                { q: "Мои данные о здоровье в безопасности?", a: "Абсолютно. Мы используем банковский уровень шифрования, никогда не продаем ваши данные и соответствуем GDPR. Ваши wellness данные принадлежат только вам." },
+                { q: "Можно отменить в любое время?", a: "Да! Никаких контрактов, никаких обязательств. Отмените одним кликом когда захотите. Early Bird цена остается даже если вы приостановите и вернетесь." },
+                { q: "Что отличает ZenNova от других wellness приложений?", a: "Мы не просто отслеживаем — мы навигируем. Один единый хаб заменяет 10+ приложений. AI превращает ваши данные в действия. Бронирование в один клик для ретритов, классов и опытов." }
+            ]
+        },
+        finalCta: {
+            title: "Готовы управлять своим здоровьем?",
+            subtitle: "ранних пользователей. Получите эксклюзивный бета-доступ и Early Bird цены.",
+            cta: "Начать путешествие",
+            note1: "🎁 Первые 1,000 пользователей: $5/месяц первые 12 месяцев (вместо $10)"
+        },
+        footer: {
+            tagline: "Не отслеживай жизнь — управляй ей.",
+            product: "Продукт",
+            company: "Компания",
+            connect: "Связаться",
+            contact: "Контакты",
+            privacy: "Политика конфиденциальности",
+            terms: "Условия использования",
+            compliance: "GDPR и EU AI Act",
+            madeWith: "Сделано с 💚 в Вене",
+            copyright: "© 2025 ZenNova.App • Все права защищены"
+        },
+        modal: {
+            title: "Присоединиться к списку ожидания",
+            subtitle: "Получите ранний доступ",
+            peopleWaiting: "человек ожидают",
+            email: "Email *",
+            emailPlaceholder: "ваш@email.com",
+            name: "Имя *",
+            namePlaceholder: "Ваше имя",
+            selectedPlan: "Выбранный план:",
+            submit: "Присоединиться",
+            submitting: "Присоединяемся...",
+            noCard: "✓ Карта не требуется",
+            priceLocked: "✓ Early Bird цены доступны",
+            successTitle: "Добро пожаловать в ZenNova!",
+            successText: "Проверьте вашу почту — мы отправили приветственное сообщение."
+        },
+        demo: {
+            tryDemo: "Попробуйте интерактивное демо",
+            tapToStart: "Нажмите для начала"
+        },
+        disclaimer: {
+            title: "Демо-модель",
+            text: "Это демонстрационная модель для показа возможностей будущего приложения и изучения предпочтений пользователей. Никакие реальные данные пользователей не собираются и никуда не передаются.",
+            earlyBird: "Подписки Early Bird действительны и будут предоставлены зарегистрированным пользователям, как только приложение будет введено в полную операционную эксплуатацию (ожидаемый срок — 1 августа 2026 г.). Мы будем информировать наших подписчиков о ходе проекта."
+        },
+        countdown: {
+            label: "До запуска ZenNovation",
+            days: "дней",
+            hours: "часов",
+            minutes: "минут",
+            seconds: "секунд"
+        }
+    }
+};
 
 const AnimatedSection = ({ children, className, id, delay = 0, ...props }: { 
     children: React.ReactNode; 
@@ -73,17 +585,19 @@ export default function ZennovaLanding() {
         return () => clearInterval(interval);
     }, []);
 
-    const planNamesI18n: Record<string, Record<PlanType, string>> = {
-        en: { none: 'Waitlist Only', basic: 'Basic', standard: 'Standard', premium: 'Premium' },
-        ru: { none: 'Только лист ожидания', basic: 'Basic', standard: 'Standard', premium: 'Premium' }
+    const planNames = {
+        'none': lang === 'en' ? 'Waitlist Only' : 'Только лист ожидания',
+        'basic': 'Basic',
+        'standard': 'Standard',
+        'premium': 'Premium'
     };
-    const planNames = planNamesI18n[lang] || planNamesI18n.en;
 
-    const planDetailsI18n: Record<string, Record<PlanType, string>> = {
-        en: { none: 'Free — no commitment', basic: 'Free', standard: '€5/month for first year', premium: '€17.50/month for first 6 months (50% off)' },
-        ru: { none: 'Бесплатно — без обязательств', basic: 'Бесплатно', standard: '€5/мес первый год', premium: '€17.50/мес первые 6 месяцев (скидка 50%)' }
+    const planDetails = {
+        'none': lang === 'en' ? 'Free — no commitment' : 'Бесплатно — без обязательств',
+        'basic': lang === 'en' ? 'Free' : 'Бесплатно',
+        'standard': lang === 'en' ? '€5/month for first year' : '€5/мес первый год',
+        'premium': lang === 'en' ? '€17.50/month for first 6 months (50% off)' : '€17.50/мес первые 6 месяцев (скидка 50%)'
     };
-    const planDetails = planDetailsI18n[lang] || planDetailsI18n.en;
 
     const openSignup = (plan: PlanType) => {
         setSelectedPlan(plan);
@@ -112,22 +626,16 @@ export default function ZennovaLanding() {
                 setFormState('success');
                 setWaitlistCount(prev => prev + 1);
                 toast({
-                    title: t.modal.successTitle,
-                    description: t.modal.successText,
+                    title: "Welcome to ZenNova! 🎉",
+                    description: "Check your email for a welcome message.",
                 });
             } else {
                 throw new Error(data.error || 'Failed to signup');
             }
         } catch (error: any) {
-            const errorMsgs: Record<string, { title: string; desc: string }> = {
-                en: { title: "Oops!", desc: "Something went wrong. Please try again." },
-                de: { title: "Ups!", desc: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut." },
-                fr: { title: "Oups!", desc: "Une erreur s'est produite. Veuillez réessayer." },
-                ru: { title: "Ой!", desc: "Что-то пошло не так. Попробуйте ещё раз." }
-            };
             toast({
-                title: errorMsgs[lang]?.title || errorMsgs.en.title,
-                description: error.message || errorMsgs[lang]?.desc || errorMsgs.en.desc,
+                title: "Oops!",
+                description: error.message || "Something went wrong. Please try again.",
                 variant: "destructive",
             });
             setFormState('idle');
@@ -143,9 +651,7 @@ export default function ZennovaLanding() {
             {/* HEADER */}
             <header className="zn-header" data-testid="header">
                 <nav className="zn-nav">
-                    <a href="#" className="zn-logo" data-testid="logo">
-                        <img src="/logo.webp" alt="ZenNova.App" className="zn-logo-img" />
-                    </a>
+                    <a href="#" className="zn-logo" data-testid="logo">ZenNova</a>
                     <button 
                         className="zn-mobile-menu-btn" 
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -218,11 +724,7 @@ export default function ZennovaLanding() {
             </div>
 
             {/* SECTION 1: HERO */}
-            <section 
-                className="zn-hero" 
-                id="hero" 
-                data-testid="section-hero"
-            >
+            <section className="zn-hero" id="hero" data-testid="section-hero">
                 <div className="zn-hero-content">
                     <div className="zn-hero-badge" data-testid="hero-badge">
                         <span className="zn-pulse"></span>
@@ -273,11 +775,6 @@ export default function ZennovaLanding() {
                         </div>
                     </div>
                 </div>
-                <div className="zn-scroll-indicator" onClick={() => scrollToSection('problem')} data-testid="scroll-indicator">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M12 5v14M19 12l-7 7-7-7" />
-                    </svg>
-                </div>
             </section>
 
             {/* SECTION 2: THE PROBLEM */}
@@ -318,6 +815,13 @@ export default function ZennovaLanding() {
                                 </div>
                             </div>
                         ))}
+                    </div>
+                    <div className="zn-privacy-badge" data-testid="privacy-badge">
+                        <span className="zn-privacy-icon">🔒</span>
+                        <div>
+                            <strong>{t.solution.privacy.title}</strong>
+                            <p>{t.solution.privacy.text}</p>
+                        </div>
                     </div>
                 </div>
             </AnimatedSection>
@@ -400,6 +904,10 @@ export default function ZennovaLanding() {
                             <div className="zn-stat-value">50+</div>
                             <div className="zn-stat-desc">{t.trust.integrations}</div>
                         </div>
+                        <div className="zn-stat-card" data-testid="stat-4">
+                            <div className="zn-stat-value">100%</div>
+                            <div className="zn-stat-desc">{t.trust.privacyFocused}</div>
+                        </div>
                     </div>
                     <div className="zn-integrations">
                         <p className="zn-integrations-title">{t.trust.connectsWith}</p>
@@ -410,6 +918,20 @@ export default function ZennovaLanding() {
                             <div className="zn-integration-badge">Whoop</div>
                             <div className="zn-integration-badge">Oura</div>
                             <div className="zn-integration-badge">Google Fit</div>
+                        </div>
+                    </div>
+                    <div className="zn-security-badges">
+                        <div className="zn-security-badge">
+                            <span>🔐</span>
+                            <span>{t.trust.bankLevel}</span>
+                        </div>
+                        <div className="zn-security-badge">
+                            <span>🇪🇺</span>
+                            <span>{t.trust.gdpr}</span>
+                        </div>
+                        <div className="zn-security-badge">
+                            <span>🚫</span>
+                            <span>{t.trust.neverSell}</span>
                         </div>
                     </div>
                 </div>
@@ -687,7 +1209,7 @@ export default function ZennovaLanding() {
                 <div className="zn-container">
                     <div className="zn-footer-content">
                         <div className="zn-footer-brand">
-                            <span className="zn-footer-logo">ZenNova.App</span>
+                            <span className="zn-footer-logo">ZenNova</span>
                             <p>{t.footer.tagline}</p>
                             <p style={{ marginTop: '12px', fontSize: '14px' }}>
                                 <a href="mailto:hello@zennova.app" style={{ color: 'var(--zn-primary)' }}>hello@zennova.app</a>
@@ -757,23 +1279,23 @@ export default function ZennovaLanding() {
                                     
                                     <div className="zn-plan-selector">
                                         <p style={{ fontSize: '14px', color: '#5A6C7D', marginBottom: '12px' }}>
-                                            {{ en: 'Optional: Lock in an Early Bird plan', de: 'Optional: Early Bird Plan sichern', fr: 'Optionnel: Réserver un plan Early Bird', ru: 'Опционально: Зафиксировать Early Bird план' }[lang]}
+                                            {lang === 'en' ? 'Optional: Lock in an Early Bird plan' : 'Опционально: Зафиксировать Early Bird план'}
                                         </p>
                                         <div className="zn-plan-options">
                                             <label className={`zn-plan-option ${selectedPlan === 'none' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'none'} onChange={() => setSelectedPlan('none')} />
-                                                <span className="zn-plan-option-name">{planNames.none}</span>
-                                                <span className="zn-plan-option-price">{planDetails.none.split(' — ')[0]}</span>
+                                                <span className="zn-plan-option-name">{lang === 'en' ? 'Just Waitlist' : 'Только лист ожидания'}</span>
+                                                <span className="zn-plan-option-price">{lang === 'en' ? 'Free' : 'Бесплатно'}</span>
                                             </label>
                                             <label className={`zn-plan-option ${selectedPlan === 'standard' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'standard'} onChange={() => setSelectedPlan('standard')} />
                                                 <span className="zn-plan-option-name">Standard</span>
-                                                <span className="zn-plan-option-price">{planDetails.standard}</span>
+                                                <span className="zn-plan-option-price">€5/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#00C896' }}>{lang === 'en' ? 'first year' : 'первый год'}</span></span>
                                             </label>
                                             <label className={`zn-plan-option ${selectedPlan === 'premium' ? 'selected' : ''}`}>
                                                 <input type="radio" name="plan" checked={selectedPlan === 'premium'} onChange={() => setSelectedPlan('premium')} />
                                                 <span className="zn-plan-option-name">Premium</span>
-                                                <span className="zn-plan-option-price">{planDetails.premium}</span>
+                                                <span className="zn-plan-option-price">€17.50/{lang === 'en' ? 'mo' : 'мес'} <span style={{ color: '#8B5CF6' }}>{lang === 'en' ? '50% off 6 mo' : 'скидка 50% 6 мес'}</span></span>
                                             </label>
                                         </div>
                                     </div>
@@ -813,7 +1335,7 @@ export default function ZennovaLanding() {
                             <iframe 
                                 src="/demo.html" 
                                 className="zn-demo-iframe"
-                                title="ZenNova.App Interactive Demo"
+                                title="ZenNova Interactive Demo"
                                 data-testid="demo-iframe"
                             />
                         </div>

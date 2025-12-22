@@ -57,6 +57,60 @@
     }
     </script>
 
+    <!-- CRITICAL CSS - Loads FIRST to fix Hero height -->
+    <style>
+      /* Force Hero section to 70vh - prevents full-screen expansion */
+      .zn-hero,
+      .hero-section,
+      .hero,
+      section.zn-hero {
+        height: 70vh !important;
+        max-height: 70vh !important;
+        min-height: 500px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 80px 48px 40px !important;
+        box-sizing: border-box !important;
+        flex-grow: 0 !important;
+        flex-shrink: 0 !important;
+        overflow: visible !important;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      
+      .zn-hero > *,
+      .hero-section > *,
+      .hero > * {
+        height: auto !important;
+        flex-grow: 0 !important;
+      }
+      
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .zn-hero, .hero-section, .hero {
+          height: 65vh !important;
+          max-height: 65vh !important;
+          min-height: 450px !important;
+          flex-direction: column !important;
+          padding: 70px 24px 40px !important;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .zn-hero, .hero-section, .hero {
+          height: 60vh !important;
+          max-height: 60vh !important;
+          min-height: 380px !important;
+          padding: 60px 16px 35px !important;
+        }
+      }
+    </style>
+
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

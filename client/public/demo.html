@@ -14,9 +14,7 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: linear-gradient(135deg, #8B5CF6 0%, #8B5CF6 100%);
-            height: 70vh;
-            max-height: 70vh;
-            min-height: 500px;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -36,8 +34,8 @@
         }
 
         @media (max-width: 480px) {
-            body { padding: 0; background: white; height: 70vh; max-height: 70vh; min-height: 500px; }
-            .phone-frame { border-radius: 0; max-width: 100%; height: 70vh; max-height: 70vh; min-height: 500px; box-shadow: none; }
+            body { padding: 0; background: white; }
+            .phone-frame { border-radius: 0; max-width: 100%; height: 100vh; max-height: 100vh; box-shadow: none; }
             .notch { display: none; }
         }
 
@@ -1367,18 +1365,16 @@
         <div class="screen active" id="screen1">
             <div class="hero-video"></div>
             <div class="content scrollable">
-                <div class="logo">ZenNova.App</div>
+                <div class="logo">ZenNova</div>
                 <h1 class="lang" data-en="Your Wellness OS 🌟" data-ru="Ваша Wellness OS 🌟">Your Wellness OS 🌟</h1>
                 <p class="subtitle lang" data-en="One platform. Reads your body. Decides what you need. Books it." data-ru="Одна платформа. Читает тело. Решает что нужно. Бронирует.">One platform. Reads your body. Decides what you need. Books it.</p>
                 
                 <div style="background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(0,200,150,0.1)); border-left: 4px solid #8B5CF6; padding: 12px 16px; border-radius: 12px; margin: 16px 0;">
                     <p style="font-size: 14px; color: #2C3E50; margin: 0;">
                         <span class="lang" 
-                            data-en="Not another tracker. Not another booking site. ZenNova.App replaces 10+ apps with one intelligent hub."
-                           
-                           
-                            data-ru="Не очередной трекер. Не очередной сайт. ZenNova.App заменяет 10+ приложений одним умным хабом.">
-                            Not another tracker. Not another booking site. ZenNova.App replaces 10+ apps with one intelligent hub.
+                            data-en="Not another tracker. Not another booking site. ZenNova replaces 10+ apps with one intelligent hub."
+                            data-ru="Не очередной трекер. Не очередной сайт. ZenNova заменяет 10+ приложений одним умным хабом.">
+                            Not another tracker. Not another booking site. ZenNova replaces 10+ apps with one intelligent hub.
                         </span>
                     </p>
                 </div>
@@ -1761,7 +1757,7 @@
                 <div class="header-title lang" data-en="Choose Plan" data-ru="Выбор тарифа">Choose Plan</div>
             </div>
             <div class="content scrollable">
-                <h2 class="lang" data-en="Select Your ZenNova.App Plan" data-ru="Выберите тариф ZenNova.App">Select Your ZenNova.App Plan</h2>
+                <h2 class="lang" data-en="Select Your ZenNova Plan" data-ru="Выберите тариф ZenNova">Select Your ZenNova Plan</h2>
                 
                 <div class="pricing-cards">
                     <div class="pricing-card">
@@ -1994,11 +1990,9 @@
                     <div class="upgrade-icon">👑</div>
                     <div class="upgrade-title lang" data-en="Upgrade to Book Instantly" data-ru="Обновитесь для мгновенного бронирования">Upgrade to Book Instantly</div>
                     <div class="upgrade-text lang"
-                        data-en="With Standard or Premium plan, you can book venues, transport and extras directly through ZenNova.App with one tap. For now, explore these personalized recommendations!"
-                       
-                       
-                        data-ru="С тарифом Standard или Premium вы можете бронировать заведения, транспорт и доп.услуги напрямую через ZenNova.App одним нажатием. Пока изучайте эти персональные рекомендации!">
-                        With Standard or Premium plan, you can book venues, transport and extras directly through ZenNova.App with one tap. For now, explore these personalized recommendations!
+                        data-en="With Standard or Premium plan, you can book venues, transport and extras directly through ZenNova with one tap. For now, explore these personalized recommendations!"
+                        data-ru="С тарифом Standard или Premium вы можете бронировать заведения, транспорт и доп.услуги напрямую через ZenNova одним нажатием. Пока изучайте эти персональные рекомендации!">
+                        With Standard or Premium plan, you can book venues, transport and extras directly through ZenNova with one tap. For now, explore these personalized recommendations!
                     </div>
                     <button class="btn btn-primary" onclick="goToScreen(7)">
                         <span class="lang" data-en="View Plans & Upgrade" data-ru="Посмотреть тарифы">View Plans & Upgrade</span>
@@ -2936,7 +2930,7 @@
                     <select class="form-select">
                         <option class="lang" data-en="Nearby (1-2h from Vienna)" data-ru="Рядом (1-2ч от Москвы)">Nearby (1-2h from Vienna)</option>
                         <option class="lang" data-en="Austria (2-4h drive)" data-ru="Подмосковье (2-4ч езды)">Austria (2-4h drive)</option>
-                        <option class="lang" data-en="DACH Region (Germany/Switzerland)" data-ru="Краснодарский край / Крым">DACH Region (Germany/Switzerland)</option>
+                        <option class="lang" data-en="Nearby countries (train/short flight)" data-ru="Краснодарский край / Крым">Nearby countries (train/short flight)</option>
                     </select>
                 </div>
 
@@ -3674,39 +3668,6 @@
         let selectedGoals = 0;
         let selectedPlan = 'standard';
 
-        const i18nStrings = {
-            connected: { en: '✓ Connected', ru: '✓ Подключено' },
-            connect: { en: 'Connect', ru: 'Подключить' },
-            premiumServices: { en: 'Premium Services', ru: 'Премиум услуги' },
-            upgradePremium: { en: 'Upgrade to Premium', ru: 'Обновить до Премиум' },
-            premiumAvailable: { en: 'Premium Services Available', ru: 'Доступные премиум услуги' },
-            privateDriver: { en: 'Private Driver', ru: 'Личный водитель' },
-            driverDesc: { en: 'Mercedes S-Class, door-to-door', ru: 'Mercedes S-Class, от двери до двери' },
-            concierge: { en: 'Personal Concierge', ru: 'Личный консьерж' },
-            conciergeDesc: { en: '24/7 support, custom arrangements', ru: 'Поддержка 24/7, индивидуальные решения' },
-            included: { en: 'Included', ru: 'Включено' },
-            chatConcierge: { en: 'Chat with Concierge', ru: 'Чат с консьержем' },
-            premiumAddOns: { en: 'Premium Add-Ons', ru: 'Премиум дополнения' },
-            contactUs: { en: '💬 Contact Us', ru: '💬 Связаться' },
-            name: { en: 'Name', ru: 'Имя' },
-            message: { en: 'Message', ru: 'Сообщение' },
-            send: { en: 'Send', ru: 'Отправить' },
-            emailOpened: { en: '✉️ Email client opened!', ru: '✉️ Почтовый клиент открыт!' },
-            conciergeService: { en: '👑 Concierge Service', ru: '👑 Консьерж сервис' },
-            yourConcierge: { en: 'Your Personal Concierge', ru: 'Ваш личный консьерж' },
-            available247: { en: 'Available 24/7 for all your needs', ru: 'Доступен 24/7 для всех ваших потребностей' },
-            liveChat: { en: 'Live Chat', ru: 'Онлайн чат' },
-            phone: { en: 'Phone', ru: 'Телефон' },
-            chatStarting: { en: 'Chat starting...', ru: 'Чат открывается...' },
-            startChat: { en: 'Start Chat', ru: 'Начать чат' }
-        };
-
-        function i18n(key) {
-            const strings = i18nStrings[key];
-            if (!strings) return key;
-            return strings[currentLang] || strings.en;
-        }
-
         function switchLang(lang) {
             currentLang = lang;
             document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -3714,10 +3675,7 @@
                 if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
             });
             document.querySelectorAll('.lang').forEach(elem => {
-                let text = elem.getAttribute('data-' + lang);
-                if (!text) {
-                    text = elem.getAttribute('data-en');
-                }
+                const text = elem.getAttribute('data-' + lang);
                 if (text) {
                     elem.innerHTML = text;
                 }
@@ -3760,10 +3718,10 @@
             elem.classList.toggle('connected');
             const status = elem.querySelector('.device-status');
             if (elem.classList.contains('connected')) {
-                status.textContent = i18n('connected');
+                status.textContent = currentLang === 'en' ? '✓ Connected' : '✓ Подключено';
                 connectedDevices++;
             } else {
-                status.textContent = i18n('connect');
+                status.textContent = currentLang === 'en' ? 'Connect' : 'Подключить';
                 connectedDevices--;
             }
             const countElem = document.getElementById('deviceCount');
@@ -3847,42 +3805,43 @@
             // Track 1 Premium content
             const premiumContent = document.getElementById('premiumTab-content');
             if (premiumContent) {
-                const premiumUpgradeDesc = { en: 'Upgrade to Premium plan to unlock concierge service, VIP booking, and personal services.', de: 'Upgraden Sie auf Premium für Concierge-Service, VIP-Buchung und persönliche Dienste.', fr: 'Passez à Premium pour débloquer le service concierge, les réservations VIP et les services personnels.', ru: 'Обновитесь до тарифа Премиум для доступа к консьержу, VIP бронированию и персональным услугам.' };
                 if (!isPremium) {
                     premiumContent.innerHTML = `
                         <div style="text-align: center; padding: 40px 20px;">
                             <div style="font-size: 60px; margin-bottom: 20px;">👑</div>
-                            <h3 style="margin-bottom: 12px;">${i18n('premiumServices')}</h3>
+                            <h3 style="margin-bottom: 12px;">${currentLang === 'en' ? 'Premium Services' : 'Премиум услуги'}</h3>
                             <p style="color: #7F8C8D; margin-bottom: 24px;">
-                                ${premiumUpgradeDesc[currentLang] || premiumUpgradeDesc.en}
+                                ${currentLang === 'en' 
+                                    ? 'Upgrade to Premium plan to unlock concierge service, VIP booking, and personal services.' 
+                                    : 'Обновитесь до тарифа Премиум для доступа к консьержу, VIP бронированию и персональным услугам.'}
                             </p>
                             <button class="btn btn-primary" onclick="goToScreen(7)">
-                                ${i18n('upgradePremium')}
+                                ${currentLang === 'en' ? 'Upgrade to Premium' : 'Обновить до Премиум'}
                             </button>
                         </div>
                     `;
                 } else {
                     premiumContent.innerHTML = `
                         <div class="premium-services">
-                            <h4>👑 ${i18n('premiumAvailable')}</h4>
+                            <h4>👑 ${currentLang === 'en' ? 'Premium Services Available' : 'Доступные премиум услуги'}</h4>
                             <div class="service-item">
                                 <div class="service-icon">🚗</div>
                                 <div class="service-info">
-                                    <div class="service-name">${i18n('privateDriver')}</div>
-                                    <div class="service-desc">${i18n('driverDesc')}</div>
+                                    <div class="service-name">${currentLang === 'en' ? 'Private Driver' : 'Личный водитель'}</div>
+                                    <div class="service-desc">${currentLang === 'en' ? 'Mercedes S-Class, door-to-door' : 'Mercedes S-Class, от двери до двери'}</div>
                                 </div>
                                 <div class="service-price"><span class="lang" data-en="+€80" data-ru="+₽8000">+€80</span></div>
                             </div>
                             <div class="service-item">
                                 <div class="service-icon">🤵</div>
                                 <div class="service-info">
-                                    <div class="service-name">${i18n('concierge')}</div>
-                                    <div class="service-desc">${i18n('conciergeDesc')}</div>
+                                    <div class="service-name">${currentLang === 'en' ? 'Personal Concierge' : 'Личный консьерж'}</div>
+                                    <div class="service-desc">${currentLang === 'en' ? '24/7 support, custom arrangements' : 'Поддержка 24/7, индивидуальные решения'}</div>
                                 </div>
-                                <div class="service-price">${i18n('included')}</div>
+                                <div class="service-price">${currentLang === 'en' ? 'Included' : 'Включено'}</div>
                             </div>
                             <button class="btn btn-primary" onclick="showConcierge()">
-                                💬 ${i18n('chatConcierge')}
+                                💬 ${currentLang === 'en' ? 'Chat with Concierge' : 'Чат с консьержем'}
                             </button>
                         </div>
                     `;
@@ -3891,13 +3850,14 @@
 
             // Track 2 Premium
             const track2Premium = document.getElementById('premiumServicesTrack2');
-            const premiumMemberDesc = { en: 'As a Premium member, you have access to personal guide services and translator support.', de: 'Als Premium-Mitglied haben Sie Zugang zu persönlichen Reiseführern und Übersetzungsservice.', fr: 'En tant que membre Premium, vous avez accès aux services de guide personnel et de traduction.', ru: 'Как Премиум участник, у вас есть доступ к услугам личного гида и переводчика.' };
             if (track2Premium && isPremium) {
                 track2Premium.innerHTML = `
                     <div class="info-box" style="margin-top: 24px;">
-                        <div class="info-box-title">👑 ${i18n('premiumAddOns')}</div>
+                        <div class="info-box-title">👑 ${currentLang === 'en' ? 'Premium Add-Ons' : 'Премиум дополнения'}</div>
                         <div class="info-box-text">
-                            ${premiumMemberDesc[currentLang] || premiumMemberDesc.en}
+                            ${currentLang === 'en' 
+                                ? 'As a Premium member, you have access to personal guide services and translator support.' 
+                                : 'Как Премиум участник, у вас есть доступ к услугам личного гида и переводчика.'}
                         </div>
                     </div>
                 `;
@@ -3927,11 +3887,11 @@
             const modal = document.getElementById('modalOverlay');
             const title = document.getElementById('modalTitle');
             const content = document.getElementById('modalContent');
-            title.textContent = i18n('contactUs');
+            title.textContent = currentLang === 'en' ? '💬 Contact Us' : '💬 Связаться';
             content.innerHTML = `
                 <form onsubmit="sendEmail(event)">
                     <div class="form-group">
-                        <label class="form-label">${i18n('name')}</label>
+                        <label class="form-label">${currentLang === 'en' ? 'Name' : 'Имя'}</label>
                         <input type="text" class="form-input" id="contactName" required>
                     </div>
                     <div class="form-group">
@@ -3939,10 +3899,10 @@
                         <input type="email" class="form-input" id="contactEmail" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">${i18n('message')}</label>
+                        <label class="form-label">${currentLang === 'en' ? 'Message' : 'Сообщение'}</label>
                         <textarea class="form-textarea" id="contactMessage" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">${i18n('send')}</button>
+                    <button type="submit" class="btn btn-primary">${currentLang === 'en' ? 'Send' : 'Отправить'}</button>
                 </form>
             `;
             modal.classList.add('active');
@@ -3955,30 +3915,30 @@
             const msg = document.getElementById('contactMessage').value;
             window.location.href = `mailto:hello@zennova.app?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg)}`;
             closeModal();
-            alert(i18n('emailOpened'));
+            alert(currentLang === 'en' ? '✉️ Email client opened!' : '✉️ Почтовый клиент открыт!');
         }
 
         function showConcierge() {
             const modal = document.getElementById('modalOverlay');
             const title = document.getElementById('modalTitle');
             const content = document.getElementById('modalContent');
-            title.textContent = i18n('conciergeService');
+            title.textContent = currentLang === 'en' ? '👑 Concierge Service' : '👑 Консьерж сервис';
             content.innerHTML = `
                 <div style="text-align: center; padding: 20px;">
                     <div style="font-size: 60px; margin-bottom: 20px;">🤵</div>
-                    <h3>${i18n('yourConcierge')}</h3>
-                    <p style="color: #7F8C8D; margin: 16px 0;">${i18n('available247')}</p>
+                    <h3>${currentLang === 'en' ? 'Your Personal Concierge' : 'Ваш личный консьерж'}</h3>
+                    <p style="color: #7F8C8D; margin: 16px 0;">${currentLang === 'en' ? 'Available 24/7 for all your needs' : 'Доступен 24/7 для всех ваших потребностей'}</p>
                 </div>
                 <div class="service-item">
                     <div class="service-icon">💬</div>
                     <div class="service-info">
-                        <div class="service-name">${i18n('liveChat')}</div>
+                        <div class="service-name">${currentLang === 'en' ? 'Live Chat' : 'Онлайн чат'}</div>
                     </div>
                 </div>
                 <div class="service-item">
                     <div class="service-icon">📞</div>
                     <div class="service-info">
-                        <div class="service-name">${i18n('phone')}</div>
+                        <div class="service-name">${currentLang === 'en' ? 'Phone' : 'Телефон'}</div>
                         <div class="service-desc">+43 1 234 5678</div>
                     </div>
                 </div>
@@ -3989,8 +3949,8 @@
                         <div class="service-desc">concierge@zennova.app</div>
                     </div>
                 </div>
-                <button class="btn btn-primary" onclick="alert(i18n('chatStarting')); closeModal();">
-                    💬 ${i18n('startChat')}
+                <button class="btn btn-primary" onclick="alert('${currentLang === 'en' ? 'Chat starting...' : 'Чат открывается...'}'); closeModal();">
+                    💬 ${currentLang === 'en' ? 'Start Chat' : 'Начать чат'}
                 </button>
             `;
             modal.classList.add('active');

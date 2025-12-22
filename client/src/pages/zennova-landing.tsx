@@ -256,6 +256,10 @@ export default function ZennovaLanding() {
                             <span className="zn-trust-icon">✨</span>
                             <span>{waitlistCount.toLocaleString()} {t.hero.earlyAdopters}</span>
                         </div>
+                        <div className="zn-trust-item">
+                            <span className="zn-trust-icon">🔒</span>
+                            <span>{t.hero.privacy}</span>
+                        </div>
                     </div>
                 </div>
                 <div className="zn-hero-visual">

@@ -1,0 +1,133 @@
+CRITICAL BUG FIX: Hero Section Height Issue
+
+PROBLEM:
+Hero section currently takes up ~100vh (full viewport height), which hides all content below and forces users to scroll blindly. This is a major UX issue.
+
+REQUIRED FIX:
+Hero section must be EXACTLY 70vh (70% of viewport height) so users can see:
+1. The hero content itself
+2. A clear visual indication that more content exists below (they should see the top edge of the next section)
+
+IMPLEMENTATION REQUIREMENTS:
+
+1. Hero Section Container:
+   - Set max-height: 70vh
+   - Set min-height: 600px (for small screens)
+   - Remove any height: 100vh or height: 100% declarations
+   - Ensure no child elements force expansion beyond 70vh
+
+2. Content Positioning Inside Hero:
+   - Use flexbox with justify-content: center and align-items: center
+   - Content should be vertically centered WITHIN the 70vh container
+   - Add padding: 60px 20px (top/bottom, left/right)
+
+3. Visual Scroll Indicator:
+   - Add a scroll indicator at the bottom of hero section
+   - Simple down arrow icon or "Scroll to explore" text
+   - Position: absolute, bottom: 30px
+   - Add subtle bounce animation (CSS keyframes)
+
+4. Next Section Should Be Visible:
+   - Users must see the top 100-150px of the section that comes after Hero
+   - This creates visual continuity and invites scrolling
+   - The next section should have a distinct background color (different from Hero)
+
+CSS EXAMPLE (apply this):
+
+```css
+/* Hero Section */
+.hero-section {
+  max-height: 70vh;
+  min-height: 600px;
+  height: 70vh; /* Explicitly set to 70vh */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  position: relative;
+  overflow: visible; /* Important: don't clip content */
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Ensure next section is immediately visible */
+.next-section {
+  background-color: #f8f9fa; /* Different from hero background */
+  padding-top: 80px;
+}
+```
+
+HTML STRUCTURE (apply this):
+
+```html
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>Your Headline</h1>
+    <p>Your subheadline</p>
+    <button class="cta-button">CTA Button</button>
+  </div>
+  
+  <!-- Add scroll indicator -->
+  <div class="scroll-indicator">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Next section should be immediately visible -->
+<section class="next-section">
+  <h2>Next Section Title</h2>
+  <!-- Content -->
+</section>
+```
+
+TESTING CHECKLIST:
+After implementing, verify:
+[ ] Hero section is EXACTLY 70vh on desktop (1920x1080)
+[ ] Hero section is at least 600px on mobile
+[ ] You can see the top edge of the next section WITHOUT scrolling
+[ ] Scroll indicator is visible at bottom of hero
+[ ] Content inside hero is properly centered vertically
+[ ] No content is cut off or hidden
+[ ] Smooth scroll behavior works when clicking scroll indicator
+
+MOBILE RESPONSIVENESS:
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 500px;
+    max-height: 65vh; /* Slightly shorter on mobile */
+    padding: 40px 20px;
+  }
+}
+
+DO NOT:
+- Use height: 100vh anywhere in hero section
+- Use overflow: hidden on hero section
+- Make hero section taller than 70vh
+- Hide the scroll indicator
+- Set position: fixed on hero section
+
+PRIORITY: P0 - This must be fixed before any other work

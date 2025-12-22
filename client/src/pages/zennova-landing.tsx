@@ -283,6 +283,11 @@ export default function ZennovaLanding() {
                         </div>
                     </div>
                 </div>
+                <div className="zn-scroll-indicator" onClick={() => scrollToSection('problem')} data-testid="scroll-indicator">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                    </svg>
+                </div>
             </section>
 
             {/* SECTION 2: THE PROBLEM */}
